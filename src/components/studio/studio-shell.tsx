@@ -17,7 +17,6 @@ export function StudioShell({
   activePath,
   onNavigate,
   sidebar,
-  widgetFeedAction,
   children,
   className,
 }: {
@@ -25,7 +24,6 @@ export function StudioShell({
   activePath: string;
   onNavigate: (path: string) => void;
   sidebar?: React.ReactNode;
-  widgetFeedAction?: () => void;
   children: React.ReactNode;
   className?: string;
 }) {
@@ -78,22 +76,6 @@ export function StudioShell({
               </button>
             ))}
           </nav>
-
-          {widgetFeedAction && (
-            <div className="px-2 pt-2">
-              <button
-                onClick={widgetFeedAction}
-                title="Mount a live feed widget"
-                className={cn(
-                  "flex w-full items-center gap-2 rounded-md border border-ember/40 bg-rust px-3 py-2.5 text-sm font-semibold text-chrome transition hover:bg-ember cursor-pointer",
-                  collapsed && "justify-center px-0"
-                )}
-              >
-                <span className="flex size-4 shrink-0 items-center justify-center font-mono text-base leading-none">+</span>
-                {!collapsed && <span className="flex-1 truncate text-left font-mono tracking-wide">WidgetFeed</span>}
-              </button>
-            </div>
-          )}
 
           {sidebar}
 

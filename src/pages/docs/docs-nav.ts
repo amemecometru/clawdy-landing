@@ -66,13 +66,6 @@ export const DOC_COMMANDS: DocCommand[] = [
     commandKey: "integrations",
   },
   {
-    label: "Dashboard widgets",
-    code: "clawdy widgets",
-    method: "GET",
-    path: "/api/v1/portal/widgets",
-    commandKey: "widgets",
-  },
-  {
     label: "Live feed stream",
     code: "clawdy feed medium  # youtube | medium | substack | hackernoon",
     method: "GET",

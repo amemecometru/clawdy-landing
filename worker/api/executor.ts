@@ -22,6 +22,8 @@ import { createPage, getPage } from "../db/pages";
 import { renderPageHtml, renderPageReact } from "../lib/page-render";
 import { normaliseSpec } from "./pages-normalise";
 import type { PageSpec } from "../../shared/pages";
+import { getProvider } from "./mcp-providers";
+import { callProviderTool, getProviderToolByLocalName } from "./discovery";
 
 /** Adapt the executor context for the outreach module. */
 function outreachCtx(ctx: ExecutorContext): OutreachContext {
@@ -156,8 +158,31 @@ export async function execute(
       };
     }
 
-    default:
-      return { ok: false, output: { error: "UNKNOWN_TOOL", tool } };
+    default: {
+      // Provider bridge — any live external MCP tool is executed by its local
+      // name. This is intentionally generic: adding a provider tool requires no
+      // executor branch, and every call still passed the MCP session, x402 and
+      // HITL gates before reaching here.
+      const providerTool = await getProviderToolByLocalName(ctx.DB, tool);
+      if (!providerTool) {
+        return { ok: false, output: { error: "UNKNOWN_TOOL", tool } };
+      }
+      const provider = await getProvider(ctx.DB, providerTool.provider_id);
+      if (!provider) {
+        return { ok: false, output: { error: "PROVIDER_NOT_FOUND", provider_id: providerTool.provider_id } };
+      }
+      if (provider.status !== "active") {
+        return { ok: false, output: { error: "PROVIDER_NOT_ACTIVE", provider_id: provider.id, status: provider.status } };
+      }
+      if (providerTool.marketplace_eligible !== 1) {
+        return { ok: false, output: { error: "PROVIDER_TOOL_NOT_ELIGIBLE", tool } };
+      }
+      const env =
+        (ctx as unknown as { env?: Record<string, unknown> }).env ??
+        (ctx as unknown as Record<string, unknown>);
+      const result = await callProviderTool(provider, providerTool, args, env);
+      return { ok: result.ok, output: result.output };
+    }
   }
 }
 

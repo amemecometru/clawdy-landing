@@ -1,10 +1,5 @@
 /**
- * WidgetFeed + Platform Feed API.
- *
- *   GET    /api/v1/portal/widgets                → operator's mounted dashboard widgets
- *   POST   /api/v1/portal/widgets                → mount a widget (upsert)
- *   DELETE /api/v1/portal/widgets/:platform       → unmount a widget
- *   POST   /api/v1/portal/widgets/:platform/move  → change position in the grid
+ * Platform Feed API.
  *
  *   GET    /api/v1/feeds/:platform               → live aggregated info feed (server-side RSS/Atom)
  *   GET    /api/v1/feeds/:platform/events        → recent platform events (webhook/simulation)
@@ -12,13 +7,12 @@
  *   POST   /api/v1/feeds/:platform/events        → send a test event (operator "wiggle" button)
  *
  * Live feeds are fetched server-side on the Worker edge and cached in KV
- * (120s TTL). Platform events persist to D1 `feed_events` and surface inside
- * the mounted widgets — the human-facing action happens behind-the-curtain.
+ * (120s TTL). Platform events persist to D1 `feed_events`; the human-facing
+ * action happens behind-the-curtain.
  */
 
 import { Hono } from "hono";
-import { getSessionUser, sessionUserOrDefault } from "../lib/session";
-import { webhookSecretValid, requireSession, authedUser } from "../lib/require-auth";
+import { webhookSecretValid } from "../lib/require-auth";
 import {
   FEED_PLATFORMS,
   feedSourceUrl,
@@ -73,78 +67,6 @@ async function loadFeed(env: FeedsEnv, platform: string, config: Record<string, 
     return { ok: false, source: sourceUrl, items: [], error: e instanceof Error ? e.message : "upstream fetch failed" };
   }
 }
-
-// ── Widgets (per-operator dashboard mounts) ─────────────────────────────────
-
-feeds.get("/portal/widgets", async (c) => {
-  const user = sessionUserOrDefault(await getSessionUser(c.env, c.req.raw));
-  const rows = await c.env.DB
-    .prepare("SELECT platform, config, position, created_at FROM portal_widgets WHERE user_id = ? ORDER BY position ASC")
-    .bind(user.sub)
-    .all<{ platform: string; config: string | null; position: number; created_at: number }>();
-
-  const widgets = rows.results.map((r) => {
-    let config: Record<string, string> = {};
-    try { config = r.config ? JSON.parse(r.config) : {}; } catch { /* empty */ }
-    const def = FEED_PLATFORMS.find((p) => p.id === r.platform);
-    return {
-      platform: r.platform,
-      name: def?.name ?? r.platform,
-      type: def?.type ?? "events",
-      icon: def?.icon ?? "◈",
-      color: def?.color ?? "text-silver",
-      accent: def?.accent ?? "border-silver/20",
-      tagline: def?.tagline ?? "",
-      config,
-      position: r.position,
-      created_at: r.created_at,
-    };
-  });
-
-  return c.json({ user: { sub: user.sub, email: user.email }, widgets });
-});
-
-feeds.post("/portal/widgets", requireSession, async (c) => {
-  const user = authedUser(c);
-  let body: { platform?: string; config?: Record<string, string>; position?: number } = {};
-  try { body = await c.req.json(); } catch { /* empty */ }
-  const platform = body.platform;
-  if (!platform) return c.json({ error: "platform is required" }, 400);
-  const def = FEED_PLATFORMS.find((p) => p.id === platform);
-  if (!def) return c.json({ error: "unknown platform" }, 404);
-
-  const config = body.config ?? {};
-  const position = body.position ?? 1000;
-
-  await c.env.DB.prepare(
-    `INSERT INTO portal_widgets (user_id, platform, config, position, created_at)
-     VALUES (?, ?, ?, ?, unixepoch())
-     ON CONFLICT(user_id, platform) DO UPDATE SET config = excluded.config, position = excluded.position`
-  )
-    .bind(user.sub, platform, JSON.stringify(config), position)
-    .run();
-
-  return c.json({ ok: true, platform, connected: true });
-});
-
-feeds.delete("/portal/widgets/:platform", requireSession, async (c) => {
-  const user = authedUser(c);
-  await c.env.DB.prepare("DELETE FROM portal_widgets WHERE user_id = ? AND platform = ?")
-    .bind(user.sub, c.req.param("platform"))
-    .run();
-  return c.json({ ok: true, unmounted: c.req.param("platform") });
-});
-
-feeds.post("/portal/widgets/:platform/move", requireSession, async (c) => {
-  const user = authedUser(c);
-  let body: { position?: number } = {};
-  try { body = await c.req.json(); } catch { /* empty */ }
-  const position = body.position ?? 0;
-  await c.env.DB.prepare("UPDATE portal_widgets SET position = ? WHERE user_id = ? AND platform = ?")
-    .bind(position, user.sub, c.req.param("platform"))
-    .run();
-  return c.json({ ok: true, platform: c.req.param("platform"), position });
-});
 
 // ── Live feeds + events ────────────────────────────────────────────────────
 

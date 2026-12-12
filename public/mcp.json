@@ -26,7 +26,6 @@
       "backbone": "worker-edge"
     },
     "feeds": {
-      "widgets": "https://clawdyclaw.com/api/v1/portal/widgets",
       "streams": ["youtube", "medium", "substack", "hackernoon"],
       "webhook_events": ["x", "facebook"]
     },

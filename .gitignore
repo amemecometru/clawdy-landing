@@ -1,68 +1,58 @@
-components.md
-.ori/
-PHASE_I_HANDOFF.md
-Phase-II-studio-read.md
-deno.lock
-agentic-design-cloudflare
-squoosh.md
-funnels
-21st-dev-agentic-skus-comps.md
-MEMORY.md
-.MEMORY.md
-phantom-base
-codemode.md
-VITEsrcMCP.md
-.text-file.txt
-src/.test-file.txt
+# Dependencies and build output
 node_modules
 dist
 dist-ssr
-*.local
 .wrangler
-.wrangler.toml
-.wrangler.jsonc
-.DS_Store
-*.log
 *.tsbuildinfo
-*.swp
-env.d.ts
-.env
-.env.local
+*.log
+*.save
+# Secrets and environment — never commit any variant
+.env*
+!.env.example
 .dev.vars
 .dev.vars.example
-.env.swp
-EXECUTION-ROADMAPII.md
-# Deployment config carries the Cloudflare account ID plus D1/KV/R2 resource IDs.
-# These are identifiers rather than credentials, but they map the whole account
-# surface, so this file stays out of git. Codespaces get it injected at
-# provision time rather than tracked.
-wrangler.jsonc
+*.local
 rh-live-api-base64.txt
-x-Accessing-Ads-accounts
-x-Sorting
-x-Ads-API-hierarchy-and-terminology
-x-Timezones
-x-Ads-MCP
-x-Tools-and-libraries
-x-Ads-MCP-API-reference
-x-Versions
-x-Currency
-x-analytics
-x-Increasing-access
-x-audiences
-x-Making-Authenticated-Requests
-x-error-codes-and-respondes
-x-Pagination
-x-rate-limiting
-x-Sandbox
-x-step-by-step-guide
+
+# Deployment config carries the Cloudflare account ID plus D1/KV/R2
+# resource IDs. Identifiers rather than credentials, but they map the
+# whole account surface, so this file stays out of git. Codespaces
+# gets it injected at provision time rather than tracked.
+wrangler.jsonc
+.wrangler.toml
+.wrangler.jsonc
+
+# Local memory and handoffs
+/clawdy-landing/briefs/*
+MEMORY.md
+.MEMORY.md
+PHASE_I_HANDOFF.md
+Phase-II-studio-read.md
+EXECUTION-ROADMAPII.md
+
+# Reference checkouts of sibling projects carry their own .git dirs.
+# The brief markdown beside them IS tracked; nested repos are not.
+durable-objects/*/
+agentic-design-cloudflare
+phantom-base
+funnels
+
+# Research dumps and scratch
+x-*
+.ori/
 .superpowers*
+components.md
+21st-dev-agentic-skus-comps.md
+codemode.md
+squoosh.md
+VITEsrcMCP.md
+.text-file.txt
+src/.test-file.txt
 public/robots.txt
 cli/clawdy.mjs.save
+deno.lock
+env.d.ts
 
-# Reference checkouts of sibling projects live under durable-objects/ and carry
-# their own .git dirs. The brief markdown beside them IS tracked; the nested
-# repos are not part of this project.
-durable-objects/*/
-.env/*
-.env
+# Editor and OS
+.DS_Store
+*.swp

@@ -29,12 +29,15 @@ import sandbox from "./api/sandbox";
 import feeds from "./api/feeds";
 import models from "./api/models";
 import tools from "./api/tools";
+import mcpProviders from "./api/mcp-providers";
+import marketplace from "./api/marketplace";
 import professionals from "./api/professionals";
 import professionalsPayment from "./api/professionals-payment";
 import campaigns from "./api/campaigns";
 import qualify from "./api/qualify";
 import rooms from "./api/rooms";
 import pages, { hosted as hostedPages } from "./api/pages";
+import discord from "./api/discord";
 import { migrate } from "./db/schema";
 import { processDueFollowUps } from "./api/outreach";
 
@@ -83,6 +86,12 @@ export interface ClawdyEnv {
   RECEIPT_SIGNING_SECRET?: string;
   /** Origin Stripe redirects back to after checkout. */
   PUBLIC_ORIGIN?: string;
+  /** Discord app credentials (public key is a var; bot token is a secret). */
+  DISCORD_APP_ID?: string;
+  DISCORD_PUBLIC_KEY?: string;
+  DISCORD_OWNER_ID?: string;
+  /** Async execution pipeline producer (clawdyclaw-tasks). */
+  TASK_QUEUE?: Queue;
 }
 
 // ── Root app ──────────────────────────────────────────────────────────────────
@@ -121,7 +130,7 @@ app.route("/api/v1/telemetry", telemetry);
 
 app.route("/api/v1/sandbox", sandbox);
 
-// ── WidgetFeed + platform feeds (live RSS + webhook events) ──────────────────
+// ── Platform feeds (live RSS + webhook events) ───────────────────────────────
 
 app.route("/api/v1", feeds);
 
@@ -132,6 +141,16 @@ app.route("/api/v1", models);
 // ── Tool registry (agentic capability catalog; backs /mcp/v1) ────────────────
 
 app.route("/api/v1", tools);
+
+// ── MCP provider registry (one provider proof; discovery + sync) ──────────────
+// Operator surface. Session-gated; no raw provider secrets are accepted.
+
+app.route("/api/v1/mcp", mcpProviders);
+
+// ── Marketplace catalog (qualified provider tools only) ──────────────────────
+// Read-only storefront. Execution still goes through /mcp/v1.
+
+app.route("/api/v1/marketplace", marketplace);
 
 // ── Professional Personal Brand Sites ────────────────────────────────────────
 
@@ -210,6 +229,12 @@ app.get("/mcp/v1/manifest.json", (c) =>
   })
 );
 
+// ── Discord interactions (slash commands -> task queue) ─────────────────────
+// Discord POSTs every interaction here; the router verifies the Ed25519
+// signature, answers PING, and defers commands to TASK_QUEUE.
+
+app.route("/discord", discord);
+
 // ── Health check ──────────────────────────────────────────────────────────────
 
 app.get("/api/health", (c) =>
@@ -256,7 +281,6 @@ const WELL_KNOWN_MCP = {
       categories: ["communication", "research", "inference", "creative", "automation", "commerce", "memory", "orchestration"],
     },
     feeds: {
-      widgets: "https://clawdyclaw.com/api/v1/portal/widgets",
       streams: ["youtube", "medium", "substack", "hackernoon"],
       webhook_events: ["x", "facebook"],
     },

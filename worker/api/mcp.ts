@@ -40,6 +40,8 @@ import {
   type X402Env,
 } from "../lib/x402";
 import { TOOL_DEFS, READ_ONLY_TOOLS, type ToolDef } from "./tools";
+import { getProvider, type McpProviderRecord, type McpToolRecord } from "./mcp-providers";
+import { listProviderTools } from "./discovery";
 
 export interface McpEnv extends X402Env {
   DB: D1Database;
@@ -50,7 +52,10 @@ interface McpTool {
   name: string;
   description: string;
   intercepted: boolean;
-  inputSchema: ToolDef["inputSchema"];
+  inputSchema: ToolDef["inputSchema"] | Record<string, unknown>;
+  outputSchema?: Record<string, unknown> | null;
+  /** Present only for a tool discovered from an external provider. */
+  providerTool?: McpToolRecord;
 }
 
 /**
@@ -64,6 +69,59 @@ const TOOLS: McpTool[] = TOOL_DEFS.filter((t) => t.mcpName).map((t) => ({
   intercepted: t.intercepted,
   inputSchema: t.inputSchema,
 }));
+
+function parseSchema(value: string | null): Record<string, unknown> | null {
+  if (!value) return null;
+  try {
+    const parsed = JSON.parse(value) as unknown;
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function providerToolToMcp(tool: McpToolRecord): McpTool | null {
+  const inputSchema = parseSchema(tool.schema_json);
+  if (!inputSchema) return null;
+  return {
+    name: tool.local_tool_name,
+    description: tool.description ?? tool.human_summary ?? tool.provider_tool_name,
+    intercepted: tool.approval_required === 1,
+    inputSchema,
+    outputSchema: parseSchema(tool.output_schema_json),
+    providerTool: tool,
+  };
+}
+
+/** Live provider tools on the canonical surface. Provider status gates them. */
+async function loadProviderMcpTools(db: D1Database | undefined): Promise<McpTool[]> {
+  if (!db) return [];
+  try {
+    const rows = await listProviderTools(db, { liveOnly: true });
+    const providers = new Map<string, McpProviderRecord | null>();
+    const tools: McpTool[] = [];
+    for (const row of rows) {
+      // Only qualified tools reach the public execution surface. A live but
+      // below-threshold row stays internal until it passes every check.
+      if (row.marketplace_eligible !== 1) continue;
+      if (!providers.has(row.provider_id)) {
+        providers.set(row.provider_id, await getProvider(db, row.provider_id));
+      }
+      const provider = providers.get(row.provider_id);
+      if (!provider || provider.status !== "active") continue;
+      const tool = providerToolToMcp(row);
+      if (tool) tools.push(tool);
+    }
+    return tools;
+  } catch {
+    // The canonical surface must keep working when the provider tables are
+    // unavailable (fresh deploy, migration in flight, test double). Provider
+    // tools are additive; a missing registry never breaks built-in discovery.
+    return [];
+  }
+}
 
 /** Read-only tools skip the interception gate (derived from the registry). */
 const READ_ONLY: Record<string, boolean> = Object.fromEntries(
@@ -93,6 +151,7 @@ function execCtx(c: Context<{ Bindings: McpEnv }>, caller: SessionUser) {
   const env = c.env as unknown as Record<string, unknown>;
   return {
     DB: c.env.DB,
+    env,
     VAULT_CIPHER_KEY: env.VAULT_CIPHER_KEY as string | undefined,
     CF_ACCOUNT_ID: env.CF_ACCOUNT_ID as string | undefined,
     CLOUDFLARE_API_TOKEN: env.CLOUDFLARE_API_TOKEN as string | undefined,
@@ -148,6 +207,14 @@ async function intercept(
     payload: {
       tool: tool.name,
       args,
+      ...(tool.providerTool
+        ? {
+            provider_id: tool.providerTool.provider_id,
+            provider_tool_name: tool.providerTool.provider_tool_name,
+            risk_level: tool.providerTool.risk_level,
+            price_usd: tool.providerTool.price_usd,
+          }
+        : {}),
       _classification: {
         intent: classification.intent,
         autonomy: "review",
@@ -181,24 +248,51 @@ mcp.post("/", async (c) => {
 
   switch (method) {
     case "tools/list": {
+      const providerTools = await loadProviderMcpTools(c.env.DB);
+      const allTools = [...TOOLS, ...providerTools];
       return c.json(
         rpcResult(id, {
-          tools: TOOLS.map(({ name, description, inputSchema, intercepted }) => ({
+          tools: allTools.map(({ name, description, inputSchema, outputSchema, intercepted, providerTool }) => ({
             name,
             description: intercepted ? `${description} [HITL-INTERCEPTED]` : description,
             inputSchema,
+            ...(outputSchema ? { outputSchema } : {}),
+            ...(providerTool
+              ? {
+                  _meta: {
+                    "clawdyclaw/provider_id": providerTool.provider_id,
+                    "clawdyclaw/provider_tool_name": providerTool.provider_tool_name,
+                    "clawdyclaw/risk_level": providerTool.risk_level,
+                    "clawdyclaw/price_usd": providerTool.price_usd,
+                    "clawdyclaw/approval_required": providerTool.approval_required === 1,
+                  },
+                }
+              : {}),
           })),
           // Bazaar discovery documents for the whole catalogue. A 402 challenge
           // carries the same document for the tool it was issued against; this
           // is where an agent finds the tools that are catalogued but not yet
           // callable, together with the price each one will be charged.
-          discovery: TOOL_DEFS.map((tool) => ({
-            tool: tool.name,
-            mcp_name: tool.mcpName ?? null,
-            price_usd: tool.x402_price_usd,
-            price_atomic: toAtomicUnits(tool.x402_price_usd),
-            extensions: discoveryExtension(tool.name),
-          })),
+          discovery: [
+            ...TOOL_DEFS.map((tool) => ({
+              tool: tool.name,
+              mcp_name: tool.mcpName ?? null,
+              price_usd: tool.x402_price_usd,
+              price_atomic: toAtomicUnits(tool.x402_price_usd),
+              extensions: discoveryExtension(tool.name),
+            })),
+            ...providerTools.map(({ providerTool }) => ({
+              tool: providerTool?.local_tool_name ?? "",
+              mcp_name: providerTool?.local_tool_name ?? null,
+              provider_id: providerTool?.provider_id ?? null,
+              provider_tool_name: providerTool?.provider_tool_name ?? null,
+              price_usd: providerTool?.x402_price_usd ?? 0,
+              price_atomic: toAtomicUnits(providerTool?.x402_price_usd ?? 0),
+              risk_level: providerTool?.risk_level ?? "unknown",
+              approval_required: providerTool?.approval_required === 1,
+              extensions: discoveryExtension(providerTool?.local_tool_name ?? ""),
+            })),
+          ],
           isError: false,
         })
       );
@@ -221,7 +315,14 @@ mcp.post("/", async (c) => {
         arguments?: Record<string, unknown>;
         _meta?: Record<string, unknown>;
       };
-      const tool = TOOLS.find((t) => t.name === params2.name);
+      // Prefer the canonical registry: built-in calls must not touch the DB
+      // before the payment gate. Provider tools are looked up only when the
+      // name is not a built-in, and a failed lookup degrades to "unknown".
+      const builtin = TOOLS.find((t) => t.name === params2.name);
+      const providerTool = builtin
+        ? undefined
+        : (await loadProviderMcpTools(c.env.DB)).find((t) => t.name === params2.name);
+      const tool = builtin ?? providerTool;
       if (!tool) return c.json(rpcError(id, -32602, `Unknown tool: ${params2.name}`));
 
       const args = (params2.arguments ?? {}) as Record<string, unknown>;
@@ -234,7 +335,7 @@ mcp.post("/", async (c) => {
       // The gate order continues below: a verified payment precedes the
       // Interception Gate, and settlement happens only once the tool actually
       // produced a result.
-      const usd = priceUsd(tool.name);
+      const usd = tool.providerTool ? tool.providerTool.x402_price_usd : priceUsd(tool.name);
       const store = createIdempotencyStore(c.env);
       const fingerprint = paramsFingerprint(tool.name, args);
       const idempotencyKey = idempotencyKeyFrom(c.req.raw, params2._meta);
@@ -294,7 +395,10 @@ mcp.post("/", async (c) => {
       // The Interception Gate — halt & enqueue unless read-only.
       // An intercepted call has not run yet, so it is answered without
       // settling: the queue entry is not the paid result.
-      if (!READ_ONLY[tool.name]) {
+      const needsApproval = tool.providerTool
+        ? tool.providerTool.approval_required === 1
+        : !READ_ONLY[tool.name];
+      if (needsApproval) {
         const gate = await intercept(c.env.DB, tool, args);
         if (gate.awaited) return c.json(rpcResult(id, gate.result));
       }

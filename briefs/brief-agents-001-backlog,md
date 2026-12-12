@@ -1,0 +1,124 @@
+# Brief AGENTS-001B: Concrete Implementation Backlog and Acceptance Tests
+
+## Scope
+
+This is the execution checklist for AGENTS-001, persistence and owner-scoped definition CRUD/lifecycle only. Review `briefs/brief-agents-001-schema-api-contract.md` and the AGENTS-000 ADR first. The contract is proposed; resolve its owner decisions before implementation. Do not implement agent execution, UI, run history, or approval integration in this slice.
+
+## Preflight
+
+- [ ] Confirm checked-out branch and clean/expected working tree; preserve user changes.
+- [ ] Read current `package.json`, Worker config, `worker/index.ts`, `worker/db/schema.ts`, latest SQL migration, auth middleware/session code, model/tool registry, and relevant tests.
+- [ ] Verify migration number. Planning observed `0007_agent_pages.sql`; use the next unused number only after checking branch head.
+- [ ] Verify whether the Worker boot path applies `worker/db/schema.ts` automatically and whether SQL files are canonical migrations or mirrors. Keep both representations aligned if both are required.
+- [ ] Review AGENTS-000 ADR and finalize the contract decisions: model/tool source, enabled-edit policy, name uniqueness, archive semantics, limits.
+- [ ] Record baseline focused/full test, lint/typecheck, and build results before code changes.
+- **Stop condition:** if auth ownership, schema/migration behavior, model/tool validation source, or contract decisions are unresolved, update planning and ask for review rather than inventing policy.
+
+## Implementation backlog by file
+
+### 1. D1 migration — `migrations/0008_user_agents.sql` (verify number first)
+
+- [ ] Add the `user_agents` table from the approved contract.
+- [ ] Use server-generated text primary key; `owner_sub` required and indexed, FK to `sessions(sub)` only if compatible with current migration behavior.
+- [ ] Add bounded lifecycle CHECK constraint and nonnegative/positive revision constraint.
+- [ ] Add owner-scoped updated-time index; no global name uniqueness.
+- [ ] Do not add credential, run, log, executable-code, or arbitrary policy columns.
+
+**Tests:** execute this DDL against the repository’s local Worker/D1 test database; verify valid insert, status/revision constraints, owner listing index/table presence. Confirm the migration does not alter existing rows/schema.
+
+### 2. Runtime schema mirror — `worker/db/schema.ts`
+
+- [ ] Add the same DDL/indexes to runtime bootstrap if current `migrate()` remains the runtime schema mechanism.
+- [ ] Keep SQL migration and schema bootstrap definitions in sync.
+- [ ] Follow existing statement-splitting/comment conventions.
+
+**Tests:** extend `test/schema.test.ts` to assert the `user_agents` table/indexes are represented and migration/bootstrap SQL can be split/executed consistently. Do not test by connecting to remote D1.
+
+### 3. DB layer — `worker/db/agents.ts`
+
+- [ ] Define typed stored/public records and create/update input types.
+- [ ] Implement `createAgent`, `listAgents`, `getAgent(db,id,ownerSub)`, owner-scoped `patchAgent`, and atomic owner-scoped lifecycle transition helper(s).
+- [ ] Make every ID query include `owner_sub` in SQL; no unscoped get-then-update path.
+- [ ] Use prepared statements for every value. Use conditional UPDATE on ID + owner + expected revision + allowed prior status.
+- [ ] On zero-row write, distinguish not-owned/not-found (404 at API boundary) from stale revision or transition conflict without leaking ownership.
+- [ ] Parse stored `tool_ids_json` defensively and project it as `tool_ids`; malformed persisted JSON must fail safely.
+
+**Acceptance tests (DB layer):**
+
+- Creating generates ID/timestamps and defaults to draft/revision 1.
+- Owner A list/get does not include Owner B rows.
+- Owner-scoped PATCH cannot alter another owner’s row.
+- PATCH with expected revision increments exactly once; stale revision changes nothing.
+- Two concurrent transitions with same expected revision cannot both succeed.
+- Invalid/archived lifecycle transitions do not mutate the record.
+
+### 4. Validation module — `worker/lib/agent-definition.ts` (or existing validation module if found)
+
+- [ ] Add bounded parsing/validation functions for create, patch, pagination, model/provider pair, and unique tool IDs.
+- [ ] Reject unknown keys, owner fields, lifecycle fields in create/patch, credential-shaped fields, non-string content, oversized content, malformed arrays, duplicate IDs, and invalid expected revision.
+- [ ] Validate model/provider/tool IDs using the source of truth approved in AGENTS-000; never trust client `connected`, `live`, `price`, or permission flags.
+- [ ] Return typed validation failures suitable for safe API error envelopes. Do not include submitted secret-like values in error responses.
+
+**Acceptance tests:** table-driven valid/invalid boundary cases; limits exact at max and max+1; empty/whitespace; unknown fields; duplicate tool; unavailable model; planned/stub tool; registry unavailable fail-closed behavior.
+
+### 5. Hono routes — `worker/api/agents.ts`
+
+- [ ] Add session middleware to all routes; set owner only from authenticated session subject.
+- [ ] Implement `GET /`, `POST /`, `GET /:id`, `PATCH /:id`, and `POST /:id/{enable,pause,archive}` as specified in the contract.
+- [ ] Use consistent response projections; no raw D1 row, owner subject, credentials, or internal exception details.
+- [ ] Validate path IDs, request JSON, query limits/offsets, expected revision, full resulting configuration, and lifecycle transitions.
+- [ ] Return stable error codes/statuses from contract. Missing/foreign-owned records both return the same 404.
+- [ ] Do not add a run/test endpoint or call inference/executor from this router.
+
+**API acceptance tests:**
+
+1. Every endpoint without a valid session returns 401; missing `SESSIONS` fails closed.
+2. Create returns 201, server-generated ID, draft status, revision 1; owner cannot be spoofed.
+3. List is owner-scoped, bounded, ordered, and paginated; body owner filters are not accepted.
+4. Get/patch/enable/pause/archive for a foreign ID returns indistinguishable 404.
+5. Invalid JSON, unexpected fields, wrong types, oversized values, malformed pagination, invalid model/tool return documented 400/422.
+6. Patch with stale/missing revision returns conflict and leaves all fields unchanged.
+7. Valid patch increments revision once and persists only allowed fields.
+8. Lifecycle state matrix is covered including invalid transitions and double-click/race conflict.
+9. Enabling revalidates catalog and fails closed on unavailable catalog/provider eligibility.
+10. Public payloads contain no owner subject, credential/token, SQL error, stack trace, or private fields.
+
+### 6. Route mounting — `worker/index.ts`
+
+- [ ] Import and mount router at `/api/v1/agents` alongside existing API routers.
+- [ ] Preserve CORS/auth/route ordering conventions; do not change unrelated routes.
+
+**Tests:** Worker-level request test reaches mounted route, unknown route behavior remains unchanged, and route auth applies.
+
+### 7. Test files
+
+- [ ] Add `test/agents-api.test.ts` for HTTP contract/auth/IDOR/lifecycle.
+- [ ] Add `test/agents-db.test.ts` if DB helpers can be tested independently with existing fixtures.
+- [ ] Extend `test/schema.test.ts` or add `test/agents-schema.test.ts` for migration/schema parity and constraints.
+- [ ] Prefer the repository’s existing Workers Vitest pool and mock/session patterns; do not add dependencies.
+
+### 8. Documentation and migration instructions
+
+- [ ] Update AGENTS-001 contract/backlog if implementation decisions change; do not let docs and code diverge.
+- [ ] Add local migration/test instructions using verified repository scripts.
+- [ ] Include remote rollout/rollback notes for human review, but do not execute remote migration/deploy.
+
+## Verification commands
+
+Run commands verified in current `package.json` and test config, expected at minimum:
+
+- Focused Vitest tests for agents and schema.
+- `npm test`.
+- `npm run lint`.
+- `npm run build`.
+
+Report command, exit result, and any baseline/pre-existing failures. Do not claim tests passed if they were not run.
+
+## Final acceptance checklist
+
+- [ ] Schema contract approved and implemented consistently in migration and runtime bootstrap.
+- [ ] Every definition route session-authenticated, owner-scoped, and tested against IDOR.
+- [ ] Revision-based conditional writes prevent lost updates and invalid state races.
+- [ ] Config validation uses approved authoritative catalogs and fails closed.
+- [ ] No runtime execution, UI, run records, approval changes, dependencies, remote migration, secrets, or deployment were added.
+- [ ] Focused/full tests, lint, and build outcomes are reported with changed file list and migration instructions.

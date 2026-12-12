@@ -40,7 +40,8 @@ export type ToolCategory =
   | "pages";
 
 export type ToolStatus = "live" | "stub" | "planned";
-export type ToolCostTier = "free" | "cheap" | "standard" | "premium";
+export type ToolCostTier = "free" | "cheap" | "standard" | "premium" | "high" | "very_high";
+export type ToolRiskLevel = "low" | "medium" | "high" | "critical" | "unknown";
 
 export interface JsonSchemaNode {
   type: string;
@@ -74,7 +75,34 @@ export interface ToolDef {
   costTier: ToolCostTier;
   /** x402 price per call in USD, 6 decimal places. */
   x402_price_usd: number;
+  /** Explicit price in USD when it differs from the canonical registry price. */
+  price_usd?: number;
   inputSchema: InputSchema;
+  /**
+   * Provider-derived metadata. These fields are present only on tools
+   * discovered from an external MCP provider; the canonical registry entries
+   * above remain hand-authored. See worker/api/discovery.ts.
+   */
+  provider_id?: string;
+  provider_tool_name?: string;
+  local_tool_name?: string;
+  risk_level?: ToolRiskLevel;
+  approval_required?: boolean;
+  approval_reason?: string | null;
+  side_effects?: string | null;
+  previewable?: boolean;
+  dry_run_supported?: boolean;
+  requires_auth?: boolean;
+  schema_json?: string;
+  output_schema_json?: string | null;
+  example_request_json?: string | null;
+  example_response_json?: string | null;
+  docs_url?: string | null;
+  human_summary?: string | null;
+  warnings?: string[];
+  last_synced_at?: number | null;
+  marketplace_eligible?: boolean;
+  trust_score?: number;
 }
 
 export const TOOL_DEFS: ToolDef[] = [

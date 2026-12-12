@@ -164,20 +164,7 @@ export async function simulatePayload(payload: Record<string, unknown>): Promise
   return decode(res);
 }
 
-// ── WidgetFeed (portal widgets + platform feeds) ───────────────────────────
-
-export interface PortalWidget {
-  platform: string;
-  name: string;
-  type: "feed" | "events";
-  icon: string;
-  color: string;
-  accent: string;
-  tagline: string;
-  config: Record<string, string>;
-  position: number;
-  created_at: number;
-}
+// ── Platform feeds ─────────────────────────────────────────────────────────
 
 export interface FeedItem {
   id: string;
@@ -194,25 +181,6 @@ export interface FeedEvent {
   event_type: string;
   payload: unknown;
   created_at: number;
-}
-
-export async function fetchWidgets(): Promise<{ user: { sub: string; email: string | null }; widgets: PortalWidget[] }> {
-  const res = await fetch(`/api/v1/portal/widgets`);
-  return decode(res);
-}
-
-export async function mountWidget(platform: string, config: Record<string, string>, position = 1000): Promise<{ ok: boolean; platform: string; connected: boolean }> {
-  const res = await fetch(`/api/v1/portal/widgets`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ platform, config, position }),
-  });
-  return decode(res);
-}
-
-export async function unmountWidget(platform: string): Promise<{ ok: boolean; unmounted: string }> {
-  const res = await fetch(`/api/v1/portal/widgets/${platform}`, { method: "DELETE" });
-  return decode(res);
 }
 
 export async function fetchFeed(platform: string, config: Record<string, string> = {}): Promise<{

@@ -86,15 +86,6 @@ CREATE TABLE IF NOT EXISTS vault_tokens (
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_vault_user_provider ON vault_tokens(user_id, provider);
 
-CREATE TABLE IF NOT EXISTS portal_widgets (
-  user_id    TEXT NOT NULL,
-  platform   TEXT NOT NULL,
-  config     TEXT,
-  position   INTEGER NOT NULL DEFAULT 0,
-  created_at INTEGER NOT NULL DEFAULT (unixepoch()),
-  PRIMARY KEY (user_id, platform)
-);
-
 CREATE TABLE IF NOT EXISTS feed_events (
   id         TEXT PRIMARY KEY,
   platform   TEXT NOT NULL,
@@ -325,6 +316,94 @@ CREATE TABLE IF NOT EXISTS professionals_receipts (
 CREATE UNIQUE INDEX IF NOT EXISTS idx_pro_receipt_checkout ON professionals_receipts(checkout_id);
 
 CREATE INDEX IF NOT EXISTS idx_follow_ups_due ON follow_ups(status, due_at);
+
+-- ── External MCP provider registry ──────────────────────────────────────────
+-- The provider record is a broker/adaptor: endpoint, credential env reference,
+-- health and sync state. No secret material is stored in D1.
+
+CREATE TABLE IF NOT EXISTS mcp_providers (
+  id                    TEXT PRIMARY KEY,
+  name                  TEXT NOT NULL,
+  description           TEXT,
+  endpoint_url          TEXT NOT NULL,
+  category              TEXT NOT NULL DEFAULT 'integration',
+  auth_type             TEXT NOT NULL DEFAULT 'none'
+                        CHECK (auth_type IN ('none','bearer','api_key')),
+  auth_header_name      TEXT,
+  credential_env_var    TEXT,
+  default_price_usd     REAL NOT NULL DEFAULT 0,
+  tool_prices_json      TEXT,
+  tool_overrides_json   TEXT,
+  pricing_note          TEXT,
+  status                TEXT NOT NULL DEFAULT 'active'
+                        CHECK (status IN ('active','paused','disabled')),
+  health_status         TEXT NOT NULL DEFAULT 'unknown'
+                        CHECK (health_status IN ('unknown','healthy','degraded','unhealthy')),
+  health_checked_at     INTEGER,
+  health_latency_ms     INTEGER,
+  health_error          TEXT,
+  last_synced_at        INTEGER,
+  last_sync_status      TEXT NOT NULL DEFAULT 'never'
+                        CHECK (last_sync_status IN ('never','ok','failed')),
+  last_sync_error       TEXT,
+  tool_count            INTEGER NOT NULL DEFAULT 0,
+  metadata_json         TEXT,
+  created_at            INTEGER NOT NULL DEFAULT (unixepoch()),
+  updated_at            INTEGER NOT NULL DEFAULT (unixepoch())
+);
+
+CREATE INDEX IF NOT EXISTS idx_mcp_providers_status ON mcp_providers(status);
+CREATE INDEX IF NOT EXISTS idx_mcp_providers_health ON mcp_providers(health_status);
+
+-- Normalized tools discovered from an external provider. Publishable only when
+-- marketplace_eligible = 1 AND status = 'live'.
+
+CREATE TABLE IF NOT EXISTS mcp_tools (
+  id                    TEXT PRIMARY KEY,
+  provider_id           TEXT NOT NULL,
+  provider_tool_name    TEXT NOT NULL,
+  local_tool_name       TEXT NOT NULL UNIQUE,
+  category              TEXT NOT NULL DEFAULT 'integration',
+  description           TEXT,
+  use_case              TEXT,
+  status                TEXT NOT NULL DEFAULT 'discovered'
+                        CHECK (status IN ('discovered','live','disabled','retired')),
+  risk_level            TEXT NOT NULL DEFAULT 'unknown'
+                        CHECK (risk_level IN ('low','medium','high','critical','unknown')),
+  approval_required     INTEGER NOT NULL DEFAULT 1,
+  approval_reason       TEXT,
+  side_effects          TEXT,
+  provider_binding      TEXT,
+  cost_tier             TEXT NOT NULL DEFAULT 'free',
+  price_usd             REAL NOT NULL DEFAULT 0,
+  price_explanation     TEXT,
+  x402_price_usd        REAL NOT NULL DEFAULT 0,
+  previewable           INTEGER NOT NULL DEFAULT 0,
+  dry_run_supported     INTEGER NOT NULL DEFAULT 0,
+  requires_auth         INTEGER NOT NULL DEFAULT 0,
+  schema_json           TEXT NOT NULL,
+  output_schema_json    TEXT,
+  example_request_json  TEXT,
+  example_response_json TEXT,
+  docs_url              TEXT,
+  human_summary         TEXT,
+  warnings              TEXT,
+  validation_errors     TEXT,
+  last_synced_at        INTEGER,
+  marketplace_eligible  INTEGER NOT NULL DEFAULT 0,
+  trust_score           INTEGER NOT NULL DEFAULT 0,
+  created_at            INTEGER NOT NULL DEFAULT (unixepoch()),
+  updated_at            INTEGER NOT NULL DEFAULT (unixepoch()),
+  FOREIGN KEY(provider_id) REFERENCES mcp_providers(id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_provider_id ON mcp_tools(provider_id);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_status ON mcp_tools(status);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_marketplace
+  ON mcp_tools(marketplace_eligible, status, category);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_price ON mcp_tools(price_usd);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_risk ON mcp_tools(risk_level);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_local_name ON mcp_tools(local_tool_name);
 
 -- ── Agent-ordered pages ──────────────────────────────────────────────────────
 -- One row per page an agent has ordered. The spec is the source of truth; the

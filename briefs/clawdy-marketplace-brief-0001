@@ -1,0 +1,401 @@
+~/clawdy-marketplace-brief/migrations$ cat 000X_mcp_providers_and_tools.sql
+-- migrations/000X_mcp_providers_and_tools.sql
+-- MCP provider registry + discovered-tool catalog.
+-- Renumber (000X) to follow the project's existing migration sequence.
+-- Apply with: npx wrangler d1 migrations apply clawdyclaw-db --remote
+-- (migrations_dir is set to "migrations" in wrangler.jsonc)
+
+-- ── Providers ───────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS mcp_providers (
+  id            TEXT PRIMARY KEY,
+  name          TEXT NOT NULL,
+  endpoint_url  TEXT NOT NULL,              -- HTTPS only; validated at registration
+  auth_type     TEXT NOT NULL DEFAULT 'none'
+                  CHECK (auth_type IN ('none','oauth','api_key','bearer')),
+  status        TEXT NOT NULL DEFAULT 'registered'
+                  CHECK (status IN ('registered','healthy','unhealthy','quarantined','disabled')),
+  last_health_check_at INTEGER,
+  last_health_status   TEXT,
+  tool_count    INTEGER NOT NULL DEFAULT 0,
+  created_at    INTEGER NOT NULL,
+  updated_at    INTEGER NOT NULL,
+  UNIQUE(endpoint_url)
+);
+
+-- ── Discovered tools (NOT executable until qualified) ───────────
+CREATE TABLE IF NOT EXISTS mcp_tools (
+  id                    TEXT PRIMARY KEY,
+  provider_id           TEXT NOT NULL,
+  provider_tool_name    TEXT NOT NULL,
+  local_tool_name       TEXT NOT NULL,
+  category              TEXT NOT NULL DEFAULT 'uncategorized',
+  description           TEXT,
+  use_case              TEXT,
+
+  -- Lifecycle: discovery never sets beyond 'discovered'.
+  -- Promotion requires the qualification path (Session 2).
+  status        TEXT NOT NULL DEFAULT 'discovered'
+                  CHECK (status IN (
+                    'discovered','validated','beta','certified',
+                    'marketplace_ready','deprecated','quarantined'
+                  )),
+  certification_level TEXT NOT NULL DEFAULT 'none'
+                  CHECK (certification_level IN ('none','prototype','beta','certified','marketplace_ready')),
+  risk_level    TEXT NOT NULL DEFAULT 'unknown'
+                  CHECK (risk_level IN ('unknown','none','low','medium','high','critical')),
+  approval_required INTEGER NOT NULL DEFAULT 0,
+  approval_reason    TEXT,
+  side_effects       TEXT,
+  provider_binding   TEXT,
+
+  -- Pricing in integer cents to avoid float precision issues.
+  -- x402 atomic amount is derived at execution time (one source of truth).
+  price_usd_cents INTEGER NOT NULL DEFAULT 0,
+  cost_tier       TEXT NOT NULL DEFAULT 'free'
+                  CHECK (cost_tier IN ('free','cheap','standard','premium','high_risk','very_high_risk')),
+  price_provenance TEXT,   -- 'provider_declared' | 'platform_reviewed' | 'risk_adjusted'
+
+  previewable         INTEGER NOT NULL DEFAULT 0,
+  dry_run_supported   INTEGER NOT NULL DEFAULT 0,
+  requires_auth       INTEGER NOT NULL DEFAULT 0,
+
+  -- Schemas stored as TEXT (JSON). Acceptable in D1 for a curated catalog.
+  -- Future: move large blobs to R2 (STORAGE bucket) and store an r2_key here.
+  schema_json            TEXT NOT NULL,
+  schema_version         TEXT,   -- hash of normalized schema; enables drift detection
+  output_schema_json     TEXT,
+  example_request_json   TEXT,
+  example_response_json  TEXT,
+  docs_url               TEXT,
+  human_summary          TEXT,
+  warnings               TEXT,
+
+  -- Clef advisory classification (Session 1: advisory only, not authoritative).
+  -- Stored alongside provider self-declaration; discrepancies flag for review.
+  clef_risk_classification TEXT,
+  clef_category           TEXT,
+  clef_confidence         REAL,
+
+  -- Sync vs validation are distinct:
+  -- synced = fetched from provider; validated = passed behavioral checks
+  last_synced_at    INTEGER,
+  last_validated_at INTEGER,
+
+  -- Marketplace visibility: false until qualification promotes the tool.
+  marketplace_eligible INTEGER NOT NULL DEFAULT 0,
+  trust_score    INTEGER NOT NULL DEFAULT 0
+                  CHECK (trust_score >= 0 AND trust_score <= 100),
+
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  FOREIGN KEY(provider_id) REFERENCES mcp_providers(id),
+  UNIQUE(provider_id, provider_tool_name)
+);
+
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_provider_id  ON mcp_tools(provider_id);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_status      ON mcp_tools(status);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_marketplace ON mcp_tools(marketplace_eligible, status, category);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_price        ON mcp_tools(price_usd_cents);
+CREATE INDEX IF NOT EXISTS idx_mcp_tools_trust        ON mcp_tools(trust_score);
+---
+
+MARKETPLACE_IMPLEMENTATION_BRIEF.md
+# Clawdy External MCP Marketplace — Implementation Brief (Definitive)
+
+Two-session implementation in the existing local clone of `amemecometru/clawdy-landing`.
+Session 1 lays the foundation (Clef route, metadata contract, provider discovery — no execution).
+Session 2 builds gated execution, pricing, marketplace API, and Studio UI.
+**Do not begin Session 2 until Session 1 is reviewed and approved by Malachi.**
+
+---
+
+## Architecture — Non-Negotiable
+
+The runtime source of truth remains:
+
+- `worker/api/tools.ts`
+- `worker/api/mcp.ts`
+- `worker/api/executor.ts`
+- `worker/index.ts`
+
+Treat these as closely watched core files. Do not rewrite or broadly refactor them.
+Make only the smallest integration changes required, and explain each change in the
+final report. The external provider registry is an adapter/discovery layer, not a
+replacement for the existing tool registry or execution system. `/mcp/v1` remains the
+single MCP execution surface; do not create a custom route per provider tool.
+
+### Do not (applies to both sessions)
+
+- bypass session authentication
+- bypass x402/payment verification or settlement for priced calls
+- bypass task approval/execution flow for actions with external effects or spend
+- expose raw remote tools directly to MCP clients
+- publish tools that have not passed qualification
+- add fake tools, mock marketplace data, or nonfunctional UI controls
+- change existing tools' behavior/prices/approval semantics without explicit approval
+- add/remove dependencies without Malachi's explicit instruction
+- deploy, push, publish, send, post, charge, or access live secrets
+- create a custom route per remote tool
+- add provider-discovered tools to the executable MCP list (Session 1)
+- make discovered tools marketplace-visible (Session 1)
+
+---
+
+## Session 1 — Foundation: Clef Route, Metadata Contract, Provider Discovery
+
+### Pre-flight
+
+1. Inspect the current working tree; report whether it is clean. Do not overwrite
+   existing user changes.
+2. Read the relevant current files and project instructions. At minimum inspect:
+   - `worker/index.ts`, `worker/api/tools.ts`, `worker/api/mcp.ts`, `worker/api/executor.ts`
+   - `worker/db/schema.ts`, `migrations/` (the actual migration runner convention)
+   - `wrangler.jsonc`, relevant tests and package scripts
+3. **Verify the current Cloudflare Workers AI Clef-flash request shape against official,
+   current Cloudflare documentation.** Do not rely on an unverified example or the
+   awesome-clef README. (Confirmed working shape as of 2026-11: `env.AI.run("@cf/cloudflare/clef-flash", { model, state, questions: { [name]: { type: "choice"|"noul"|"score", instructions, criteria? } } })`.)
+4. Summarize the intended edits before making them. If a necessary operation would
+   add/remove a dependency, deploy, publish, send email, post externally, push, charge
+   money, or access live secrets, stop and ask for explicit permission.
+
+### Scope A — Clef Route
+
+- Add a minimal `POST /api/v1/assistant/route` endpoint using the verified Cloudflare
+  Workers AI API and the existing `AI` binding (`"remote": true` in wrangler.jsonc).
+- Inspect actual environment types/config and make only the minimum required typing or
+  route-wiring changes.
+- Validate method, content type, request shape, and message size; return clear client
+  errors and safe server errors.
+- The model's decision is **advisory routing/classification only**. It must not authorize
+  tool execution, payment, email, webhooks, or any other side effect.
+- Do not build a full chat assistant, conversation database, or assistant UI in this session.
+- Add focused tests for request validation and response/error handling. Do not require
+  live credentials or make tests send external messages.
+- Document the exact local test command and curl request. Do not run `wrangler deploy`.
+
+> **Reuse note:** This same Clef decision layer is reused in Scope C to classify
+> discovered tools. Build the `env.AI.run("@cf/cloudflare/clef-flash", ...)` call as a
+> small shared helper (e.g. `worker/lib/clef.ts`) so both the assistant route and the
+> discovery normalizer call one function, not two duplicated call sites.
+
+### Scope B — Metadata Contract and Quality Checks
+
+- Inspect the existing `ToolDef` definitions and tests before proposing fields.
+- Define a typed, backward-compatible metadata contract for trust, risk, approval
+  disclosure, side effects, price, provider/source, and qualification status.
+- Preserve the existing registry and execution semantics. **Do not claim a tool is
+  certified or marketplace-ready just because metadata fields exist.**
+- Add deterministic validation/qualification checks and tests. Existing tools with
+  incomplete metadata must **fail closed** for marketplace eligibility rather than being
+  silently misrepresented.
+- Do not change which current tools execute, their prices, or their approval behavior.
+- **Do not add a generic "trust score" unless its inputs and meaning are defined and
+  tested; do not infer safety from a remote provider's description.** (Full score
+  definition is Session 2; Session 1 stores `trust_score INTEGER DEFAULT 0` only.)
+
+### Scope C — External MCP Provider Discovery (Not Execution)
+
+- Add provider registration, health-check, MCP `tools/list` discovery, normalization,
+  and persistence as an adapter layer.
+- Provider endpoints must be restricted to safe HTTPS targets and guarded against SSRF,
+  unsafe redirects, private/reserved IP destinations, credentials embedded in URLs, and
+  unreasonable response sizes/timeouts. **If robust protections cannot be implemented and
+  tested in this stack, do not implement arbitrary URL registration; report the blocker.**
+- Treat remote schemas and descriptions as **untrusted input**. Validate and bound their
+  size/shape before storage.
+- Newly discovered records must have `status='discovered'`, `marketplace_eligible=0`.
+  Discovery must never register them into the executable MCP tool list in this session.
+- Include provider ownership/auth model considerations. Never return provider secrets or
+  authorization headers in responses/logs.
+- **Migration convention:** add versioned migration SQL under top-level `migrations/`
+  (wrangler.jsonc sets `migrations_dir: "migrations"`). Do not leave migration SQL only
+  under `worker/db/`. The provided `migrations/000X_mcp_providers_and_tools.sql` defines
+  both `mcp_providers` and `mcp_tools` — renumber to follow the existing sequence.
+- Before choosing tables/columns, inspect the existing schema and migration runner. Use
+  foreign keys, uniqueness constraints, indexes, and bounded status values (CHECK
+  constraints) where appropriate.
+- Implement only the provider/discovery routes needed for registration, listing, health,
+  and sync. Protect mutation routes using the project's existing session/auth conventions.
+  **Do not invent an admin role if none exists; report the authorization limitation and
+  fail closed.**
+
+#### Clef advisory classification during normalization (NEW)
+
+After normalizing a discovered tool's schema into the internal format, run Clef-flash to
+produce an **advisory** classification — store it alongside the provider's self-declaration:
+
+- `clef_risk_classification` (none/low/medium/high/critical)
+- `clef_category` (advisory category)
+- `clef_confidence` (0–1)
+
+This is **advisory only** — it does not set `risk_level`, `approval_required`, or
+`marketplace_eligible`. Discrepancies between the provider's declared risk and Clef's
+classification are stored in `warnings` and flag the tool for human review. This reuses
+the shared Clef helper from Scope A and the same `env.AI` binding.
+
+#### Seed providers (NEW)
+
+Seed the provider registry with Cloudflare's managed remote MCP servers as the initial
+curated set. These are OAuth-authenticated, Cloudflare-operated, and trustworthy:
+
+- `https://docs.mcp.cloudflare.com/mcp` — Documentation
+- `https://blog.mcp.cloudflare.com/mcp` — Cloudflare Blog
+- `https://browser.mcp.cloudflare.com/mcp` — Browser Run
+- `https://containers.mcp.cloudflare.com/mcp` — Containers
+- `https://casb.mcp.cloudflare.com/mcp` — Cloudflare One CASB
+- `https://dex.mcp.cloudflare.com/mcp` — Digital Experience Monitoring
+
+Seed these as `status='registered'` (not healthy until health-check runs). Do not auto-sync
+on registration in this session; sync is a separate explicit action.
+
+### Session 1 Exit
+
+- Run only appropriate local checks/tests available in the repository; do not install
+  dependencies. Do not run any test that could use production credentials, charge funds,
+  or send external communications.
+- Report:
+  1. files changed;
+  2. migration and registration details;
+  3. routes added;
+  4. tests/checks run and results;
+  5. security limitations, especially SSRF and provider authentication;
+  6. confirmation that discovered tools are not executable or published;
+  7. exact local Clef test instructions;
+  8. any decisions requiring Malachi.
+- Then **STOP** and await approval. Do not proceed to Session 2.
+
+---
+
+## Session 2 — Gated Execution, Pricing, Marketplace API & UI
+
+### Pre-flight
+NON-NEGOTIABLE:
+
+Do not begin until Malachi has explicitly approved the completed Session 1 report. First
+inspect the current tree and Session 1 changes; preserve user changes. If Session 1 was
+not completed or approved, STOP and ask.
+
+Before editing:
+1. Re-read the current implementation and tests, especially the four watched core files,
+   provider/discovery code and D1 migrations from Session 1, `worker/api/tasks.ts`,
+   `worker/lib/x402.ts`, Studio routing/components.
+2. Write a short integration plan identifying the exact changes to the four watched core
+   files. Wait for Malachi's approval if the plan requires broad changes, changes to
+   existing gate behavior, new dependencies, or any live/production action.
+
+ONCE VERIFIED:
+begin scope.
+### Scope A — Safe Provider-Tool Execution
+
+- Design a generic adapter that maps a qualified local tool identity to its provider and
+  remote tool name.
+- Validate arguments against the stored schema before forwarding; validate/limit provider
+  responses before returning them.
+- Use only provider credentials stored and accessed through the existing secure credential
+  model. Never accept arbitrary caller-provided authorization headers or expose secrets.
+- Protect calls against SSRF, unsafe redirects, private/reserved destinations, oversized
+  payloads, and unreasonable timeouts.
+- **Recheck provider/tool status, schema version, and marketplace/execution eligibility at
+  call time; fail closed if stale, disabled, unhealthy, or unqualified.** Compare the
+  stored `schema_version` hash against a fresh `tools/list` fetch; if drifted, quarantine
+  and refuse execution.
+- Ensure all remote calls pass through the existing `/mcp/v1` auth, x402, approval, task
+  execution, and settlement architecture. Do not assume that merely adding a remote
+  executor case preserves those gates — trace and test the complete call path.
+- If the current MCP approval flow cannot safely execute a remote action after approval,
+  do not weaken the gate or ship a bypass. Report the needed design decision and stop that
+  portion.
+
+### Scope B — Pricing and Qualification
+
+- Use explicit reviewed pricing and cost provenance. Do not hard-code speculative market
+  price ranges or blanket percentage markup as "industry standard."
+- Keep provider cost, platform fee, user price, and payment/settlement behavior distinct
+  and auditable. Store `price_provenance` (`provider_declared` / `platform_reviewed` /
+  `risk_adjusted`).
+- Price is stored as **integer cents** (`price_usd_cents`). The x402 atomic amount is
+  derived at execution time from cents — one source of truth, no separate `x402_price_usd`
+  column.
+- Do not expose a paid tool unless its price is enforced by the existing payment mechanism
+  and the user can see it before execution.
+- Qualification must be deterministic and fail closed. Require validated schema,
+  purpose/docs, output contract or bounded output behavior, explicit risk/side effects,
+  approval policy, price provenance where paid, provider health, freshness, and
+  test/validation evidence.
+
+#### Trust score — defined inputs (NEW)
+
+The numeric `trust_score` (0–100) must have defined, tested inputs. **Metadata
+completeness alone is insufficient.** Required composition:
+
+| Component | Max pts | Evidence |
+|---|---|---|
+| Metadata completeness | 25 | schema, use_case, description, output_schema, human_summary, side_effects all present and valid |
+| Behavioral validation | 35 | dry-run executed (if `dry_run_supported`); output matched `output_schema_json`; no errors; within latency budget |
+| Provider health & freshness | 15 | provider `status='healthy'`; `last_synced_at` within threshold; `last_validated_at` recent |
+| Clef classification confidence | 15 | `clef_confidence` high; no discrepancy between Clef and declared risk |
+| Schema stability | 10 | `schema_version` unchanged since last validation (no drift) |
+
+Tiers: **85+ marketplace_ready · 70–84 certified · 50–69 beta · <50 prototype.**
+Do not equate score with security certification. A tool below 85 is never
+`marketplace_eligible=1`.
+
+#### Scheduled re-validation and drift detection (NEW)
+
+- Add a scheduled re-validation that re-runs health checks and drift detection on a
+  cadence (cron trigger or queue-driven). If adding a `[triggers] crons` entry to
+  wrangler.jsonc, flag it as a config change requiring Malachi's approval.
+- On each re-validation: fetch fresh `tools/list`, compare `schema_version`; if drifted,
+  set `status='quarantined'`, `marketplace_eligible=0`. If provider unhealthy, same.
+- `last_validated_at` is updated only when behavioral checks pass; `last_synced_at` updates
+  on any successful fetch. The distinction matters for the trust score.
+
+### Scope C — Marketplace API and Studio UI
+
+- Add marketplace endpoints only for qualified tools. Support documented filters:
+  category, provider, price bounds, risk, trust/qualification level, approval requirement.
+- **Return only marketplace-eligible, active records; enforce this server-side, not just
+  in the UI.** The API must never return `marketplace_eligible=0` or non-`marketplace_ready`
+  tools in marketplace listing endpoints.
+- Build a responsive Studio marketplace using the project's existing UI stack and
+  components. `lucide-react` is already available; do not add a component-library
+  dependency without explicit approval. Treat "shadcn-style" as a design pattern if the
+  repo does not already use shadcn.
+- Use a bento/card layout with search and practical filters, not an unbounded
+  1,000–2,000-item render.
+- Cards must disclose before any run action:
+  - what the tool does and provider;
+  - price and billing basis;
+  - risk and side effects;
+  - whether human approval is required and why;
+  - required account/connection status;
+  - qualification/status and freshness.
+- Detail view may show validated input schema, output behavior, examples, provider
+  status, and approval explanation.
+- **Every control must work against a real endpoint.** If an action is not implemented
+  and safe, omit it — no fake "Run," "Buy," or "Preview" button.
+- Marketplace discovery/listing must not itself grant tool execution rights.
+
+### Session 2 Exit
+
+- Add tests for server-side eligibility filtering, metadata validation, provider
+  execution safety, payment/approval gate enforcement, auth failures, provider
+  failure/timeout, invalid input/output, and trust-score computation where feasible.
+- Use mocks/fakes only in automated tests; never present test fixtures as live
+  marketplace entries.
+- Run the project's appropriate build, type-check, and test commands if dependencies are
+  already installed. Do not install dependencies.
+- Do not run live provider calls, production billing, external email/webhooks, or
+  deployment.
+- Report:
+  1. files changed and why each watched core file changed;
+  2. D1 migration changes;
+  3. routes and execution flow;
+  4. qualification and price provenance rules;
+  5. trust-score computation and test evidence;
+  6. re-validation/drift-detection behavior;
+  7. UI behavior and any omitted actions;
+  8. tests/checks and results;
+  9. unresolved risks and any decisions requiring Malachi.
+- Then **STOP** and await approval. Do not deploy or begin further work.
+book@penguin:~/clawdy-marketplace-brief$ 

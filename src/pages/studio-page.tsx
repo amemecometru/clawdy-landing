@@ -8,6 +8,7 @@ import { ModelsPage } from "@/pages/studio/models-page";
 import { SandboxPage } from "@/pages/studio/sandbox-page";
 import { VaultPage } from "@/pages/studio/vault-page";
 import { ToolsBoard } from "@/pages/studio/tools-board";
+import { MarketplacePage } from "@/pages/studio/marketplace-page";
 
 type Section =
   | "command"
@@ -15,6 +16,7 @@ type Section =
   | "queue"
   | "telemetry"
   | "tools"
+  | "marketplace"
   | "models"
   | "sandbox"
   | "vault";
@@ -25,6 +27,7 @@ const NAV: Array<{ path: Section; label: string; icon: string; badge?: string }>
   { path: "queue", label: "Approval Queue", icon: "⚑", badge: "HITL" },
   { path: "telemetry", label: "Telemetry", icon: "⇄" },
   { path: "tools", label: "Tool Registry", icon: "⚒" },
+  { path: "marketplace", label: "Marketplace", icon: "◈", badge: "BETA" },
   { path: "models", label: "Models", icon: "✦" },
   { path: "sandbox", label: "Sandbox", icon: "◪" },
   { path: "vault", label: "API Vault", icon: "🔑" },
@@ -36,6 +39,7 @@ const REAL_PATH: Record<Section, string> = {
   queue: "/studio/queue",
   telemetry: "/studio/telemetry",
   tools: "/studio/tools",
+  marketplace: "/studio/marketplace",
   models: "/studio/models",
   sandbox: "/studio/sandbox",
   vault: "/studio/vault",
@@ -46,6 +50,7 @@ function fromSearchPath(pathname: string): Section {
   if (pathname.startsWith("/studio/queue")) return "queue";
   if (pathname.startsWith("/studio/telemetry")) return "telemetry";
   if (pathname.startsWith("/studio/tools")) return "tools";
+  if (pathname.startsWith("/studio/marketplace")) return "marketplace";
   if (pathname.startsWith("/studio/models")) return "models";
   if (pathname.startsWith("/studio/sandbox")) return "sandbox";
   if (pathname.startsWith("/studio/vault")) return "vault";
@@ -60,7 +65,6 @@ function viewParam(): "operator" | "agent" | null {
 /**
  * Central Station — the routed Studio workspace.
  * Eight sections, each dual-mode: Human Operator vs Agent MCP Schema.
- * The side rail carries the [+ WidgetFeed] mount action for the dashboard grid.
  */
 export default function StudioPage() {
   const [section, setSection] = React.useState<Section>(() => fromSearchPath(window.location.pathname));
@@ -85,13 +89,13 @@ export default function StudioPage() {
       nav={NAV.map((n) => ({ ...n, path: REAL_PATH[n.path] }))}
       activePath={REAL_PATH[section]}
       onNavigate={goto}
-      widgetFeedAction={() => goto("/studio?widgetfeed=1")}
       className="bg-obsidian text-porcelain"
     >
       {section === "board" && <ToolsBoard />}
       {section === "queue" && <ApprovalQueue mode={mode} onMode={setMode} />}
       {section === "telemetry" && <TelemetryPage mode={mode} onMode={setMode} />}
       {section === "tools" && <ToolRegistry mode={mode} onMode={setMode} />}
+      {section === "marketplace" && <MarketplacePage mode={mode} onMode={setMode} />}
       {section === "models" && <ModelsPage mode={mode} onMode={setMode} />}
       {section === "sandbox" && <SandboxPage mode={mode} onMode={setMode} />}
       {section === "vault" && <VaultPage mode={mode} onMode={setMode} onNavigate={goto} />}
