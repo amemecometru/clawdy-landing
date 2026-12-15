@@ -244,3 +244,47 @@ export async function runModel(
   });
   return decode(res);
 }
+
+// ── Skills Library ──────────────────────────────────────────────────────────
+
+export interface SkillTeam {
+  id: string;
+  name: string;
+  count: number;
+}
+
+export interface SkillSummary {
+  slug: string;
+  name: string;
+  team: string;
+  description: string;
+  whenToUse: string[];
+  install: string | null;
+  sourceUrl: string | null;
+  license: string;
+  bodyPublishable: boolean;
+  requiredKeys: string[];
+  file: string;
+}
+
+export interface SkillDetail extends SkillSummary {
+  body: string | null;
+  bodyNote: string | null;
+}
+
+export interface SkillList {
+  teams: SkillTeam[];
+  skills: SkillSummary[];
+  count: number;
+  total: number;
+}
+
+export async function fetchSkills(): Promise<SkillList> {
+  const res = await fetch(`/api/v1/skills`);
+  return decode(res);
+}
+
+export async function fetchSkill(team: string, skill: string): Promise<SkillDetail> {
+  const res = await fetch(`/api/v1/skills/${encodeURIComponent(team)}/${encodeURIComponent(skill)}`);
+  return decode(res);
+}

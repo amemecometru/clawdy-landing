@@ -38,6 +38,8 @@ import qualify from "./api/qualify";
 import rooms from "./api/rooms";
 import pages, { hosted as hostedPages } from "./api/pages";
 import discord from "./api/discord";
+import skills from "./api/skills";
+import { consumeTaskQueue, type QueueEnv } from "./api/discord-queue";
 import { migrate } from "./db/schema";
 import { processDueFollowUps } from "./api/outreach";
 
@@ -48,6 +50,8 @@ export interface ClawdyEnv {
   SESSIONS: KVNamespace;
   /** Studio collaboration rooms. One instance per room; see worker/agents/studio-room.ts. */
   StudioRoom: DurableObjectNamespace;
+  /** Workers AI backbone (bound in wrangler.jsonc). */
+  AI: Ai;
   GOOGLE_CLIENT_ID: string;
   GOOGLE_CLIENT_SECRET: string;
   AUTH_SECRET: string;
@@ -92,6 +96,8 @@ export interface ClawdyEnv {
   DISCORD_OWNER_ID?: string;
   /** Async execution pipeline producer (clawdyclaw-tasks). */
   TASK_QUEUE?: Queue;
+  /** Discord bot token (secret). Posts results when an interaction token expired. */
+  DISCORD_BOT_TOKEN?: string;
 }
 
 // ── Root app ──────────────────────────────────────────────────────────────────
@@ -181,6 +187,12 @@ app.route("/api/v1/rooms", rooms);
 // source out) and the hosted pages themselves, served below.
 
 app.route("/api/v1/pages", pages);
+
+// ── Skills Library (the catalog agents load from) ────────────────────────────
+// Public read API over worker/skills-library/catalog.ts. The Studio pages and
+// the agent runtime read the same catalog.
+
+app.route("/api/v1/skills", skills);
 
 // Hosted page delivery. Mounted at the root because the public URL is
 // https://mcp.clawdyclaw.com/p/<slug> with no /api prefix.
@@ -334,6 +346,16 @@ export default {
     await ensureDB(env.DB);
     const { checked, queued } = await processDueFollowUps(env.DB);
     console.log(`[cron] follow-ups checked=${checked} queued=${queued}`);
+  },
+  /**
+   * Queue consumer for clawdyclaw-tasks (declared in wrangler.jsonc).
+   * Discord command jobs are dispatched and answered in channel by
+   * worker/api/discord-queue.ts; retries and the dead-letter queue are
+   * the platform's, configured in wrangler.jsonc.
+   */
+  async queue(batch: MessageBatch<unknown>, env: ClawdyEnv, _ctx: ExecutionContext): Promise<void> {
+    await ensureDB(env.DB);
+    await consumeTaskQueue(env as unknown as QueueEnv, batch);
   },
 };
 

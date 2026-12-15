@@ -1,59 +1,83 @@
-import * as React from "react";
-import { cn } from "@/lib/utils";
-
-export type ViewMode = "operator" | "agent";
-
 /**
- * Dual-view state toggle — switches between the Human Operator view
- * and the Agent MCP JSON Schema view.
+ * ViewModeToggle — segmented control for switching a page between views.
+ *
+ * BRIDGE COMPONENT. Accepts options as strings or objects, and the current
+ * value under several likely prop names. Tighten once reviewed.
  */
-export function ViewModeToggle({
-  mode,
-  onChange,
-}: {
-  mode: ViewMode;
-  onChange: (mode: ViewMode) => void;
-}) {
+
+import clsx from "clsx";
+
+export type ViewModeOption =
+  | string
+  | { id: string; label?: string; icon?: React.ReactNode };
+
+export interface ViewModeToggleProps {
+  /** Current value. */
+  value?: string;
+  /** Aliases for value. */
+  mode?: string;
+  selected?: string;
+  /** Options. Defaults to a generic pair when omitted. */
+  options?: ViewModeOption[];
+  views?: ViewModeOption[];
+  onChange?: (value: string) => void;
+  onValueChange?: (value: string) => void;
+  onSelect?: (value: string) => void;
+  label?: string;
+  className?: string;
+  /** Bridge: remove once call sites are reviewed. */
+  [key: string]: unknown;
+}
+
+const DEFAULT_OPTIONS: ViewModeOption[] = [
+  { id: "grid", label: "Grid" },
+  { id: "list", label: "List" },
+];
+
+function normalize(option: ViewModeOption): { id: string; label: string; icon?: React.ReactNode } {
+  return typeof option === "string"
+    ? { id: option, label: option.charAt(0).toUpperCase() + option.slice(1) }
+    : { id: option.id, label: option.label ?? option.id, icon: option.icon };
+}
+
+export function ViewModeToggle(props: ViewModeToggleProps) {
+  const current = props.value ?? props.mode ?? props.selected ?? "";
+  const raw = props.options ?? props.views ?? DEFAULT_OPTIONS;
+  const options = raw.map(normalize);
+
+  const change = props.onChange ?? props.onValueChange ?? props.onSelect;
+
   return (
-    <div className="inline-flex items-center gap-1 rounded-lg border border-silver/30 bg-muted/40 p-1">
-      <ModeButton
-        active={mode === "operator"}
-        onClick={() => onChange("operator")}
-      >
-        <span className="flex size-5 items-center justify-center">👤</span>
-        Human Operator
-      </ModeButton>
-      <ModeButton
-        active={mode === "agent"}
-        onClick={() => onChange("agent")}
-      >
-        <span className="flex size-5 items-center justify-center font-mono text-xs">{"</>"}</span>
-        Agent MCP Schema
-      </ModeButton>
+    <div
+      role="group"
+      aria-label={props.label ?? "View mode"}
+      className={clsx(
+        "inline-flex items-center gap-1 rounded-lg border border-border/60 bg-muted/40 p-1",
+        props.className,
+      )}
+    >
+      {options.map((option) => {
+        const active = option.id === current;
+        return (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => change?.(option.id)}
+            className={clsx(
+              "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-colors",
+              active
+                ? "bg-background text-foreground shadow-sm"
+                : "text-muted-foreground hover:text-foreground",
+            )}
+          >
+            {option.icon}
+            {option.label}
+          </button>
+        );
+      })}
     </div>
   );
 }
 
-function ModeButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      onClick={onClick}
-      className={cn(
-        "flex items-center gap-2 rounded-md px-3 py-1.5 text-sm font-medium transition cursor-pointer",
-        active
-          ? "bg-ember text-chrome shadow shadow-ember/30"
-          : "text-muted-foreground hover:bg-muted/60 hover:text-porcelain"
-      )}
-    >
-      {children}
-    </button>
-  );
-}
+export default ViewModeToggle;

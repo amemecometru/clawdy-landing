@@ -447,6 +447,44 @@ CREATE TABLE IF NOT EXISTS page_orders (
 );
 
 CREATE INDEX IF NOT EXISTS idx_page_orders_page ON page_orders(page_id, created_at DESC);
+
+-- ── Skills library ──────────────────────────────────────────────────────────
+-- Metadata only. Bodies live in R2, keyed by slug, and are read one at a time
+-- by loadSkill(). The Worker bundle never inlines the corpus.
+-- Mirrors migrations/0012_skills.sql and migrations/0014_skills_trust.sql.
+
+CREATE TABLE IF NOT EXISTS skill_teams (
+  id   TEXT PRIMARY KEY,
+  name TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS skills (
+  slug             TEXT PRIMARY KEY,
+  name             TEXT NOT NULL,
+  team             TEXT NOT NULL,
+  description      TEXT NOT NULL DEFAULT '',
+  when_to_use      TEXT NOT NULL DEFAULT '[]',
+  install          TEXT,
+  source_url       TEXT,
+  license          TEXT NOT NULL DEFAULT 'unknown',
+  body_publishable INTEGER NOT NULL DEFAULT 0,
+  required_keys    TEXT NOT NULL DEFAULT '[]',
+  file             TEXT NOT NULL,
+  body_bytes       INTEGER NOT NULL DEFAULT 0,
+  body_r2_key      TEXT,
+  -- sha256 of the fetched body: a skill changing under us is an event.
+  body_sha256      TEXT,
+  -- May an agent execute this as instructions? Separate from licensing.
+  trusted          INTEGER NOT NULL DEFAULT 0,
+  manifest_url     TEXT,
+  fetched_at       INTEGER,
+  ingested_at      INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_skills_team        ON skills (team);
+CREATE INDEX IF NOT EXISTS idx_skills_name        ON skills (name);
+CREATE INDEX IF NOT EXISTS idx_skills_publishable ON skills (body_publishable);
+CREATE INDEX IF NOT EXISTS idx_skills_trusted     ON skills (trusted);
 `;
 
 /**

@@ -9,6 +9,7 @@ import { SandboxPage } from "@/pages/studio/sandbox-page";
 import { VaultPage } from "@/pages/studio/vault-page";
 import { ToolsBoard } from "@/pages/studio/tools-board";
 import { MarketplacePage } from "@/pages/studio/marketplace-page";
+import { SkillsPage } from "@/pages/studio/skills-page";
 
 type Section =
   | "command"
@@ -17,6 +18,7 @@ type Section =
   | "telemetry"
   | "tools"
   | "marketplace"
+  | "skills"
   | "models"
   | "sandbox"
   | "vault";
@@ -28,6 +30,7 @@ const NAV: Array<{ path: Section; label: string; icon: string; badge?: string }>
   { path: "telemetry", label: "Telemetry", icon: "⇄" },
   { path: "tools", label: "Tool Registry", icon: "⚒" },
   { path: "marketplace", label: "Marketplace", icon: "◈", badge: "BETA" },
+  { path: "skills", label: "Skills Library", icon: "⁂" },
   { path: "models", label: "Models", icon: "✦" },
   { path: "sandbox", label: "Sandbox", icon: "◪" },
   { path: "vault", label: "API Vault", icon: "🔑" },
@@ -40,6 +43,7 @@ const REAL_PATH: Record<Section, string> = {
   telemetry: "/studio/telemetry",
   tools: "/studio/tools",
   marketplace: "/studio/marketplace",
+  skills: "/studio/skills",
   models: "/studio/models",
   sandbox: "/studio/sandbox",
   vault: "/studio/vault",
@@ -51,6 +55,7 @@ function fromSearchPath(pathname: string): Section {
   if (pathname.startsWith("/studio/telemetry")) return "telemetry";
   if (pathname.startsWith("/studio/tools")) return "tools";
   if (pathname.startsWith("/studio/marketplace")) return "marketplace";
+  if (pathname.startsWith("/studio/skills")) return "skills";
   if (pathname.startsWith("/studio/models")) return "models";
   if (pathname.startsWith("/studio/sandbox")) return "sandbox";
   if (pathname.startsWith("/studio/vault")) return "vault";
@@ -96,6 +101,7 @@ export default function StudioPage() {
       {section === "telemetry" && <TelemetryPage mode={mode} onMode={setMode} />}
       {section === "tools" && <ToolRegistry mode={mode} onMode={setMode} />}
       {section === "marketplace" && <MarketplacePage mode={mode} onMode={setMode} />}
+      {section === "skills" && <SkillsPage mode={mode} onMode={setMode} />}
       {section === "models" && <ModelsPage mode={mode} onMode={setMode} />}
       {section === "sandbox" && <SandboxPage mode={mode} onMode={setMode} />}
       {section === "vault" && <VaultPage mode={mode} onMode={setMode} onNavigate={goto} />}

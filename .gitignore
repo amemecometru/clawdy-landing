@@ -56,3 +56,4 @@ env.d.ts
 # Editor and OS
 .DS_Store
 *.swp
+path/to/file

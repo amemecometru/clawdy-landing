@@ -164,3 +164,75 @@ Operator (owner only):
 - Boss status: captured / at large, one line each.
 - New subordinates found, named plainly.
 - Next phase proposed, awaiting his go. Nothing deploys on momentum.
+
+
+## Status log - (12-12-2026:9:36pm).
+- Phase 1 CLOSED 2026-12-12: app created, token stored, perms trimmed
+- Phase 2 DONE LOCALLY 2026-12-12: endpoint tested 8/8, not deployed
+- Phase 3 DONE LOCALLY 2026-12-13: consumer declared + queue handler, 18 new tests, not deployed
+- Phase 4: deploy + invite + first command, gated on his go
+
+## Phase 3 verdict (2026-12-13)
+
+DONE / NOT DONE per checkbox
+
+- [x] Consumer for clawdyclaw-tasks declared in root wrangler.jsonc -
+      DONE. wrangler.jsonc:109-117 (max_batch_size 10, max_batch_timeout 5,
+      max_retries 3, dead_letter_queue clawdyclaw-tasks-dlq). Rebuilt with
+      `npx vite build`; dist/clawdyclaw/wrangler.json now carries the
+      consumer. `wrangler deploy --dry-run` passes.
+- [x] Queue handler in the Worker entry dispatching by job type to the
+      existing execution path - DONE. worker/index.ts:349-352 exports
+      `queue()` -> consumeTaskQueue. worker/api/discord-queue.ts:113
+      classifies each message (parseMessage:75): `discord.command` jobs run
+      through runCommand:190; anything else from another producer is acked
+      and left alone. `ask` answers on the bound Workers AI
+      (@cf/meta/llama-3.3-70b-instruct-fp8-fast) and falls back to the
+      executor's `model_infer` when there is no AI binding. tools / jobs /
+      status / project / approvals / vault are answered from the existing
+      registry and D1 reads. build / run / deploy are registered but not
+      wired - they say so instead of guessing.
+- [x] Discord-origin jobs carry interaction token + channel ID so
+      completion posts back as followup; studio/API jobs unchanged - DONE.
+      The job shape already carried them (worker/api/discord.ts:23-37).
+      worker/api/discord-reply.ts:108 delivers: interaction webhook first
+      (PATCH .../messages/@original), bot-token channel message when the
+      15-minute token is gone and channel ID is known. Studio/API jobs never
+      touch this path (acked at discord-queue.ts:123).
+- [x] Retry + dead-letter behavior stated explicitly; no silent drops -
+      DONE. Success -> ack (discord-queue.ts:169). Transient failure or
+      failed delivery -> retry (:163), platform retries up to max_retries=3
+      then parks the message on clawdyclaw-tasks-dlq. Malformed messages and
+      non-Discord jobs are acked with a log line (:128, :123) because retrying
+      cannot fix them. Every Discord job gets a `tasks` row `DX-<interaction id>`
+      so a message that dies in the DLQ is still visible in D1.
+- [x] REPORT: consumer config diff, one end-to-end test job traced
+      enqueue -> run -> result - DONE.
+      Consumer config diff: `"consumers": [...]` added under `queues` in
+      wrangler.jsonc (was producer only).
+      End-to-end trace: test/discord-queue.test.ts "end to end: enqueue ->
+      run -> result" signs a real `/clawdy ask` interaction, the endpoint
+      verifies it and enqueues (type 5 deferred), the consumer runs it on a
+      fake AI binding and PATCHes the answer to the interaction webhook.
+      Full suite: 223 passed, 2 skipped. `npx tsc --noEmit` clean.
+
+Boss status
+- Boss 1 (Discord app): captured.
+- Boss 2 (interactions endpoint): captured locally, not deployed.
+- Boss 3 (queue consumer): captured locally, not deployed.
+
+New subordinates found
+- AI binding required at runtime for `ask`: the command answers on the
+  bound Workers AI, so a working AI binding (or a vault key for the
+  executor fallback) is a prerequisite for a useful answer. Missing it is
+  handled (fallback, then a plain failure message) but not invented.
+- Interaction token expiry (15 min) is real for long jobs: handled by the
+  bot-token fallback, which needs DISCORD_BOT_TOKEN + channel ID.
+- Dead-letter queue `clawdyclaw-tasks-dlq` must exist (or be created at
+  deploy) in his account; wrangler does not create it from a consumer entry.
+- `dist/clawdyclaw/.dev.vars` is still copied into build output (hardening
+  list, unchanged).
+
+Next phase proposed: Phase 4 (deploy + invite + first command), awaiting
+his go. Nothing deploys on momentum.
+
