@@ -112,11 +112,11 @@ CREATE TABLE IF NOT EXISTS professionals (
   resume_content        TEXT,
   source                TEXT NOT NULL DEFAULT 'manual' CHECK (source IN ('manual', 'linkedin', 'job_board', 'referral')),
   status                TEXT NOT NULL DEFAULT 'lead' CHECK (status IN ('lead', 'qualified', 'in_design', 'approved', 'live', 'cancelled')),
-  tier                  TEXT NOT NULL DEFAULT 'basic' CHECK (tier IN ('basic', 'professional', 'sophisticated')),
+  -- tier, domain_tld and professional_email are no longer duplicated here:
+  -- they live on the site (page_builds), the domain (domains) and the address
+  -- (email_identities) respectively. See PHASE-3-unify-sites.
   domain_preference     TEXT,
-  domain_tld            TEXT NOT NULL DEFAULT '.com',
   domain_custom_tld     TEXT,
-  professional_email    TEXT,
   budget_range          TEXT NOT NULL DEFAULT 'flexible' CHECK (budget_range IN ('flexible', 'under_200', '200_500', '500_plus')),
   notes                 TEXT,
   qualification_score   REAL NOT NULL DEFAULT 0,
@@ -128,57 +128,62 @@ CREATE TABLE IF NOT EXISTS professionals (
 
 CREATE INDEX IF NOT EXISTS idx_professionals_owner ON professionals(owner_sub, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_professionals_status ON professionals(owner_sub, status);
-CREATE INDEX IF NOT EXISTS idx_professionals_tier ON professionals(owner_sub, tier);
 CREATE INDEX IF NOT EXISTS idx_professionals_source ON professionals(owner_sub, source);
 
-CREATE TABLE IF NOT EXISTS professional_sites (
-  id                        TEXT PRIMARY KEY,
-  professional_id           TEXT NOT NULL REFERENCES professionals(id),
-  tier                      TEXT NOT NULL CHECK (tier IN ('basic', 'professional', 'sophisticated')),
-  status                    TEXT NOT NULL DEFAULT 'draft' CHECK (status IN ('draft', 'awaiting_approval', 'approved', 'deployed', 'live', 'archived')),
-  hero_headline             TEXT,
-  hero_tagline              TEXT,
-  about_summary             TEXT,
-  profile_image_url         TEXT,
-  domain_name               TEXT,
-  domain_tld                TEXT NOT NULL DEFAULT '.com',
-  domain_status             TEXT NOT NULL DEFAULT 'checking' CHECK (domain_status IN ('checking', 'available', 'reserved', 'registered', 'failed')),
-  domain_registrar          TEXT,
-  domain_nameservers        TEXT,
-  site_url                  TEXT,
-  professional_email        TEXT,
-  email_routing_status      TEXT NOT NULL DEFAULT 'pending' CHECK (email_routing_status IN ('pending', 'configured', 'failed')),
-  email_inbound_target      TEXT,
-  portfolio_items           TEXT,
-  meta_description          TEXT,
-  og_title                  TEXT,
-  og_image                  TEXT,
-  submitted_for_review_at   INTEGER,
-  approved_by               TEXT REFERENCES sessions(sub),
-  approved_at               INTEGER,
-  approval_notes            TEXT,
-  deployed_at               INTEGER,
-  deployed_by               TEXT,
-  last_updated_at           INTEGER,
-  created_at                INTEGER NOT NULL DEFAULT (unixepoch()),
-  updated_at                INTEGER NOT NULL DEFAULT (unixepoch())
+-- ── Domains ────────────────────────────────────────────────────────────────
+-- One row per hostname. hostname is the label the site API calls
+-- domain_name (e.g. "jane-doe"); tld is stored beside it (e.g. ".dev").
+-- page_id is nullable so a domain can exist before a site does.
+
+CREATE TABLE IF NOT EXISTS domains (
+  id          TEXT PRIMARY KEY,
+  owner_sub   TEXT NOT NULL REFERENCES sessions(sub),
+  hostname    TEXT,
+  tld         TEXT NOT NULL DEFAULT '.com',
+  status      TEXT NOT NULL DEFAULT 'checking'
+              CHECK (status IN ('checking', 'available', 'reserved', 'registered', 'failed')),
+  registrar   TEXT,
+  nameservers TEXT,
+  page_id     TEXT REFERENCES page_builds(id),
+  created_at  INTEGER NOT NULL DEFAULT (unixepoch())
 );
 
-CREATE INDEX IF NOT EXISTS idx_professional_sites_professional ON professional_sites(professional_id, created_at DESC);
-CREATE INDEX IF NOT EXISTS idx_professional_sites_status ON professional_sites(status);
+CREATE INDEX IF NOT EXISTS idx_domains_owner ON domains(owner_sub, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_domains_page ON domains(page_id);
 
-CREATE TABLE IF NOT EXISTS professional_site_sections (
-  id                    TEXT PRIMARY KEY,
-  professional_site_id  TEXT NOT NULL REFERENCES professional_sites(id),
-  section_type          TEXT NOT NULL CHECK (section_type IN ('hero', 'about', 'portfolio', 'services', 'testimonials', 'blog', 'cta')),
-  tier_minimum          TEXT NOT NULL CHECK (tier_minimum IN ('basic', 'professional', 'sophisticated')),
-  content               TEXT NOT NULL,
-  display_order         INTEGER NOT NULL DEFAULT 0,
-  enabled               INTEGER NOT NULL DEFAULT 1,
-  created_at            INTEGER NOT NULL DEFAULT (unixepoch())
+-- ── Email identities ───────────────────────────────────────────────────────
+-- One row per address. Replaces the professional_email / routing / inbound
+-- columns that were duplicated across professionals and professional_sites.
+
+CREATE TABLE IF NOT EXISTS email_identities (
+  id             TEXT PRIMARY KEY,
+  owner_sub      TEXT NOT NULL REFERENCES sessions(sub),
+  address        TEXT NOT NULL,
+  routing_status TEXT NOT NULL DEFAULT 'pending'
+                 CHECK (routing_status IN ('pending', 'configured', 'failed')),
+  inbound_target TEXT,
+  created_at     INTEGER NOT NULL DEFAULT (unixepoch())
 );
 
-CREATE INDEX IF NOT EXISTS idx_site_sections_site ON professional_site_sections(professional_site_id, display_order);
+CREATE INDEX IF NOT EXISTS idx_email_identities_owner ON email_identities(owner_sub, created_at DESC);
+
+-- ── Page sections ──────────────────────────────────────────────────────────
+-- Tier-gated content blocks for any page_builds row. Replaces
+-- professional_site_sections; tier_minimum is the only tier gating we have
+-- and it is preserved verbatim.
+
+CREATE TABLE IF NOT EXISTS page_sections (
+  id            TEXT PRIMARY KEY,
+  page_id       TEXT NOT NULL REFERENCES page_builds(id),
+  section_type  TEXT NOT NULL CHECK (section_type IN ('hero', 'about', 'portfolio', 'services', 'testimonials', 'blog', 'cta')),
+  tier_minimum  TEXT NOT NULL CHECK (tier_minimum IN ('basic', 'professional', 'sophisticated')),
+  content       TEXT NOT NULL,
+  display_order INTEGER NOT NULL DEFAULT 0,
+  enabled       INTEGER NOT NULL DEFAULT 1,
+  created_at    INTEGER NOT NULL DEFAULT (unixepoch())
+);
+
+CREATE INDEX IF NOT EXISTS idx_page_sections_page ON page_sections(page_id, display_order);
 
 CREATE TABLE IF NOT EXISTS professional_campaigns (
   id          TEXT PRIMARY KEY,
@@ -278,9 +283,9 @@ CREATE TABLE IF NOT EXISTS professionals_checkout (
   id                TEXT PRIMARY KEY,
   owner_sub         TEXT NOT NULL REFERENCES sessions(sub),
   tier              TEXT NOT NULL CHECK (tier IN ('t1','t2','t3','t4')),
-  price_usd         REAL NOT NULL,
-  price_cents       INTEGER NOT NULL,
-  domain_cost_usd   REAL,
+  -- One money unit everywhere: integer micros (1_000_000 = $1). No floats.
+  price_micros      INTEGER NOT NULL,
+  domain_cost_micros INTEGER,
   method            TEXT NOT NULL CHECK (method IN ('stripe','crypto')),
   status            TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending','paid','expired','failed')),
   network           TEXT,
@@ -305,7 +310,7 @@ CREATE TABLE IF NOT EXISTS professionals_receipts (
   checkout_id  TEXT NOT NULL REFERENCES professionals_checkout(id),
   owner_sub    TEXT NOT NULL REFERENCES sessions(sub),
   tier         TEXT NOT NULL,
-  price_usd    REAL NOT NULL,
+  price_micros INTEGER NOT NULL,
   method       TEXT NOT NULL,
   reference    TEXT NOT NULL,
   body         TEXT NOT NULL,
@@ -412,9 +417,13 @@ CREATE INDEX IF NOT EXISTS idx_mcp_tools_local_name ON mcp_tools(local_tool_name
 CREATE TABLE IF NOT EXISTS page_builds (
   id            TEXT PRIMARY KEY,
   slug          TEXT NOT NULL UNIQUE,
+  -- 'marketing' | 'professional' | 'skill' | the page kinds below.
   kind          TEXT NOT NULL,
+  -- The first five are page statuses; the rest are professional site
+  -- lifecycle states carried verbatim so the site API contract is unchanged.
   status        TEXT NOT NULL DEFAULT 'building'
-                CHECK (status IN ('draft','building','review','published','failed')),
+                CHECK (status IN ('draft','building','review','published','failed',
+                                  'awaiting_approval','approved','deployed','live','archived')),
   title         TEXT NOT NULL,
   brand         TEXT,
   agent_name    TEXT,
@@ -485,6 +494,69 @@ CREATE INDEX IF NOT EXISTS idx_skills_team        ON skills (team);
 CREATE INDEX IF NOT EXISTS idx_skills_name        ON skills (name);
 CREATE INDEX IF NOT EXISTS idx_skills_publishable ON skills (body_publishable);
 CREATE INDEX IF NOT EXISTS idx_skills_trusted     ON skills (trusted);
+
+-- ── Tenant Worker hosting ──────────────────────────────────────────────────
+-- A tenant is one user's deployed Worker code. Versions are immutable builds;
+-- exactly one version per tenant is 'live' at a time.
+-- Mirrors migrations/0010_worker_versions.sql.
+
+CREATE TABLE IF NOT EXISTS worker_tenants (
+  tenant_id  TEXT PRIMARY KEY,
+  user_id    TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_worker_tenants_user
+  ON worker_tenants (user_id);
+
+CREATE TABLE IF NOT EXISTS worker_versions (
+  id         TEXT PRIMARY KEY,
+  tenant_id  TEXT NOT NULL,
+  version    INTEGER NOT NULL,
+  -- queued → building → live | failed ; live → superseded
+  status     TEXT NOT NULL,
+  error      TEXT,
+  warnings   TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  FOREIGN KEY (tenant_id) REFERENCES worker_tenants (tenant_id) ON DELETE CASCADE
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_worker_versions_tenant_version
+  ON worker_versions (tenant_id, version);
+
+-- At most one live version per tenant.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_worker_versions_one_live
+  ON worker_versions (tenant_id)
+  WHERE status = 'live';
+
+-- ── Egress allowlist ────────────────────────────────────────────────────────
+-- Tenant code has no network (globalOutbound → HttpGateway). One row = one
+-- reachable destination. Mirrors migrations/0013_egress.sql.
+
+CREATE TABLE IF NOT EXISTS egress_allowlist (
+  id              TEXT PRIMARY KEY,
+  tenant_id       TEXT NOT NULL,
+  -- Exact hostname. No wildcards: a wildcard is an allowlist you cannot audit.
+  host            TEXT NOT NULL,
+  path_prefix     TEXT NOT NULL DEFAULT '/',
+  -- JSON array of allowed methods, e.g. ["GET","POST"].
+  methods         TEXT NOT NULL DEFAULT '["GET"]',
+  -- vault_tokens.provider to inject. NULL means no credential is attached.
+  provider        TEXT,
+  header_name     TEXT NOT NULL DEFAULT 'Authorization',
+  -- {token} is replaced with the resolved access_token.
+  header_template TEXT NOT NULL DEFAULT 'Bearer {token}',
+  enabled         INTEGER NOT NULL DEFAULT 1,
+  created_at      INTEGER NOT NULL,
+  FOREIGN KEY (tenant_id) REFERENCES worker_tenants (tenant_id) ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_egress_allowlist_tenant
+  ON egress_allowlist (tenant_id, host);
+
+CREATE INDEX IF NOT EXISTS idx_ingress_log_source_created
+  ON ingress_log (source, created_at);
 `;
 
 /**

@@ -25,6 +25,8 @@ import {
   quoteWorkflow,
   stripeCheckoutReference,
   receiptBody,
+  microsToUsd,
+  usdToMicros,
   signReceipt,
   verifyReceiptSignature,
   verifyStripeSignature,
@@ -78,7 +80,7 @@ function checkoutView(checkout: WorkflowCheckout, receipt: unknown = null) {
   return {
     id: checkout.id,
     tier: checkout.tier,
-    price_usd: checkout.price_usd,
+    price_usd: microsToUsd(checkout.price_micros),
     currency: "USD",
     method: checkout.method,
     status: checkout.status,
@@ -122,13 +124,13 @@ async function deliver(c: Ctx, checkout: WorkflowCheckout, paymentReference: str
   }
 
   const quote = quoteWorkflow(paid.tier, {
-    ...(paid.domain_cost_usd !== null ? { domainCostUsd: paid.domain_cost_usd } : {}),
+    ...(paid.domain_cost_micros !== null ? { domainCostUsd: microsToUsd(paid.domain_cost_micros) } : {}),
   });
   const body = receiptBody({
     id: paid.id,
     checkout_id: paid.id,
     tier: paid.tier,
-    price_usd: paid.price_usd,
+    price_usd: microsToUsd(paid.price_micros),
     currency: "USD",
     method: paid.method,
     reference: paid.payment_reference ?? paymentReference,
@@ -140,7 +142,7 @@ async function deliver(c: Ctx, checkout: WorkflowCheckout, paymentReference: str
     checkout_id: paid.id,
     owner_sub: paid.owner_sub,
     tier: paid.tier,
-    price_usd: paid.price_usd,
+    price_micros: paid.price_micros,
     method: paid.method,
     reference: paid.payment_reference ?? paymentReference,
     body,
@@ -219,9 +221,8 @@ payment.post("/checkout", async (c) => {
     const checkout = await createWorkflowCheckout(c.env.DB, {
       owner_sub: c.get("owner_sub"),
       tier,
-      price_usd: quote.price_usd,
-      price_cents: quote.price_cents,
-      domain_cost_usd: domainCost ?? null,
+      price_micros: usdToMicros(quote.price_usd),
+      domain_cost_micros: domainCost !== undefined ? usdToMicros(domainCost) : null,
       method,
       reference: `stripe:${tier}:${crypto.randomUUID()}`,
       expires_at: now() + CHECKOUT_TTL_SECONDS,
@@ -252,9 +253,8 @@ payment.post("/checkout", async (c) => {
   const checkout = await createWorkflowCheckout(c.env.DB, {
     owner_sub: c.get("owner_sub"),
     tier,
-    price_usd: quote.price_usd,
-    price_cents: quote.price_cents,
-    domain_cost_usd: domainCost ?? null,
+    price_micros: usdToMicros(quote.price_usd),
+    domain_cost_micros: domainCost !== undefined ? usdToMicros(domainCost) : null,
     method,
     network: instructions.instructions.network,
     asset: instructions.instructions.asset,
@@ -325,12 +325,12 @@ payment.get("/entitlement", async (c) => {
     return c.json({ entitled: false, tier: null, includes: [], message: "No paid workflow yet" });
   }
   const quote: WorkflowQuote = quoteWorkflow(checkout.tier, {
-    ...(checkout.domain_cost_usd !== null ? { domainCostUsd: checkout.domain_cost_usd } : {}),
+    ...(checkout.domain_cost_micros !== null ? { domainCostUsd: microsToUsd(checkout.domain_cost_micros) } : {}),
   });
   return c.json({
     entitled: true,
     tier: checkout.tier,
-    price_paid_usd: checkout.price_usd,
+    price_paid_usd: microsToUsd(checkout.price_micros),
     method: checkout.method,
     paid_at: checkout.paid_at,
     includes: quote.includes,

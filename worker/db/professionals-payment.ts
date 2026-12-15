@@ -14,9 +14,8 @@ export interface WorkflowCheckout {
   id: string;
   owner_sub: string;
   tier: WorkflowTier;
-  price_usd: number;
-  price_cents: number;
-  domain_cost_usd: number | null;
+  price_micros: number;
+  domain_cost_micros: number | null;
   method: PaymentMethod;
   status: CheckoutStatus;
   network: string | null;
@@ -38,7 +37,7 @@ export interface WorkflowReceiptRow {
   checkout_id: string;
   owner_sub: string;
   tier: WorkflowTier;
-  price_usd: number;
+  price_micros: number;
   method: PaymentMethod;
   reference: string;
   body: string;
@@ -49,9 +48,8 @@ export interface WorkflowReceiptRow {
 export interface NewWorkflowCheckout {
   owner_sub: string;
   tier: WorkflowTier;
-  price_usd: number;
-  price_cents: number;
-  domain_cost_usd?: number | null;
+  price_micros: number;
+  domain_cost_micros?: number | null;
   method: PaymentMethod;
   network?: string | null;
   asset?: string | null;
@@ -63,7 +61,7 @@ export interface NewWorkflowCheckout {
   expires_at: number;
 }
 
-const CHECKOUT_COLUMNS = `id, owner_sub, tier, price_usd, price_cents, domain_cost_usd, method,
+const CHECKOUT_COLUMNS = `id, owner_sub, tier, price_micros, domain_cost_micros, method,
   status, network, asset, pay_to, amount_atomic, buyer_wallet, reference,
   stripe_session_id, payment_reference, created_at, paid_at, expires_at`;
 
@@ -72,9 +70,11 @@ function toCheckout(row: Record<string, unknown>): WorkflowCheckout {
     id: String(row.id),
     owner_sub: String(row.owner_sub),
     tier: row.tier as WorkflowTier,
-    price_usd: Number(row.price_usd),
-    price_cents: Number(row.price_cents),
-    domain_cost_usd: row.domain_cost_usd === null || row.domain_cost_usd === undefined ? null : Number(row.domain_cost_usd),
+    price_micros: Number(row.price_micros),
+    domain_cost_micros:
+      row.domain_cost_micros === null || row.domain_cost_micros === undefined
+        ? null
+        : Number(row.domain_cost_micros),
     method: row.method as PaymentMethod,
     status: row.status as CheckoutStatus,
     network: (row.network as string | null) ?? null,
@@ -101,18 +101,17 @@ export async function createWorkflowCheckout(
   await db
     .prepare(
       `INSERT INTO professionals_checkout (
-        id, owner_sub, tier, price_usd, price_cents, domain_cost_usd, method, status,
+        id, owner_sub, tier, price_micros, domain_cost_micros, method, status,
         network, asset, pay_to, amount_atomic, buyer_wallet, reference,
         stripe_session_id, payment_reference, created_at, paid_at, expires_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`
+      ) VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?)`
     )
     .bind(
       id,
       input.owner_sub,
       input.tier,
-      input.price_usd,
-      input.price_cents,
-      input.domain_cost_usd ?? null,
+      input.price_micros,
+      input.domain_cost_micros ?? null,
       input.method,
       input.network ?? null,
       input.asset ?? null,
@@ -226,7 +225,7 @@ export async function saveWorkflowReceipt(
     checkout_id: string;
     owner_sub: string;
     tier: WorkflowTier;
-    price_usd: number;
+    price_micros: number;
     method: PaymentMethod;
     reference: string;
     body: string;
@@ -239,7 +238,7 @@ export async function saveWorkflowReceipt(
   await db
     .prepare(
       `INSERT INTO professionals_receipts
-         (id, checkout_id, owner_sub, tier, price_usd, method, reference, body, signature, created_at)
+         (id, checkout_id, owner_sub, tier, price_micros, method, reference, body, signature, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
     )
     .bind(
@@ -247,7 +246,7 @@ export async function saveWorkflowReceipt(
       input.checkout_id,
       input.owner_sub,
       input.tier,
-      input.price_usd,
+      input.price_micros,
       input.method,
       input.reference,
       input.body,
@@ -267,7 +266,7 @@ export async function getWorkflowReceipt(
 ): Promise<WorkflowReceiptRow | null> {
   const row = await db
     .prepare(
-      `SELECT id, checkout_id, owner_sub, tier, price_usd, method, reference, body, signature, created_at
+      `SELECT id, checkout_id, owner_sub, tier, price_micros, method, reference, body, signature, created_at
        FROM professionals_receipts WHERE checkout_id = ?`
     )
     .bind(checkoutId)
@@ -278,7 +277,7 @@ export async function getWorkflowReceipt(
     checkout_id: String(row.checkout_id),
     owner_sub: String(row.owner_sub),
     tier: row.tier as WorkflowTier,
-    price_usd: Number(row.price_usd),
+    price_micros: Number(row.price_micros),
     method: row.method as PaymentMethod,
     reference: String(row.reference),
     body: String(row.body),

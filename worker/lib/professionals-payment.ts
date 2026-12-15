@@ -160,6 +160,20 @@ function round2(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+// ── Money unit ──────────────────────────────────────────────────────────────
+// Storage is integer micros everywhere (1_000_000 = $1). USD is only ever a
+// derived, display-time value.
+
+export const MICROS_PER_USD = 1_000_000;
+
+export function usdToMicros(usd: number): number {
+  return Math.round(usd * MICROS_PER_USD);
+}
+
+export function microsToUsd(micros: number): number {
+  return micros / MICROS_PER_USD;
+}
+
 // ── Environment ──────────────────────────────────────────────────────────────
 
 /** Environment for the workflow payment routes. */

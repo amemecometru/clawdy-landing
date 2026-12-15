@@ -35,11 +35,13 @@ import professionals from "./api/professionals";
 import professionalsPayment from "./api/professionals-payment";
 import campaigns from "./api/campaigns";
 import qualify from "./api/qualify";
+import workers from "./api/workers";
 import rooms from "./api/rooms";
 import pages, { hosted as hostedPages } from "./api/pages";
 import discord from "./api/discord";
 import skills from "./api/skills";
 import { consumeTaskQueue, type QueueEnv } from "./api/discord-queue";
+import { consumeBuildQueue, type BuildEnv, type BuildJob } from "./api/worker-build";
 import { migrate } from "./db/schema";
 import { processDueFollowUps } from "./api/outreach";
 
@@ -98,6 +100,12 @@ export interface ClawdyEnv {
   TASK_QUEUE?: Queue;
   /** Discord bot token (secret). Posts results when an interaction token expired. */
   DISCORD_BOT_TOKEN?: string;
+  /** Dynamic Worker loader: tenant code runs in isolates it creates. */
+  LOADER: WorkerLoader;
+  /** R2 bucket holding tenant source and built artifacts (clawdyclaw-artifacts). */
+  ARTIFACTS: R2Bucket;
+  /** Build pipeline producer (clawdyclaw-builds). */
+  BUILD_QUEUE: Queue<BuildJob>;
 }
 
 // ── Root app ──────────────────────────────────────────────────────────────────
@@ -175,6 +183,12 @@ app.route("/api/v1/campaigns", campaigns);
 // ── Lead qualification (public, stateless) ───────────────────────────────────
 
 app.route("/api/v1/qualify", qualify);
+
+// ── Tenant Workers (deploy / versions / rollback / delete) ────────────────────
+// Built asynchronously on clawdyclaw-builds, dispatched by version. Egress for
+// tenant code is gated by HttpGateway below.
+
+app.route("/api/v1/workers", workers);
 
 // ── Studio rooms — identity tickets only ─────────────────────────────────────
 // The collaborative surface itself is a WebSocket at /agents/studio-room/:room,
@@ -355,6 +369,11 @@ export default {
    */
   async queue(batch: MessageBatch<unknown>, env: ClawdyEnv, _ctx: ExecutionContext): Promise<void> {
     await ensureDB(env.DB);
+    // Build jobs are CPU-heavy and run on their own queue with their own DLQ,
+    // so a poison build can never starve Discord task processing.
+    if (batch.queue === "clawdyclaw-builds") {
+      return consumeBuildQueue(env as unknown as BuildEnv, batch as MessageBatch<BuildJob>);
+    }
     await consumeTaskQueue(env as unknown as QueueEnv, batch);
   },
 };
@@ -363,3 +382,8 @@ export default {
 // Wrangler to bind them. Re-exported here rather than defined inline so the
 // class lives with the rest of the backend in worker/agents/.
 export { StudioRoom } from "./agents/studio-room";
+
+// The egress gateway must be a top-level export: tenant sandboxes reach it
+// through ctx.exports.HttpGateway(...), and a class that isn't exported is
+// unreachable from the sandbox.
+export { HttpGateway } from "./api/egress";

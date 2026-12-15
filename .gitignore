@@ -57,3 +57,6 @@ env.d.ts
 .DS_Store
 *.swp
 path/to/file
+dist/
+tsconfig.tsbuildinfo
+dist/
