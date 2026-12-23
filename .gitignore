@@ -16,9 +16,8 @@ rh-live-api-base64.txt
 
 # Deployment config carries the Cloudflare account ID plus D1/KV/R2
 # resource IDs. Identifiers rather than credentials, but they map the
-# whole account surface, so this file stays out of git. Codespaces
-# gets it injected at provision time rather than tracked.
-wrangler.jsonc
+# whole account surface. wrangler.jsonc is tracked on purpose (the deploy
+# config is part of the app); the other variants stay out.
 .wrangler.toml
 .wrangler.jsonc
 

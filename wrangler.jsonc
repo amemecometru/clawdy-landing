@@ -1,0 +1,156 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "clawdyclaw",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+
+  "limits": { "cpu_ms": 10000 },
+
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/mcp/*", "/.well-known/*", "/agents/*", "/p/*", "/discord/*"]
+  },
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 0.1,
+    "traces": { "enabled": true }
+  },
+
+  "workers_dev": true,
+  "preview_urls": true,
+
+  "routes": [
+    { "pattern": "clawdyclaw.com", "custom_domain": true },
+    { "pattern": "www.clawdyclaw.com", "custom_domain": true },
+    { "pattern": "agents.clawdyclaw.com", "custom_domain": true },
+    { "pattern": "mcp.clawdyclaw.com", "custom_domain": true },
+    { "pattern": "api.clawdyclaw.com", "custom_domain": true }
+  ],
+
+  // ── Scheduled work ─-
+  // Fires worker/index.ts `scheduled()` every 15 minutes, which turns due follow-ups into HITL approval tasks.
+  // inbound email needs an `email()` handler.
+  //
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  },
+
+  // ── Compute & AI Core ──
+  "ai": {
+    "binding": "AI",
+    "remote": true
+  },
+  "browser": {
+    "binding": "BROWSER",
+    "remote": true
+  },
+
+  "ai_search_namespaces": [
+    {
+      "binding": "AI_SEARCH",
+      "namespace": "default",
+      "remote": true
+    }
+  ],
+
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "StudioRoom",
+        "class_name": "StudioRoom"
+      }
+    ]
+  },
+  "worker_loaders": [
+    { "binding": "LOADER" }
+  ],
+
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["StudioRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["CodemodeRuntime"] } 
+  ],
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "clawdyclaw-db",
+      "database_id": "8cabecfe-12ee-4af5-8227-24ea2b37619f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "SESSIONS",
+      "id": "99aca3c9f5164ba29387a3f9da257076"
+    }
+  ],
+
+  // ── Outbound email ────────────────────────────────────────────────
+  // allowed_sender_addresses locks the From identity and leaves recipients
+  // open — the right shape for agent-driven outreach.
+  // Requires clawdyclaw.com to be onboarded as an Email Service sending
+  // domain. If sends fail with E_SENDER_NOT_VERIFIED, onboard it under
+  // Compute & AI > Email Service > Onboard Domain.
+  // To keep the old behaviour instead, swap this for:
+  //   "allowed_destination_addresses": ["outreach@clawdyclaw.com"]
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "remote": true,
+      "allowed_destination_addresses": ["outreach@clawdyclaw.com"]
+    }
+  ],
+
+  // ── Async Execution Pipeline ─-
+  "queues": {
+    "producers": [
+      {
+        "binding": "TASK_QUEUE",
+        "queue": "clawdyclaw-tasks"
+      },
+      {
+        "binding": "BUILD_QUEUE",
+        "queue": "clawdyclaw-builds"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "clawdyclaw-tasks",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 3,
+        "retry_delay": 20,
+        "dead_letter_queue": "clawdyclaw-tasks-dlq"
+      },
+      {
+        "queue": "clawdyclaw-builds",
+        "max_batch_size": 1,
+        "max_batch_timeout": 5,
+        "max_retries": 2,
+        "retry_delay": 30,
+        "dead_letter_queue": "clawdyclaw-builds-dlq"
+      }
+    ]
+  },
+
+  "vars": {
+    "DISCORD_APP_ID": "1581410778932846678",
+    "DISCORD_PUBLIC_KEY": "216ee009e113c9ccfa961f06c5748d1ca82dc3a8cb9d50cf3517a2f3c045f897",
+    "DISCORD_OWNER_ID": "1567097732412346421",
+    "GITHUB_CLIENT_ID": "Ov23liJWwuxECRBdtrYP",
+    "PAYMENT_CURRENCY": "0x20c000000000000000000000b9537d11c60e8b50",
+    "PUBLIC_ORIGIN": "https://mcp.clawdyclaw.com",
+    "PROTECTED_PATTERNS": [
+      {
+        "pattern": "/api/*",
+        "amount": "0.01",
+        "description": "Agentic API access"
+      }
+    ]
+  }
+}
