@@ -1,0 +1,56 @@
+.folio{--line:#ededed;--ink:#191b1f;--paper:white;--accent:#b74012;max-width:1120px;margin:auto;padding:0 4vw 40px;font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+.folio *{box-sizing:border-box;border-radius:0}
+.folio :is(h1,h2,h3,p){margin:0}
+.folio :is(header,.heading,nav){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.folio header{padding:22px 0;border-bottom:1px solid var(--line)}
+.folio strong{font-size:24px;letter-spacing:-1px}
+.folio strong span{color:#ea5923;font-size:30px;vertical-align:middle}
+.folio nav{font-size:14px;gap:24px}
+.folio nav a:hover{text-decoration:underline}
+.folio a{color:inherit;text-decoration:none}
+.folio a:focus-visible{outline:3px solid #3671fa;outline-offset:-4px;z-index:2}
+.folio .heading{padding:44px 0 20px}
+.folio .heading :is(h1,h2){font-size:clamp(24px,3vw,35px);letter-spacing:-.05em;line-height:1.1}
+.folio small,.folio footer{font:11px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#666}
+.folio .tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:solid var(--line);border-width:1px 0 0 1px}
+.folio .tiles a{position:relative;display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;overflow:hidden;background:var(--paper);border:solid var(--line);border-width:0 1px 1px 0;padding:28px;transition:background-color 150ms cubic-bezier(.4,0,.2,1)}
+.folio .agent{min-height:320px}
+.folio .agent img{object-fit:contain;margin-bottom:34px}
+.folio .agent small,.folio .stories small{color:var(--accent)}
+.folio .agent h2{font-size:27px;letter-spacing:-.045em}
+.folio p{margin:7px 0 24px;max-width:34ch;color:#50535a;font-size:15px}
+.folio b{margin-top:auto;font-size:14px;font-weight:600}
+.folio .tiles span{display:inline-block;transition:transform 150ms ease-out}
+.folio .tiles a:is(:hover,:focus-visible) span{transform:translate(3px,-3px)}
+.folio .codex{--tint:48 126 250}
+.folio .claude{--tint:226 92 39}
+.folio .cursor{--tint:115 103 211}
+.folio .art,.folio .horizon{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.folio .art{opacity:0;transition:opacity 500ms ease-out;mask-image:linear-gradient(205deg,#000 10%,#0008 31%,transparent 54%)}
+.folio .art:before,.folio .art:after,.folio .art i,.folio .art em{content:"";position:absolute;inset:-20%}
+.folio .art:before{background:linear-gradient(115deg,transparent 25%,rgb(var(--tint)/.32),transparent 72%);background-size:180% 100%;animation:folioShift 7s ease-in-out infinite paused}
+.folio .art i{inset:-15% -5% auto auto;width:64%;height:55%;background:radial-gradient(rgb(var(--tint)/.65),transparent 75%);filter:blur(42px);animation:folioGlow 7.5s ease-in-out infinite paused}
+.folio .art em{opacity:.46;background:repeating-radial-gradient(ellipse at 90% 18%,transparent 0 9px,rgb(var(--tint)/.8) 10px,transparent 11px);animation:folioWave 12s ease-in-out infinite paused}
+.folio .claude em{background:repeating-conic-gradient(from 5deg at 84% 23%,rgb(var(--tint)/.65) 0 .6deg,transparent .8deg 5deg)}
+.folio .cursor em{background:repeating-linear-gradient(135deg,transparent 0 12px,rgb(var(--tint)/.65) 12px 13px),repeating-linear-gradient(45deg,transparent 0 12px,rgb(var(--tint)/.45) 12px 13px)}
+.folio .art:after{background:radial-gradient(#393835 0.6px,transparent .9px) 0 0/4px 4px;opacity:.24}
+.folio .agent:is(:hover,:focus-visible) .art{opacity:1}
+.folio .agent:is(:hover,:focus-visible) :is(i,em),.folio .agent:is(:hover,:focus-visible) .art:before{animation-play-state:running}
+@keyframes folioShift{50%{background-position:100% 0}}
+@keyframes folioGlow{50%{transform:translate(-40%,35%) scale(1.3)}}
+@keyframes folioWave{50%{transform:translate(-5%,3%) rotate(8deg) scale(1.09)}}
+.folio .tiles .lead{background:#09152d;color:#fff;min-height:335px;padding:clamp(28px,4vw,50px)}
+.folio .lead small,.folio .lead p{color:#e0e8fa}
+.folio .lead h2{font-size:clamp(40px,5vw,67px);letter-spacing:-.055em;line-height:.99;margin:28px 0 10px}
+.folio .horizon{background:radial-gradient(ellipse 52% 65% at 90% 118%,#fff8a4 28%,#ff8431 40%,#c44a25 55%,transparent 81%),radial-gradient(#ffffff22 1px,transparent 1px) 0 0/6px 6px;transition:transform 500ms ease-out}
+.folio .horizon:after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse 52% 65% at 90% 118%,transparent 0 9%,#ffffff40 9.15%,transparent 9.45%);mask-image:linear-gradient(90deg,transparent 45%,black)}
+.folio .lead:is(:hover,:focus-visible) .horizon{transform:scale(1.05) rotate(2deg)}
+.folio .stories{display:grid;grid-template-rows:repeat(3,1fr)}
+.folio .stories a{justify-content:center;padding:24px}
+.folio .stories a:is(:hover,:focus-visible){background:#f3f4f6}
+.folio h3{font-size:19px;letter-spacing:-.035em;line-height:1.25;padding-top:9px}
+.folio footer{padding-top:24px}
+@media(min-width:640px){.folio .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.folio .agent:last-child,.folio .lead,.folio .stories{grid-column:span 2}.folio .agent:last-child p{max-width:50ch}}
+@media(min-width:1024px){.folio .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.folio .agent:last-child,.folio .stories{grid-column:span 1}}
+@media(hover:none){.folio .art{opacity:.62}}
+@media(prefers-reduced-motion:reduce){.folio .tiles *,.folio .art:before{transition:none!important;animation:none!important}}

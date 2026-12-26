@@ -487,7 +487,9 @@ CREATE TABLE IF NOT EXISTS skills (
   trusted          INTEGER NOT NULL DEFAULT 0,
   manifest_url     TEXT,
   fetched_at       INTEGER,
-  ingested_at      INTEGER NOT NULL
+  ingested_at      INTEGER NOT NULL,
+  -- D1 fallback for accounts without R2; same license gate as body_r2_key.
+  body             TEXT
 );
 
 CREATE INDEX IF NOT EXISTS idx_skills_team        ON skills (team);

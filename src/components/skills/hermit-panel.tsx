@@ -3,23 +3,37 @@
  *
  * Inline SVG on purpose: the shell is the brand mark, it should stay crisp at
  * any size with no asset pipeline. Teal shell = system, warm interior = home,
- * cyan only as the seam light. Copy is the runtime line from the library brief.
+ * cyan only as seam light. `facing` turns the shell toward the chosen team
+ * (the signature moment when a publisher filter is picked).
  */
 
-export function HermitMark({ className }: { className?: string }) {
+import * as React from "react";
+import clsx from "clsx";
+import { motion } from "framer-motion";
+
+export function HermitMark({ className, facing = 0 }: { className?: string; facing?: number }) {
+  const glowId = React.useId();
+
   return (
     <svg viewBox="0 0 120 120" role="img" aria-label="The hermit carrying its workshop" className={className}>
       <defs>
-        <radialGradient id="hermit-glow" cx="46%" cy="42%" r="55%">
+        <radialGradient id={glowId} cx="46%" cy="42%" r="55%">
           <stop offset="0%" stopColor="#f0b56a" stopOpacity="0.85" />
           <stop offset="45%" stopColor="#e35234" stopOpacity="0.35" />
           <stop offset="100%" stopColor="#2fb8a6" stopOpacity="0" />
         </radialGradient>
       </defs>
 
-      <circle cx="62" cy="56" r="50" fill="url(#hermit-glow)" />
+      <circle cx="62" cy="56" r="50" fill={`url(#${glowId})`} />
 
-      <g fill="none" stroke="#2fb8a6" strokeLinecap="round">
+      <motion.g
+        fill="none"
+        stroke="#2fb8a6"
+        strokeLinecap="round"
+        animate={{ rotate: facing }}
+        transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+        style={{ transformOrigin: "62px 60px" }}
+      >
         <path
           d="M96 60 C 96 80 80 96 60 96 C 42 96 28 82 28 64 C 28 47 42 34 58 34 C 72 34 83 45 83 58 C 83 69 74 78 63 78 C 54 78 47 71 47 62 C 47 55 52 50 59 50"
           strokeWidth="3"
@@ -32,7 +46,7 @@ export function HermitMark({ className }: { className?: string }) {
         />
         <path d="M90 38 C 80 28 66 22 52 24" strokeWidth="2" opacity="0.45" />
         <path d="M100 52 C 100 44 98 36 94 30" strokeWidth="2" opacity="0.35" />
-      </g>
+      </motion.g>
 
       <g stroke="#2fb8a6" strokeWidth="2" strokeLinecap="round" opacity="0.55">
         <path d="M76 24 L 78 30" />
@@ -57,27 +71,32 @@ export function HermitMark({ className }: { className?: string }) {
   );
 }
 
-export function HermitPanel({ className }: { className?: string }) {
+export function HermitPanel({ className, facing = 0 }: { className?: string; facing?: number }) {
   return (
     <aside
-      className={
-        "relative overflow-hidden rounded-2xl border border-silver/15 bg-[#0d0b0a] p-5 " + (className ?? "")
-      }
+      className={clsx(
+        "relative overflow-hidden rounded-2xl border border-loam bg-pitch p-6",
+        "shadow-[inset_0_1px_0_rgba(47,184,166,0.25),0_8px_24px_-12px_rgba(0,0,0,0.6)]",
+        className
+      )}
     >
       <div className="flex items-start gap-4">
-        <HermitMark className="size-24 shrink-0" />
+        <HermitMark className="size-20 shrink-0" facing={facing} />
         <div className="min-w-0">
-          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-shell">the hermit</p>
-          <p className="mt-1 text-sm font-medium text-porcelain">Carrying the workshop</p>
-          <p className="mt-1.5 text-xs leading-relaxed text-porcelain/55">
+          <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-shell">The hermit</p>
+          <p className="mt-1 text-[15px] font-medium text-porcelain">Carrying the workshop</p>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-smoke">
             Load any skill by slug. The same files agents read at runtime.
           </p>
         </div>
       </div>
-      <div className="mt-4 rounded-md border border-silver/10 bg-[#050505] px-3 py-2 font-mono text-[10px] leading-relaxed text-porcelain/50">
-        <span className="text-ember">$</span> curl {"/api/v1/skills/cloudflare/web-perf"}
-        <br />
-        <span className="text-shell">→</span> {"{ slug, license, requiredKeys, body }"}
+      <div className="mt-4 rounded border border-loam bg-obsidian px-3 py-2 font-mono text-[11px] leading-relaxed text-smoke">
+        <p className="truncate">
+          <span className="text-ember">$</span> curl /api/v1/skills/cloudflare/web-perf
+        </p>
+        <p>
+          <span className="text-shell">→</span> {"{ slug, license, requiredKeys, body }"}
+        </p>
       </div>
     </aside>
   );

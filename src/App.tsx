@@ -16,6 +16,8 @@ import StudioRoomPage from "@/pages/studio/room-page";
 import { DocsPage } from "@/pages/docs/docs-page";
 import { resolveDocsRoute } from "@/pages/docs/docs-nav";
 
+const FlatStudio = React.lazy(() => import("./pages/flat-studio/workspace"));
+
 function CliRedirect({ to }: { to: string }) {
   React.useEffect(() => {
     window.location.replace(to);
@@ -39,17 +41,28 @@ function useRoute() {
 
 export default function App() {
   const path = useRoute();
+  if (/^\/flat-studio\/workspace\/?$/.test(path)) {
+    return <React.Suspense fallback={<p>Opening workspace…</p>}><FlatStudio /></React.Suspense>;
+  }
   const isAuthPage = path === "/login" || path === "/signup";
   // The room is the collaborative core and is reachable outside the operator
   // shell — an agent or a guest lands here directly from a room link.
   const isRoom = path === "/room" || path.startsWith("/room/");
   const isStudio = path.startsWith("/studio");
 
-  const docsRoute = resolveDocsRoute(path);
-  if (docsRoute.kind === "redirect") {
+  // The docs router owns /docs* (and the old /studio/cli alias). It is checked
+  // first, but only for those paths: resolveDocsRoute redirects unknown paths
+  // to /docs, which would otherwise swallow the whole Studio.
+  const isDocsPath =
+    path === "/docs" ||
+    path.startsWith("/docs/") ||
+    path === "/studio/cli" ||
+    path.startsWith("/studio/cli/");
+  const docsRoute = isDocsPath ? resolveDocsRoute(path) : null;
+  if (docsRoute?.kind === "redirect") {
     return <CliRedirect to={docsRoute.to} />;
   }
-  if (docsRoute.kind === "landing" || docsRoute.kind === "page") {
+  if (docsRoute?.kind === "landing" || docsRoute?.kind === "page") {
     return <DocsPage route={docsRoute} />;
   }
 

@@ -1,0 +1,90 @@
+/** Human display name per team id. Extend when a new team appears. */
+export const TEAM_DISPLAY: Record<string, string> = {
+  anthropic: "Anthropic",
+  cloudflare: "Cloudflare",
+  brave: "Brave",
+  addyosmani: "Addy Osmani (Web Quality)",
+  "minimax-ai": "MiniMax",
+  apollographql: "Apollo GraphQL",
+  auth0: "Auth0",
+  "trail-of-bits": "Trail of Bits",
+  microsoft: "Microsoft",
+  openai: "OpenAI",
+  getsentry: "Sentry",
+  phuryn: "Paweł Huryn",
+  deanpeters: "Dean Peters",
+  coreyhaines: "Corey Haines",
+  garrytan: "Garry Tan (gstack)",
+  flutter: "Flutter",
+  supabase: "Supabase",
+  stripe: "Stripe",
+  hashicorp: "HashiCorp",
+  wordpress: "WordPress",
+  notion: "Notion",
+  "google-labs": "Google Labs",
+  "google-gemini": "Google Gemini",
+  "google-workspace": "Google Workspace",
+  callstack: "CallStack",
+  angular: "Angular",
+  expo: "Expo",
+  "better-auth": "Better Auth",
+  tinybird: "Tinybird",
+  sanity: "Sanity",
+  neon: "Neon",
+  clickhouse: "ClickHouse",
+  huggingface: "Hugging Face",
+  "fal-ai": "fal.ai",
+  coderabbit: "CodeRabbit",
+  coinbase: "Coinbase",
+  datadog: "Datadog Labs",
+  firebase: "Firebase",
+  browserbase: "Browserbase",
+  veniceai: "Venice.ai",
+  resend: "Resend",
+  mongodb: "MongoDB",
+  gsap: "GSAP (GreenSock)",
+  duckdb: "DuckDB",
+  binance: "Binance",
+  figma: "Figma",
+  netlify: "Netlify",
+  replicate: "Replicate",
+  remotion: "Remotion",
+  typefully: "Typefully",
+  vercel: "Vercel",
+  firecrawl: "Firecrawl",
+  courier: "Courier",
+  composio: "Composio",
+  voltagent: "VoltAgent",
+  community: "Community",
+  blader: "Siqi Chen",
+  cosmoblk: "George Hartley",
+  gokapso: "Kapso",
+  "kim-barrett": "Kim Barrett",
+  obra: "Superpowers · Jesse Vincent",
+  "xquik-dev": "Xquik",
+  zarazhangrui: "Zara Zhang",
+  other: "Other",
+};
+
+/** Display name for a team id. */
+export function teamDisplay(id: string): string {
+  return TEAM_DISPLAY[id] ?? id.charAt(0).toUpperCase() + id.slice(1);
+}
+
+const words: Record<string, string> = {
+  ai: "AI", api: "API", apis: "APIs", mcp: "MCP", sdk: "SDK", cli: "CLI",
+  pdf: "PDF", pptx: "PowerPoint", docx: "Word", xlsx: "Excel", css: "CSS",
+  html: "HTML", github: "GitHub", gh: "GitHub", openai: "OpenAI", chatgpt: "ChatGPT",
+  graphql: "GraphQL", seo: "SEO", ui: "UI", ux: "UX", ci: "CI", sql: "SQL",
+  ios: "iOS", aspnet: "ASP.NET", winui: "WinUI", prd: "PRD", gtm: "GTM",
+  ab: "A/B", whatsapp: "WhatsApp", x402: "x402", voltagent: "VoltAgent",
+  tweetclaw: "TweetClaw", saas: "SaaS", okrs: "OKRs", nda: "NDA", gif: "GIF",
+  testflight: "TestFlight", firebase: "Firebase", firestore: "Firestore",
+  imagegen: "ImageGen", auth0: "Auth0", minimax: "MiniMax", firecrawl: "Firecrawl",
+};
+
+/** Presentation only. Keep the slug and machine name intact for routing and execution. */
+export function skillDisplay(name: string): string {
+  return name.split(/[-_]+/).map(word => Object.hasOwn(words, word)
+    ? words[word] : word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+}

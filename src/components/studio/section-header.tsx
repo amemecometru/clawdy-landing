@@ -7,8 +7,10 @@
  * keep only the props that are actually used.
  */
 
+import * as React from "react";
 import type { ReactNode } from "react";
 import clsx from "clsx";
+import { Braces, Check, Copy, Monitor } from "lucide-react";
 
 export interface SectionHeaderProps {
   title?: ReactNode;
@@ -35,17 +37,49 @@ export interface SectionHeaderProps {
   [key: string]: unknown;
 }
 
-/** Pretty JSON block for MCP views. */
+/** Pretty JSON block for raw views, with a copy affordance. */
 export function RawJson({ data, className }: { data: unknown; className?: string }) {
+  const [copied, setCopied] = React.useState(false);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const text = React.useMemo(() => JSON.stringify(data, null, 2), [data]);
+
+  React.useEffect(
+    () => () => {
+      if (timer.current) clearTimeout(timer.current);
+    },
+    [],
+  );
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = setTimeout(() => setCopied(false), 1200);
+    } catch {
+      setCopied(false);
+    }
+  };
+
   return (
-    <pre
-      className={clsx(
-        "overflow-x-auto rounded-xl border border-border/60 bg-muted/30 p-4 font-mono text-xs leading-relaxed text-foreground",
-        className,
-      )}
-    >
-      {JSON.stringify(data, null, 2)}
-    </pre>
+    <div className="relative">
+      <button
+        type="button"
+        onClick={copy}
+        aria-label={copied ? "Copied" : "Copy JSON"}
+        className="absolute right-2 top-2 z-10 rounded-sm border border-border/60 bg-background/80 p-1.5 text-muted-foreground backdrop-blur transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-seam/60"
+      >
+        {copied ? <Check className="size-3.5 text-ember" /> : <Copy className="size-3.5" />}
+      </button>
+      <pre
+        className={clsx(
+          "overflow-x-auto rounded-xl border border-border/60 bg-muted/30 p-4 font-mono text-xs leading-relaxed text-foreground",
+          className,
+        )}
+      >
+        {text}
+      </pre>
+    </div>
   );
 }
 
@@ -70,7 +104,12 @@ export function SectionHeader({
 
   const modeToggle = onMode ? (
     <div className="inline-flex items-center gap-1 rounded-lg border border-border/60 bg-muted/40 p-1">
-      {(["operator", "agent"] as const).map((value) => {
+      {(
+        [
+          { value: "operator", label: "Interface", Icon: Monitor },
+          { value: "agent", label: "Raw JSON", Icon: Braces },
+        ] as const
+      ).map(({ value, label, Icon }) => {
         const active = mode === value;
         return (
           <button
@@ -85,7 +124,8 @@ export function SectionHeader({
                 : "text-muted-foreground hover:text-foreground",
             )}
           >
-            {value === "operator" ? "👤 Human Operator" : '</> Agent MCP Schema'}
+            <Icon aria-hidden className="size-3.5" />
+            {label}
           </button>
         );
       })}

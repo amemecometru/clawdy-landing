@@ -1,74 +1,5 @@
-/**
- * Team registry for the skills library.
- *
- * The manifest is the team registry: a skill's team is whatever section the
- * curator filed it under, and the URL org is only a fallback. This module
- * turns those messy headings and org names into stable lowercase ids.
- *
- * Data, not code: add an entry here instead of special-casing a string in the
- * fetch or parse step.
- */
-
-/** Human display name per team id. Extend when a new team appears. */
-export const TEAM_DISPLAY: Record<string, string> = {
-  anthropic: "Anthropic",
-  cloudflare: "Cloudflare",
-  brave: "Brave",
-  addyosmani: "Addy Osmani (Web Quality)",
-  "minimax-ai": "MiniMax",
-  apollographql: "Apollo GraphQL",
-  auth0: "Auth0",
-  "trail-of-bits": "Trail of Bits",
-  microsoft: "Microsoft",
-  openai: "OpenAI",
-  getsentry: "Sentry",
-  phuryn: "Paweł Huryn",
-  deanpeters: "Dean Peters",
-  coreyhaines: "Corey Haines",
-  garrytan: "Garry Tan (gstack)",
-  flutter: "Flutter",
-  supabase: "Supabase",
-  stripe: "Stripe",
-  hashicorp: "HashiCorp",
-  wordpress: "WordPress",
-  notion: "Notion",
-  "google-labs": "Google Labs",
-  "google-gemini": "Google Gemini",
-  "google-workspace": "Google Workspace",
-  callstack: "CallStack",
-  angular: "Angular",
-  expo: "Expo",
-  "better-auth": "Better Auth",
-  tinybird: "Tinybird",
-  sanity: "Sanity",
-  neon: "Neon",
-  clickhouse: "ClickHouse",
-  huggingface: "Hugging Face",
-  "fal-ai": "fal.ai",
-  coderabbit: "CodeRabbit",
-  coinbase: "Coinbase",
-  datadog: "Datadog Labs",
-  firebase: "Firebase",
-  browserbase: "Browserbase",
-  veniceai: "Venice.ai",
-  resend: "Resend",
-  mongodb: "MongoDB",
-  gsap: "GSAP (GreenSock)",
-  duckdb: "DuckDB",
-  binance: "Binance",
-  figma: "Figma",
-  netlify: "Netlify",
-  replicate: "Replicate",
-  remotion: "Remotion",
-  typefully: "Typefully",
-  vercel: "Vercel",
-  firecrawl: "Firecrawl",
-  courier: "Courier",
-  composio: "Composio",
-  voltagent: "VoltAgent",
-  community: "Community",
-  other: "Other",
-};
+/** Normalize upstream publisher names for ingestion only. */
+export { TEAM_DISPLAY, teamDisplay } from "../../shared/skill-labels.ts";
 
 /**
  * URL org → team id. The publisher's GitHub/registry org does not always match
@@ -76,6 +7,9 @@ export const TEAM_DISPLAY: Record<string, string> = {
  * (and two slugs) for the same skills.
  */
 const ORG_ALIASES: Record<string, string> = {
+  apollo: "apollographql",
+  "hugging-face": "huggingface",
+  obrasuperpowers: "obra",
   anthropics: "anthropic",
   "minimax-ai": "minimax-ai",
   minimax: "minimax-ai",
@@ -217,9 +151,4 @@ export function teamFromSection(section: string): string | null {
 export function teamFromOrg(org: string): string {
   const normalized = normalizeTeam(org);
   return ORG_ALIASES[normalized] ?? normalized;
-}
-
-/** Display name for a team id. */
-export function teamDisplay(id: string): string {
-  return TEAM_DISPLAY[id] ?? id.charAt(0).toUpperCase() + id.slice(1);
 }

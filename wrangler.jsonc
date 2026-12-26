@@ -83,6 +83,11 @@
       "migrations_dir": "migrations"
     }
   ],
+  // Preserve the dashboard binding and the name used by the artifact handlers.
+  "r2_buckets": [
+    { "binding": "R2_bucket", "bucket_name": "clawdyclaw-storage" },
+    { "binding": "ARTIFACTS", "bucket_name": "clawdyclaw-storage" }
+  ],
   "kv_namespaces": [
     {
       "binding": "SESSIONS",

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bento grid anatomy · Clawdy</title>
+<style>
+*{box-sizing:border-box;border-radius:0}
+:root{color-scheme:dark;--line:#383635;--base:#070606;--panel:#11100f;--paper:#f6f3eb;--muted:#bdb6a9;--accent:#ff936f;--sand:#d6c49f;--offset:6px;--glow:1;--labels:1}
+body{background:var(--base);color:var(--paper);font:15px/1.5 Inter,Arial,sans-serif;margin:0 auto;padding:0 clamp(14px,4vw,72px) 56px;max-width:1550px}
+button,input{font:inherit;accent-color:var(--accent)}
+button{border:0;color:inherit;background:none;cursor:pointer;padding:0}
+button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+header,.row,.controls,.settings,.frameTitle{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);height:65px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px;letter-spacing:-1px}
+.brand i{display:block;width:25px;aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(#ec704c 0deg 13deg,transparent 13deg 30deg)}
+small,.mono,.label,.marker,.railword,output,dt,.settings,.axis{font:12px/1.45 "SFMono-Regular",Consolas,monospace;letter-spacing:.035em}
+small,.label,.railword,.axis{text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,3.5vw,54px);line-height:1.08;letter-spacing:-.055em;font-weight:500}
+.intro{margin:28px 0 16px}
+.intro p{color:var(--muted);margin-top:10px}
+.controls{justify-content:flex-start;gap:0}
+.controls button,.reset{border:1px solid #635e56;font-size:13px;min-height:40px;padding:0 15px}
+.controls button+button{border-left:0}
+.controls button[aria-pressed=true]{background:var(--sand);color:#15120f}
+.controls button:hover,.reset:hover{box-shadow:inset 0 0 0 1px var(--sand)}
+.settings{padding:10px 0 12px;color:var(--muted);gap:14px}
+.settings label{display:flex;align-items:center;gap:8px}
+.settings input{margin:0}
+.settings input[type=range]{width:106px}
+.settings input[type=checkbox]{width:16px;height:16px}
+.settings output{color:var(--paper);min-width:40px}
+.settings .reset{margin-left:auto;min-height:34px}
+.scroller{overflow:auto;scrollbar-color:#746757 #151311}
+.drawing{--outer:67px;min-width:820px;padding:42px var(--outer) 30px;position:relative}
+.shell{position:relative;--left:20%;--right:20%;display:grid;grid-template-columns:var(--left) minmax(0,1fr) var(--right);grid-template-rows:84px 316px 68px;isolation:isolate;background:#0d0c0b}
+.region{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;position:relative;min-width:0;text-align:center}
+.banner,.foot{grid-column:1/-1;background:#131210}
+.banner{grid-row:1}.foot{grid-row:3}
+.side{grid-row:2;background:repeating-linear-gradient(135deg,transparent 0 7px,#d5c39f08 7px 8px),#0e0d0c}
+.left{grid-column:1}.right{grid-column:3}
+.content{position:relative;grid-area:2/2/3/3;background:#090909;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr}
+.cardA{grid-area:1/1/3/2;background:radial-gradient(ellipse at 90% 10%,#392116,transparent 76%),#160f0c}
+.cardB{grid-area:1/2/2/4;background:linear-gradient(115deg,#151311,#0f0e0d)}
+.cardC{grid-area:2/2/3/3;background:#11100f}
+.cardD{grid-area:2/3/3/4;background:linear-gradient(145deg,#1a1917,#10100f)}
+.region strong{font-size:clamp(16px,1.45vw,22px);font-weight:500;letter-spacing:-.04em;line-height:1.25}
+.region small{font-size:11px;color:var(--sand)}
+.region output{color:var(--muted)}
+.region:hover strong,.region.selected strong{color:var(--accent)}
+.region.selected{box-shadow:inset 0 0 0 1px #d7805b}
+.rule{position:absolute;border:0;pointer-events:none;z-index:3;--flip:1}
+.v{width:1px;top:0;bottom:0}
+.h{height:1px;left:0;right:0}
+.rule:before,.rule:after{content:"";position:absolute;inset:0;background:var(--line)}
+.rule:after{opacity:var(--glow);box-shadow:0 0 5px 1px var(--line);transform-origin:0 0}
+.v:after{transform:translateX(calc(var(--flip)*var(--offset))) scaleX(.66)}
+.h:after{transform:translateY(calc(var(--flip)*var(--offset))) scaleY(.66)}
+.end{--flip:-1}
+.outerLeft{left:0}.outerRight{right:0}.top{top:0}.bottom{bottom:0}
+.headRule{top:84px}.footRule{bottom:68px}
+.leftRule{left:var(--left);top:84px;bottom:68px}
+.rightRule{right:var(--right);top:84px;bottom:68px}
+.cardOne{left:33.333%}.cardTwo{left:66.667%;top:50%}.cardRow{left:33.333%;top:50%}
+.marker,.railword,.axis,.measure,.rlabel{pointer-events:auto;position:absolute;z-index:5;white-space:nowrap;color:var(--sand)}
+.marker{font-size:11px;background:#15110e;padding:3px 6px;line-height:1.4;color:var(--accent)}
+.marker:hover,.railword:hover,.measure:hover,.rlabel:hover,.axis:hover{color:white;background:#4c2e21}
+.h .marker{right:22px;top:0;transform:translateY(-50%)}
+.cardRow .marker{right:50%;transform:translate(50%,-50%)}
+.v .marker{top:16px;left:0;transform:translateX(-50%)}
+.cardTwo .marker{top:auto;bottom:14px}
+.railword{top:50%;transform:translate(-50%,-50%);writing-mode:vertical-rl;font-size:11px;padding:8px 2px;background:#100f0e}
+.outerLeft .railword{left:-21px;transform:translate(-50%,-50%) rotate(180deg)}
+.outerRight .railword{left:21px}
+.axis{top:-32px;transform:translateX(-50%);font-size:11px;color:var(--accent);padding:2px 4px}
+.axis:after{position:absolute;content:"";width:1px;height:8px;left:50%;top:100%;background:#8d6c54}
+.rlabel{left:-62px;font:11px monospace;transform:translateY(-50%);color:var(--accent)}
+.rlabel:after{content:"";position:absolute;left:calc(100% + 5px);width:18px;top:50%;height:1px;background:#8d6c54}
+.measure{bottom:-25px;left:50%;transform:translateX(-50%);font:11px monospace}
+.split{position:absolute;pointer-events:auto;width:32px;top:5px;bottom:5px;left:-16px;cursor:col-resize;touch-action:none;display:grid;place-items:center}
+.grip{width:15px;height:54px;border:1px solid #b57f64;background:#241913;display:grid;place-items:center}
+.grip:before{content:"";width:5px;height:20px;border-inline:1px solid var(--accent)}
+.split:is(:hover,:focus-visible,.active) .grip{background:#7e1900;border-color:var(--accent)}
+.split .railword{top:23%;left:50%;font-size:10px;pointer-events:none}
+.dragging{cursor:col-resize;user-select:none}
+.noGlow .rule:after,.noGlow .sample:after{box-shadow:none}
+.rule.on:before{background:var(--accent)}
+.rule.on:after{background:#aa6a52;box-shadow:0 0 7px #ec704c}
+.clean :is(.marker,.railword,.axis,.rlabel,.measure,.region>*:not(strong)){display:none}
+.readout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,1fr);border:1px solid var(--line);margin:14px 0 24px}
+.readout>div{padding:22px 26px}
+.readout h2{font-size:22px;font-weight:500;letter-spacing:-.03em;margin:6px 0}
+.readout p,dd{color:var(--muted);line-height:1.55}
+#category{color:var(--accent)}
+.detail{border-left:1px solid var(--line);background:#100f0e}
+.detail .row{justify-content:flex-start;gap:24px;flex-wrap:nowrap;margin-top:10px}
+.sample{flex:none;position:relative;width:96px;height:76px;background:#080707;border:1px solid #282525}
+.sample:before,.sample:after{content:"";position:absolute;top:0;bottom:0;width:6px;left:17px;background:var(--line)}
+.sample:after{left:calc(17px + 6 * var(--offset));width:3.96px;opacity:var(--glow);box-shadow:0 0 20px 5px var(--line)}
+.detail .mono{line-height:1.9;color:var(--paper);font-size:12px}
+.detail .mono span{display:block;color:var(--sand)}
+details{border-block:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-size:19px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px}
+dt{color:var(--sand)}dd{margin:4px 0 0;font-size:14px}
+a{color:var(--sand)}
+.hint{display:none}
+@media(max-width:940px){.hint{display:block;color:var(--accent)}.readout{grid-template-columns:1fr}.detail{border:0;border-top:1px solid var(--line)}dl{grid-template-columns:1fr 1fr}.settings .reset{margin-left:0}}
+@media(max-width:540px){dl{grid-template-columns:1fr}.settings{justify-content:flex-start}.readout>div{padding:15px}.detail .row{gap:12px}.detail .mono{font-size:11px}.intro p{font-size:14px}header small{font-size:10px}.controls button{padding:0 11px}}
+@media print{body{print-color-adjust:exact}.drawing{min-width:0}.controls,.settings{display:none}}
+</style></head>
+<body>
+<header><div class="brand"><i></i>clawdy</div><small>Flat Studio &nbsp; / &nbsp; Atlas 01</small></header>
+<div class="intro row"><h1>Bento grid anatomy</h1><div class="controls"><button id="pair" aria-pressed="true">Paired rails</button><button id="single" aria-pressed="false">Single line</button></div></div>
+<p style="color:var(--muted)">Drag the two copper handles to resize the sidebars. Select a label or region to learn its name.</p>
+<div class="settings"><label>Line offset <input type="range" min="2" max="10" value="6" id="distance"><output id="px">6px</output></label><label><input id="glow" type="checkbox" checked>Glow</label><label><input id="labels" type="checkbox" checked>Annotations</label><button class="reset" id="reset">Reset layout ↺</button></div>
+<small class="hint">Scroll sideways to inspect the full diagram →</small>
+<div class="scroller" tabindex="0" aria-label="Scrollable workspace diagram">
+<div class="drawing">
+<div class="shell" id="shell">
+<button class="region banner" data-key="banner"><small>Row track 1</small><strong>Header / banner</strong></button>
+<button class="region side left" id="leftPane" data-key="left"><small>Track 1</small><strong>Left sidebar</strong><output id="lw"></output></button>
+<div class="content" aria-label="Main content, nested three-column grid">
+<button class="region cardA" data-key="A"><small>A / 1 × 2</small><strong>Tall card</strong><output>Row span 2</output></button>
+<button class="region cardB" data-key="B"><small>B / 2 × 1</small><strong>Wide card</strong><output>Column span 2</output></button>
+<button class="region cardC" data-key="C"><small>C / 1 × 1</small><strong>Cell</strong></button>
+<button class="region cardD" data-key="D"><small>D / 1 × 1</small><strong>Cell</strong></button>
+<div class="rule v cardOne"><button class="marker" data-key="N2">N2</button></div>
+<div class="rule v cardTwo"><button class="marker" data-key="N3">N3</button></div>
+<div class="rule h cardRow"><button class="marker" data-key="NR2">NR2 · Card divider</button></div>
+</div>
+<button class="region side right" id="rightPane" data-key="right"><small>Track 3</small><strong>Inspector</strong><output id="rw"></output></button>
+<button class="region foot" data-key="footer"><small>Row track 3</small><strong>Footer / status bar</strong></button>
+<div class="rule v outerLeft"><button class="railword" data-key="C1">Outer rail · left</button></div>
+<div class="rule v outerRight end"><button class="railword" data-key="C4">Outer rail · right</button></div>
+<div class="rule h top"><button class="marker" data-key="R1">Top edge</button></div>
+<div class="rule h headRule"><button class="marker" data-key="R2">Header divider</button></div>
+<div class="rule h footRule end"><button class="marker" data-key="R3">Footer divider</button></div>
+<div class="rule h bottom end"><button class="marker" data-key="R4">Bottom edge</button></div>
+<div class="rule v leftRule"><div class="split" role="separator" tabindex="0" aria-label="Left inner rail" aria-controls="leftPane" aria-orientation="vertical"><span class="railword">Inner rail</span><i class="grip"></i></div></div>
+<div class="rule v rightRule end"><div class="split" role="separator" tabindex="0" aria-label="Right inner rail" aria-controls="rightPane" aria-orientation="vertical"><span class="railword">Inner rail</span><i class="grip"></i></div></div>
+<button class="axis" data-key="C1" style="left:0">C1</button>
+<button class="axis" data-key="C2" style="left:var(--left)">C2 · Splitter</button>
+<button class="axis" data-key="C3" style="left:calc(100% - var(--right))">C3 · Splitter</button>
+<button class="axis" data-key="C4" style="left:100%">C4</button>
+<button class="rlabel" data-key="R1" style="top:0">R1</button>
+<button class="rlabel" data-key="R2" style="top:84px">R2</button>
+<button class="rlabel" data-key="R3" style="top:calc(100% - 68px)">R3</button>
+<button class="rlabel" data-key="R4" style="top:100%">R4</button>
+<button class="measure" data-key="main" id="mw"></button>
+</div></div></div>
+<div class="readout"><div aria-live="polite"><small id="category"></small><h2 id="term"></h2><p id="definition"></p></div>
+<div class="detail"><small>Stroke detail · 6× enlargement</small><div class="row"><div class="sample"></div><div class="mono">1px　 Structural hairline<br>0.66px　 Offset hairline<span>#383635　/　Both strokes</span></div></div></div>
+<details open><summary>Layout vocabulary</summary><dl>
+
+</dl><p>References &nbsp; <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts">MDN Grid</a> · <a href="https://www.w3.org/TR/css-grid-2/">CSS Grid specification</a> · <a href="https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/">WAI window splitter</a></p></details>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const shell=$('#shell'),root=document.documentElement;
+const dictionary={
+  intro:['Studio vocabulary','Rail · a visible alignment line','Outer rails frame the layout. Inner rails mark boundaries between panes. Here each pair of strokes marks one boundary. The extra stroke adds no space to the grid.'],
+  C1:['C1 · Column line 1','Left outer rail','The left edge of the grid container. The blank strip outside it is the outer margin. This rail stays fixed while you resize the sidebars.'],
+  C2:['C2 · Column line 2','Left inner rail / splitter','Separates navigation from the main work area. Drag the handle or use Left and Right Arrow. Shift moves in larger steps. Home and End set the minimum and maximum sidebar widths.'],
+  C3:['C3 · Column line 3','Right inner rail / splitter','Separates the work area from the inspector. Moving it left widens the inspector. The solid rule marks the boundary. Its glowing companion sits inside the main area.'],
+  C4:['C4 · Column line 4','Right outer rail','The last column line bounds the inspector and aligns the right ends of the header and footer. Three columns have four grid lines.'],
+  R1:['R1 · Row line 1','Top edge','The frame starts here. The header spans all three columns below this row line.'],
+  R2:['R2 · Row line 2','Header divider','A horizontal rule between the banner and workspace. This is also the top edge of the two sidebars and nested card grid.'],
+  R3:['R3 · Row line 3','Footer divider','The shared boundary between the bottom of the work area and the start of the footer.'],
+  R4:['R4 · Row line 4','Bottom edge','The final horizontal line of the outer grid. Three row tracks require four row lines.'],
+  N2:['Nested column line 2','Vertical card divider','A fixed rule between A and its neighbors B and C. This nested grid counts lines independently from the surrounding workspace.'],
+  N3:['Nested column line 3','Partial column divider','The rule between C and D stops at B because B spans both columns. The logical grid line continues through the wide card.'],
+  NR2:['Nested row line 2','Partial row divider','The visible rule separates B from C and D. It stops at A because that card spans both rows.'],
+  banner:['Grid area · C1–C4 / R1–R2','Header / banner','A full-width region for brand, project name, navigation and actions. Its internal padding is independent of the outer margin.'],
+  left:['Grid area · C1–C2 / R2–R3','Left sidebar / navigation pane','A resizable column for navigation, files or tools. Its right boundary is the first splitter.'],
+  main:['Grid area · C2–C3 / R2–R3','Main pane / nested grid','The flexible middle column contains a separate three-column, two-row grid. Six cells hold four cards. Its outside edges coincide with the inner rails and the header and footer dividers.'],
+  right:['Grid area · C3–C4 / R2–R3','Right sidebar / inspector','A resizable pane for properties and contextual controls. The splitter is on its left.'],
+  footer:['Grid area · C1–C4 / R3–R4','Footer / status bar','A full-width bottom region. A workspace can use it for connection state, selection information and saved status.'],
+  A:['Card A · Nested area','Row span 2','One column wide and two rows high. CSS placement uses grid-column: 1 / 2 and grid-row: 1 / 3.'],
+  B:['Card B · Nested area','Column span 2','A single card from nested column line 2 to line 4. It occupies two cells in the first row.'],
+  C:['Card C · Nested cell','One column × one row','A cell is the intersection of a column track and a row track. This card occupies the bottom middle cell.'],
+  D:['Card D · Nested cell','One column × one row','This card occupies the bottom right cell. The divider on its left is N3. The line above it is NR2.']
+};
+const vocab=[
+['Grid container','The parent establishing the grid. The workspace and its card area each have one.'],
+['Grid line','An invisible placement coordinate. C and R numbers here identify column and row lines.'],
+['Track','The space between adjacent parallel grid lines. A track is a column or a row.'],
+['Rail','Our name for a visible vertical alignment guide or boundary. Some design systems also call a narrow navigation pane a rail.'],
+['Rule / divider','A visible stroke separating regions. A hairline is an especially thin rule.'],
+['Splitter','An interactive divider that resizes neighboring panes. The handle is its grip.'],
+['Gutter / gap','Space between tracks. This example has zero grid gap, even with paired strokes.'],
+['Offset','The distance from the main stroke to the start of the decorative stroke. Both are painted over the layout.'],
+['Margin / padding','Margin sits outside a box. Padding separates its content from its border.'],
+['Cell / area','One row crossing one column forms a cell. A rectangular group of cells is a grid area.'],
+['Span','The number of tracks a card occupies along one axis.'],
+['Nested grid','A grid inside another grid item, with an independent line numbering system.']
+];
+for(const [title,body] of vocab){const box=document.createElement('div');box.innerHTML='<dt>'+title+'</dt><dd>'+body+'</dd>';$('dl').append(box)}
+const rules={C1:'.outerLeft',C2:'.leftRule',C3:'.rightRule',C4:'.outerRight',R1:'.top',R2:'.headRule',R3:'.footRule',R4:'.bottom',N2:'.cardOne',N3:'.cardTwo',NR2:'.cardRow'};
+function pick(k){
+ const [cat,title,copy]=dictionary[k];
+ $('#category').textContent=cat;$('#term').textContent=title;$('#definition').textContent=copy;
+ all('.on,.selected').forEach(n=>n.classList.remove('on','selected'));
+ if(rules[k])$(rules[k]).classList.add('on');
+ else if(k==='main')all('.content .region').forEach(n=>n.classList.add('selected'));
+ else if(k!=='intro')$('[data-key="'+k+'"]').classList.add('selected')
+}
+all('[data-key]').forEach(n=>n.onclick=()=>pick(n.dataset.key));
+const splits=all('.split'),widths=[.2,.2];
+function limits(i){return [116,Math.min(shell.clientWidth*.36,shell.clientWidth*(1-widths[1-i])-350)]}
+function layout(){
+ const w=shell.clientWidth;
+ for(let i=0;i<2;i++){
+   const [min,max]=limits(i);
+   widths[i]=Math.min(max,Math.max(min,widths[i]*w))/w;
+   const val=Math.round(widths[i]*w);
+   shell.style.setProperty(i?'--right':'--left',widths[i]*100+'%');
+   $(i?'#rw':'#lw').textContent=val+'px';
+   for(let [name,x] of Object.entries({min,max,now:val}))splits[i].setAttribute('aria-value'+name,Math.round(x));
+   splits[i].setAttribute('aria-valuetext',val+' pixels');
+ }
+ $('#mw').textContent='↔ Main pane · '+Math.round(w*(1-widths[0]-widths[1]))+'px · Nested grid';
+}
+function resize(i,v){const [min,max]=limits(i);widths[i]=Math.max(min,Math.min(max,v))/shell.clientWidth;layout();layout()}
+splits.forEach((el,i)=>{
+ let drag=null;
+ el.onpointerdown=e=>{if(e.button!==0)return;el.setPointerCapture(e.pointerId);drag=[e.clientX,widths[i]*shell.clientWidth];el.classList.add('active');document.body.classList.add('dragging');pick(i?'C3':'C2')};
+ el.onpointermove=e=>{if(drag)resize(i,drag[1]+(i?-1:1)*(e.clientX-drag[0]))};
+ el.onlostpointercapture=()=>{drag=null;el.classList.remove('active');document.body.classList.remove('dragging')};
+ el.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+  e.preventDefault();pick(i?'C3':'C2');
+  resize(i,e.key==='Home'?0:e.key==='End'?Infinity:widths[i]*shell.clientWidth+(i?-1:1)*(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?32:8))
+ };
+});
+function paired(enabled){
+ root.style.setProperty('--glow',enabled?1:0);
+ $('#pair').setAttribute('aria-pressed',enabled);$('#single').setAttribute('aria-pressed',!enabled);
+ $('#distance').disabled=$('#glow').disabled=!enabled;pick('intro');
+}
+$('#single').onclick=()=>paired(false);$('#pair').onclick=()=>paired(true);
+$('#distance').oninput=e=>{root.style.setProperty('--offset',e.target.value+'px');$('#px').textContent=e.target.value+'px'};
+$('#glow').onchange=e=>document.body.classList.toggle('noGlow',!e.target.checked);
+$('#labels').onchange=e=>document.body.classList.toggle('clean',!e.target.checked);
+$('#reset').onclick=()=>{widths.fill(.2);$('#distance').value=6;$('#distance').dispatchEvent(new Event('input'));$('#glow').checked=$('#labels').checked=true;document.body.classList.remove('noGlow','clean');paired(true);layout()};
+new ResizeObserver(()=>{layout();layout()}).observe(shell);
+layout();pick('intro')
+</script>
+</body></html>

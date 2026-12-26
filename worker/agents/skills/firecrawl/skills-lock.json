@@ -1,0 +1,138 @@
+{
+  "skills": {
+    "firecrawl-business-contacts": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "984a8c9b9b6fbce1c60a7883126da83d1756e0682b3f5f2af785a6a17778fdf7",
+      "skillPath": "skills/firecrawl-business-contacts/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-company-directories": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "cf8fce1d0ec1fe99512fcbc777645a7590ed0e97d88a122435dd8d81575c87c6",
+      "skillPath": "skills/firecrawl-company-directories/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-competitive-intel": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "e4e96b6239b4025e778f7e21a0520ee9abaec34f35d402b8632d44f29d8ac95f",
+      "skillPath": "skills/firecrawl-competitive-intel/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-dashboard-reporting": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "145d48fef50fc03f29931f2eec7b7cca0e64769a69dba77034409c515bf98822",
+      "skillPath": "skills/firecrawl-dashboard-reporting/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-deep-research": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "094ba24fe4daa88875c5190470c267d6f47e381d5b34efbbb256e078ed263697",
+      "skillPath": "skills/firecrawl-deep-research/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-demo-walkthrough": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "cd2716542f133da1cf815e5d1d2cace973ac7999f60fc86110799149fdeaa1ba",
+      "skillPath": "skills/firecrawl-demo-walkthrough/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-fantasy-sports": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "ae38fea7450467fca8e9c557ffaf2bb826dd1f6f544861163b7a5645eed981bd",
+      "skillPath": "skills/firecrawl-fantasy-sports/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-job-postings": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "0a2f46fe2ac1fd0cb8441b70a1e43d655fa34fda6462192c2ff98866acc75345",
+      "skillPath": "skills/firecrawl-job-postings/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-knowledge-base": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "684b89b65970a8aa08eac5564a995602b758727d39fa9530dbb1792659403b20",
+      "skillPath": "skills/firecrawl-knowledge-base/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-knowledge-ingest": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "8114c5679660785c55a813bb0e877ffd4bdcb88e13c52cc60936bde55e0d91fd",
+      "skillPath": "skills/firecrawl-knowledge-ingest/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-lead-gen": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "c9fe53871a7c161ce898a4c87cf5fba0bf85547889d6bbd3795761cb00016add",
+      "skillPath": "skills/firecrawl-lead-gen/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-lead-research": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "8bcfc033e73d5a5cc2c5001f47317d6f4e6458aff082c3cffbd0897c10fa4f6c",
+      "skillPath": "skills/firecrawl-lead-research/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-market-research": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "44c916c7f8e32cc951637c4397e32a26c6c69b40973df375af67362180e532f4",
+      "skillPath": "skills/firecrawl-market-research/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-qa": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "b368f57158fb102c93968921d4f0795e2f743b6b294b8f16949406b5f58765dc",
+      "skillPath": "skills/firecrawl-qa/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-research-papers": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "8000e72e2a48370ff3f40384da92f30f0c09d5c19c07ce54f3973cbf5936abb1",
+      "skillPath": "skills/firecrawl-research-papers/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-seo-audit": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "35b30493520d2f242236231f2ec857aebaea175be9f9e78c51c292608f858661",
+      "skillPath": "skills/firecrawl-seo-audit/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-shop": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "bba51ac1f66490b65e02a25324f5b47342607f36c90ff09cfdff005ef5418f7e",
+      "skillPath": "skills/firecrawl-shop/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-website-design-clone": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "d1d7198b5ac5799095814fa3893795a63ce356049ff20d4c9d510959b6c40feb",
+      "skillPath": "skills/firecrawl-website-design-clone/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    },
+    "firecrawl-workflows": {
+      "commit": "d2a986240f9d786ae54fc33fcfd9ad37308e9cc3",
+      "computedHash": "f1b200a925366cd94f18812cb088dbc85647e76f81848c41cb49fb953d26e0b0",
+      "skillPath": "skills/firecrawl-workflows/SKILL.md",
+      "source": "firecrawl/firecrawl-workflows",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

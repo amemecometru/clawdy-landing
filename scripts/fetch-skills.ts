@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Fetch the skill corpus described by briefs/skills-manifest.md into
- * worker/agents/skills/<team>/<name>.md.
+ * .skills-inbox/<team>/<name>.md for manual review.
  *
  *   node --experimental-strip-types scripts/fetch-skills.ts --dry-run
  *   node --experimental-strip-types scripts/fetch-skills.ts --probe
@@ -23,7 +23,7 @@
  *
  * Optional:
  *   SKILLS_MANIFEST   default briefs/skills-manifest.md
- *   SKILLS_ROOT       default worker/agents/skills
+ *   SKILLS_INBOX      default .skills-inbox
  *   SKILLS_LIMIT      stop after N entries (smoke-testing the fetch)
  *   SKILLS_CACHE      tarball cache dir (default: <tmp>/clawdy-skills-cache)
  */
@@ -37,7 +37,7 @@ import { teamFromOrg, teamFromSection } from "../worker/skills-library/team-alia
 
 const ROOT = process.cwd();
 const MANIFEST = resolve(ROOT, process.env.SKILLS_MANIFEST ?? "briefs/skills-manifest.md");
-const SKILLS_ROOT = resolve(ROOT, process.env.SKILLS_ROOT ?? "worker/agents/skills");
+const SKILLS_ROOT = resolve(ROOT, process.env.SKILLS_INBOX ?? ".skills-inbox");
 const CACHE = resolve(process.env.SKILLS_CACHE ?? join(tmpdir(), "clawdy-skills-cache"));
 const LIMIT = Number(process.env.SKILLS_LIMIT ?? "0");
 

@@ -1,5 +1,6 @@
+import { TEAM_DISPLAY } from "../../shared/skill-labels";
 /**
- * Skills catalog — metadata from D1, bodies from R2.
+ * Skills catalog — metadata from D1, bodies from R2 (or D1 when R2 is off).
  *
  * Every read is async and takes `env`, because the data lives in D1 and R2
  * instead of the Worker bundle. The full corpus is never inlined.
@@ -104,7 +105,7 @@ export async function listTeams(env: SkillEnv): Promise<SkillTeam[]> {
       GROUP BY s.team
       ORDER BY count DESC, name ASC`,
   ).all<SkillTeam>();
-  return results ?? [];
+  return (results ?? []).map(t => ({ ...t, name: TEAM_DISPLAY[t.id] ?? t.name }));
 }
 
 export async function skillsByTeam(env: SkillEnv, team: string): Promise<SkillEntry[]> {
@@ -142,9 +143,15 @@ export async function getSkill(env: SkillEnv, slug: string): Promise<SkillEntry 
   return row ? toEntry(row) : null;
 }
 
-// ── Body reads (R2, one at a time) ─────────────────────────────────────────
+// ── Body reads (D1 first, R2 when enabled) ─────────────────────────────────
 
 async function readBody(env: SkillEnv, row: SkillRow): Promise<string> {
+  // body_r2_key is the original home; the D1 column is the fallback for
+  // accounts without R2. Kept out of META_COLUMNS so list reads stay small.
+  const local = await env.DB.prepare(`SELECT body FROM skills WHERE slug = ?`)
+    .bind(row.slug)
+    .first<{ body: string | null }>();
+  if (local?.body) return local.body;
   if (!row.body_r2_key || !env.ARTIFACTS) return "";
   const obj = await env.ARTIFACTS.get(row.body_r2_key);
   return obj ? await obj.text() : "";

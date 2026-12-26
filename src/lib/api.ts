@@ -245,7 +245,7 @@ export async function runModel(
   return decode(res);
 }
 
-// ── Skills Library ──────────────────────────────────────────────────────────
+// ── Skills ──────────────────────────────────────────────────────────
 
 export interface SkillTeam {
   id: string;

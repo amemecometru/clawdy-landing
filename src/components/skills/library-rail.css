@@ -1,0 +1,43 @@
+/* Scoped to the existing Skills Library. Does not redefine Studio theme tokens. */
+.skills-library-rail { max-width: 48%; }
+.skills-library-rail-toolbar {
+  height: 40px; display: flex; align-items: center; justify-content: flex-end;
+  padding-inline: 6px; border-bottom: 1px solid rgb(255 255 255 / .09);
+}
+.skills-library-rail-toggle {
+  display: grid; place-items: center; width: 34px; height: 32px;
+  border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer;
+}
+.skills-library-rail-toggle:hover { background: rgb(255 255 255 / .06); }
+.skills-library-rail-toggle:focus-visible, .skills-library-rail-resizer:focus-visible {
+  outline: 2px solid #e35234; outline-offset: -2px;
+}
+.skills-library-rail-scroll {
+  max-height: calc(100vh - 2rem - 42px);
+  max-height: calc(100dvh - 2rem - 42px);
+  overflow-y: auto; overflow-x: hidden; padding: 16px;
+}
+.skills-library-rail-resizer {
+  position: absolute; right: -8px; top: 42px; bottom: 0; width: 16px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: col-resize; touch-action: none; user-select: none;
+  color: #a49e98;
+}
+.skills-library-rail-resizer:hover, .skills-library-rail-resizer:focus-visible {
+  background: rgb(227 82 52 / .12); color: #e35234;
+}
+/* Container width, not viewport width determines the grid. The same rule
+   applies in the existing mobile filter drawer. */
+.skills-library-publishers { container-type: inline-size; }
+.skills-library-publisher-grid {
+  display: grid; grid-template-columns: minmax(0, 1fr);
+}
+.skills-library-publisher-grid > button {
+  border-radius: 0; flex-direction: row; align-items: center;
+  justify-content: space-between; min-height: 44px; gap: 8px;
+}
+.skills-library-publisher-grid > button[data-all="true"] { grid-column: 1 / -1; }
+.skills-library-publisher-label { overflow-wrap: anywhere; }
+@container (min-width: 392px) {
+  .skills-library-publisher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,5 +1,6 @@
+import { skillDisplay, teamDisplay } from "../../shared/skill-labels";
 /**
- * Skills Library routing and matching, kept free of React so it is testable.
+ * Skills routing and matching, kept free of React so it is testable.
  */
 
 import type { SkillSummary } from "./api";
@@ -33,8 +34,32 @@ export function resolveSkillsRoute(pathname: string): SkillsRoute {
 export function matchesQuery(skill: SkillSummary, query: string): boolean {
   const needle = query.trim().toLowerCase();
   if (!needle) return true;
-  return [skill.name, skill.team, skill.description, ...skill.whenToUse]
+  return [skill.name, skillDisplay(skill.name), skill.team, teamDisplay(skill.team), skill.description, ...skill.whenToUse]
     .join(" ")
     .toLowerCase()
     .includes(needle);
+}
+
+/**
+ * The GitHub repo a team's skills cite most often, for the team header.
+ * One skill can mention several repos; the majority wins, ties keep the
+ * first one seen.
+ */
+export function teamRepo(skills: SkillSummary[], team: string): string | null {
+  const counts = new Map<string, number>();
+  for (const skill of skills) {
+    if (skill.team !== team || !skill.sourceUrl) continue;
+    const match = skill.sourceUrl.match(/^https:\/\/github\.com\/[^/]+\/[^/#?]+/);
+    if (!match) continue;
+    counts.set(match[0], (counts.get(match[0]) ?? 0) + 1);
+  }
+  let best: string | null = null;
+  let bestCount = 0;
+  for (const [repo, count] of counts) {
+    if (count > bestCount) {
+      best = repo;
+      bestCount = count;
+    }
+  }
+  return best;
 }

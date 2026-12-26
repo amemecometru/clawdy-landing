@@ -1,0 +1,273 @@
+diff --git a/src/components/skills/library-rail.css b/src/components/skills/library-rail.css
+new file mode 100644
+index 0000000..e4a71ba
+--- /dev/null
++++ b/src/components/skills/library-rail.css
+@@ -0,0 +1,43 @@
++/* Scoped to the existing Skills Library. Does not redefine Studio theme tokens. */
++.skills-library-rail { max-width: 48%; }
++.skills-library-rail-toolbar {
++  height: 40px; display: flex; align-items: center; justify-content: flex-end;
++  padding-inline: 6px; border-bottom: 1px solid rgb(255 255 255 / .09);
++}
++.skills-library-rail-toggle {
++  display: grid; place-items: center; width: 34px; height: 32px;
++  border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer;
++}
++.skills-library-rail-toggle:hover { background: rgb(255 255 255 / .06); }
++.skills-library-rail-toggle:focus-visible, .skills-library-rail-resizer:focus-visible {
++  outline: 2px solid #e35234; outline-offset: -2px;
++}
++.skills-library-rail-scroll {
++  max-height: calc(100vh - 2rem - 42px);
++  max-height: calc(100dvh - 2rem - 42px);
++  overflow-y: auto; overflow-x: hidden; padding: 16px;
++}
++.skills-library-rail-resizer {
++  position: absolute; right: -8px; top: 42px; bottom: 0; width: 16px;
++  display: flex; align-items: center; justify-content: center;
++  cursor: col-resize; touch-action: none; user-select: none;
++  color: #a49e98;
++}
++.skills-library-rail-resizer:hover, .skills-library-rail-resizer:focus-visible {
++  background: rgb(227 82 52 / .12); color: #e35234;
++}
++/* Container width, not viewport width determines the grid. The same rule
++   applies in the existing mobile filter drawer. */
++.skills-library-publishers { container-type: inline-size; }
++.skills-library-publisher-grid {
++  display: grid; grid-template-columns: minmax(0, 1fr);
++}
++.skills-library-publisher-grid > button {
++  border-radius: 0; flex-direction: row; align-items: center;
++  justify-content: space-between; min-height: 44px; gap: 8px;
++}
++.skills-library-publisher-grid > button[data-all="true"] { grid-column: 1 / -1; }
++.skills-library-publisher-label { overflow-wrap: anywhere; }
++@container (min-width: 392px) {
++  .skills-library-publisher-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++}
+diff --git a/src/components/skills/library-rail.tsx b/src/components/skills/library-rail.tsx
+new file mode 100644
+index 0000000..53ac9a9
+--- /dev/null
++++ b/src/components/skills/library-rail.tsx
+@@ -0,0 +1,121 @@
++import * as React from "react";
++import { ChevronLeft, ChevronRight, GripVertical } from "lucide-react";
++import "./library-rail.css";
++
++const MIN = 248;
++const DEFAULT = 288;
++const MAX = 560;
++const KEY_STEP = 24;
++
++function clampWidth(value: number, maximum: number) {
++  return Math.max(Math.min(MIN, maximum), Math.min(value, maximum));
++}
++
++/** Desktop rail only. Mobile keeps the existing filter drawer. */
++export function LibraryRail({ children }: { children: React.ReactNode }) {
++  const [width, setWidth] = React.useState(DEFAULT);
++  const [maximum, setMaximum] = React.useState(MAX);
++  const [folded, setFolded] = React.useState(false);
++  const rail = React.useRef<HTMLElement>(null);
++  const button = React.useRef<HTMLButtonElement>(null);
++  const drag = React.useRef<{ id: number; startX: number; startWidth: number } | null>(null);
++  const panelId = React.useId();
++  const displayWidth = clampWidth(width, maximum);
++
++  React.useEffect(() => {
++    const parent = rail.current?.parentElement;
++    if (!parent) return;
++    const measure = () => {
++      const padding = getComputedStyle(parent);
++      const inner = parent.clientWidth - parseFloat(padding.paddingLeft) - parseFloat(padding.paddingRight);
++      if (inner > 0) setMaximum(Math.max(MIN, Math.min(MAX, Math.floor(inner * 0.48))));
++    };
++    measure();
++    const observer = new ResizeObserver(measure);
++    observer.observe(parent);
++    return () => observer.disconnect();
++  }, []);
++
++  function toggle() {
++    setFolded(value => !value);
++    button.current?.focus();
++  }
++
++  function resize(event: React.PointerEvent<HTMLDivElement>) {
++    const active = drag.current;
++    if (!active || active.id !== event.pointerId) return;
++    setWidth(clampWidth(active.startWidth + event.clientX - active.startX, maximum));
++  }
++
++  function finish(event: React.PointerEvent<HTMLDivElement>) {
++    if (drag.current?.id !== event.pointerId) return;
++    drag.current = null;
++    if (event.currentTarget.hasPointerCapture(event.pointerId))
++      event.currentTarget.releasePointerCapture(event.pointerId);
++  }
++
++  return (
++    <aside
++      ref={rail}
++      className="skills-library-rail sticky top-4 hidden shrink-0 border border-shell/15 bg-pitch lg:block"
++      aria-label="Skills library filters"
++      style={{ width: folded ? 48 : displayWidth }}
++    >
++      <div className="skills-library-rail-toolbar">
++        <button
++          ref={button}
++          type="button"
++          className="skills-library-rail-toggle"
++          aria-label={folded ? "Expand skills sidebar" : "Fold skills sidebar"}
++          aria-expanded={!folded}
++          aria-controls={panelId}
++          title={folded ? "Expand skills sidebar" : "Fold skills sidebar"}
++          onClick={toggle}
++        >
++          {folded ? <ChevronRight size={18} aria-hidden /> : <ChevronLeft size={18} aria-hidden />}
++        </button>
++      </div>
++      <div id={panelId} hidden={folded} className="skills-library-rail-scroll">
++        {children}
++      </div>
++      {!folded && (
++        <div
++          className="skills-library-rail-resizer"
++          role="separator"
++          tabIndex={0}
++          aria-label="Resize skills sidebar"
++          aria-orientation="vertical"
++          aria-controls={panelId}
++          aria-valuemin={MIN}
++          aria-valuemax={maximum}
++          aria-valuenow={displayWidth}
++          aria-valuetext={displayWidth + " pixels"}
++          title="Drag or use arrow keys to resize"
++          onPointerDown={event => {
++            if (event.button !== 0 || drag.current) return;
++            event.preventDefault();
++            event.currentTarget.focus();
++            event.currentTarget.setPointerCapture(event.pointerId);
++            drag.current = { id: event.pointerId, startX: event.clientX, startWidth: displayWidth };
++          }}
++          onPointerMove={resize}
++          onPointerUp={finish}
++          onPointerCancel={finish}
++          onLostPointerCapture={() => { drag.current = null; }}
++          onKeyDown={event => {
++            const next = event.key === "ArrowLeft" ? displayWidth - KEY_STEP
++              : event.key === "ArrowRight" ? displayWidth + KEY_STEP
++              : event.key === "Home" ? MIN
++              : event.key === "End" ? maximum
++              : null;
++            if (next === null) return;
++            event.preventDefault();
++            setWidth(clampWidth(next, maximum));
++          }}
++        >
++          <GripVertical size={14} aria-hidden />
++        </div>
++      )}
++    </aside>
++  );
++}
+diff --git a/src/pages/studio/skills-page.tsx b/src/pages/studio/skills-page.tsx
+index 59e52cc..4c99114 100644
+--- a/src/pages/studio/skills-page.tsx
++++ b/src/pages/studio/skills-page.tsx
+@@ -24,6 +24,7 @@ import {
+ } from "lucide-react";
+ import { SectionHeader } from "@/components/studio/section-header";
+ import { InstallLine, SkillCard, TeamMonogram } from "@/components/skills/skill-card";
++import { LibraryRail } from "@/components/skills/library-rail";
+ import { HermitPanel } from "@/components/skills/hermit-panel";
+ import { SkillBody } from "@/components/skills/skill-body";
+ import { fetchSkill, fetchSkills, type SkillDetail, type SkillList, type SkillSummary } from "@/lib/api";
+@@ -56,14 +57,12 @@ function TeamTile({
+   active,
+   label,
+   count,
+-  team,
+   onClick,
+   wide = false,
+ }: {
+   active: boolean;
+   label: string;
+   count?: number;
+-  team: string;
+   onClick: () => void;
+   wide?: boolean;
+ }) {
+@@ -72,10 +71,10 @@ function TeamTile({
+       type="button"
+       onClick={onClick}
+       aria-pressed={active}
++      data-all={wide || undefined}
+       className={clsx(
+-        "group relative flex min-h-[58px] min-w-0 flex-col justify-between overflow-hidden p-2 text-left",
++        "group relative flex min-w-0 overflow-hidden p-2 text-left",
+         "transition-colors duration-200 ease-out cursor-pointer",
+-        wide && "col-span-2 min-h-[44px] flex-row items-center justify-between",
+         active ? "bg-cinder" : "bg-pitch hover:bg-cinder",
+         FOCUS
+       )}
+@@ -89,15 +88,13 @@ function TeamTile({
+         }}
+       />
+       <span className="relative flex min-w-0 items-center gap-1.5">
+-        <TeamMonogram team={team} size="sm" />
+-        <span className="truncate text-[10px] font-medium uppercase tracking-[0.08em] text-porcelain/80 transition-colors duration-200 group-hover:text-porcelain">
++        <span className="skills-library-publisher-label text-[11px] font-medium uppercase tracking-[0.06em] text-porcelain/80 transition-colors duration-200 group-hover:text-porcelain">
+           {label}
+         </span>
+       </span>
+       <span
+         className={clsx(
+-          "relative font-mono text-[15px] leading-none tabular-nums transition-colors duration-200",
+-          wide ? "text-[13px]" : "mt-1",
++          "relative shrink-0 font-mono text-[13px] leading-none tabular-nums transition-colors duration-200",
+           active ? "text-seam" : "text-smoke group-hover:text-seam"
+         )}
+       >
+@@ -118,15 +115,14 @@ function FilterGrid({
+   onPick: (team: string) => void;
+ }) {
+   return (
+-    <div className="mt-2 grid grid-cols-2 gap-px border border-loam bg-loam">
+-      <TeamTile wide active={!active} label="All" count={list?.total} team="all" onClick={() => onPick("")} />
++    <div className="skills-library-publisher-grid mt-2 gap-px border border-loam bg-loam">
++      <TeamTile wide active={!active} label="All" count={list?.total} onClick={() => onPick("")} />
+       {(list?.teams ?? []).map((team) => (
+         <TeamTile
+           key={team.id}
+           active={active === team.id}
+           label={team.name}
+           count={team.count}
+-          team={team.id}
+           onClick={() => onPick(active === team.id ? "" : team.id)}
+         />
+       ))}
+@@ -414,7 +410,7 @@ export function SkillsPage() {
+         <SearchField value={query} onChange={setQuery} />
+       </div>
+ 
+-      <div className="mt-5">
++      <div className="skills-library-publishers mt-5">
+         <p className={LABEL}>Publishers</p>
+         <FilterGrid list={list} active={teamFilter} onPick={onPick} />
+         {(query || teamFilter) && (
+@@ -777,9 +773,9 @@ export function SkillsPage() {
+   return (
+     <MotionConfig reducedMotion="user">
+       <div className="flex min-h-screen items-start gap-6 bg-obsidian px-4 py-6 text-porcelain lg:px-8">
+-        <aside className="sticky top-4 hidden max-h-[calc(100vh-2rem)] w-72 shrink-0 overflow-y-auto border border-shell/15 bg-pitch p-4 lg:block">
++        <LibraryRail>
+           {renderRail(setTeamFilter)}
+-        </aside>
++        </LibraryRail>
+ 
+         <AnimatePresence>
+           {railOpen && (

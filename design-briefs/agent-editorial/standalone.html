@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clawdy / Developer field notes</title>
+<style>.folio{--line:#ededed;--ink:#191b1f;--paper:white;--accent:#b74012;max-width:1120px;margin:auto;padding:0 4vw 40px;font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+.folio *{box-sizing:border-box;border-radius:0}
+.folio :is(h1,h2,h3,p){margin:0}
+.folio :is(header,.heading,nav){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.folio header{padding:22px 0;border-bottom:1px solid var(--line)}
+.folio strong{font-size:24px;letter-spacing:-1px}
+.folio strong span{color:#ea5923;font-size:30px;vertical-align:middle}
+.folio nav{font-size:14px;gap:24px}
+.folio nav a:hover{text-decoration:underline}
+.folio a{color:inherit;text-decoration:none}
+.folio a:focus-visible{outline:3px solid #3671fa;outline-offset:-4px;z-index:2}
+.folio .heading{padding:44px 0 20px}
+.folio .heading :is(h1,h2){font-size:clamp(24px,3vw,35px);letter-spacing:-.05em;line-height:1.1}
+.folio small,.folio footer{font:11px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:#666}
+.folio .tiles{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border:solid var(--line);border-width:1px 0 0 1px}
+.folio .tiles a{position:relative;display:flex;flex-direction:column;align-items:flex-start;isolation:isolate;overflow:hidden;background:var(--paper);border:solid var(--line);border-width:0 1px 1px 0;padding:28px;transition:background-color 150ms cubic-bezier(.4,0,.2,1)}
+.folio .agent{min-height:320px}
+.folio .agent img{object-fit:contain;margin-bottom:34px}
+.folio .agent small,.folio .stories small{color:var(--accent)}
+.folio .agent h2{font-size:27px;letter-spacing:-.045em}
+.folio p{margin:7px 0 24px;max-width:34ch;color:#50535a;font-size:15px}
+.folio b{margin-top:auto;font-size:14px;font-weight:600}
+.folio .tiles span{display:inline-block;transition:transform 150ms ease-out}
+.folio .tiles a:is(:hover,:focus-visible) span{transform:translate(3px,-3px)}
+.folio .codex{--tint:48 126 250}
+.folio .claude{--tint:226 92 39}
+.folio .cursor{--tint:115 103 211}
+.folio .art,.folio .horizon{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.folio .art{opacity:0;transition:opacity 500ms ease-out;mask-image:linear-gradient(205deg,#000 10%,#0008 31%,transparent 54%)}
+.folio .art:before,.folio .art:after,.folio .art i,.folio .art em{content:"";position:absolute;inset:-20%}
+.folio .art:before{background:linear-gradient(115deg,transparent 25%,rgb(var(--tint)/.32),transparent 72%);background-size:180% 100%;animation:folioShift 7s ease-in-out infinite paused}
+.folio .art i{inset:-15% -5% auto auto;width:64%;height:55%;background:radial-gradient(rgb(var(--tint)/.65),transparent 75%);filter:blur(42px);animation:folioGlow 7.5s ease-in-out infinite paused}
+.folio .art em{opacity:.46;background:repeating-radial-gradient(ellipse at 90% 18%,transparent 0 9px,rgb(var(--tint)/.8) 10px,transparent 11px);animation:folioWave 12s ease-in-out infinite paused}
+.folio .claude em{background:repeating-conic-gradient(from 5deg at 84% 23%,rgb(var(--tint)/.65) 0 .6deg,transparent .8deg 5deg)}
+.folio .cursor em{background:repeating-linear-gradient(135deg,transparent 0 12px,rgb(var(--tint)/.65) 12px 13px),repeating-linear-gradient(45deg,transparent 0 12px,rgb(var(--tint)/.45) 12px 13px)}
+.folio .art:after{background:radial-gradient(#393835 0.6px,transparent .9px) 0 0/4px 4px;opacity:.24}
+.folio .agent:is(:hover,:focus-visible) .art{opacity:1}
+.folio .agent:is(:hover,:focus-visible) :is(i,em),.folio .agent:is(:hover,:focus-visible) .art:before{animation-play-state:running}
+@keyframes folioShift{50%{background-position:100% 0}}
+@keyframes folioGlow{50%{transform:translate(-40%,35%) scale(1.3)}}
+@keyframes folioWave{50%{transform:translate(-5%,3%) rotate(8deg) scale(1.09)}}
+.folio .tiles .lead{background:#09152d;color:#fff;min-height:335px;padding:clamp(28px,4vw,50px)}
+.folio .lead small,.folio .lead p{color:#e0e8fa}
+.folio .lead h2{font-size:clamp(40px,5vw,67px);letter-spacing:-.055em;line-height:.99;margin:28px 0 10px}
+.folio .horizon{background:radial-gradient(ellipse 52% 65% at 90% 118%,#fff8a4 28%,#ff8431 40%,#c44a25 55%,transparent 81%),radial-gradient(#ffffff22 1px,transparent 1px) 0 0/6px 6px;transition:transform 500ms ease-out}
+.folio .horizon:after{content:"";position:absolute;inset:0;background:repeating-radial-gradient(ellipse 52% 65% at 90% 118%,transparent 0 9%,#ffffff40 9.15%,transparent 9.45%);mask-image:linear-gradient(90deg,transparent 45%,black)}
+.folio .lead:is(:hover,:focus-visible) .horizon{transform:scale(1.05) rotate(2deg)}
+.folio .stories{display:grid;grid-template-rows:repeat(3,1fr)}
+.folio .stories a{justify-content:center;padding:24px}
+.folio .stories a:is(:hover,:focus-visible){background:#f3f4f6}
+.folio h3{font-size:19px;letter-spacing:-.035em;line-height:1.25;padding-top:9px}
+.folio footer{padding-top:24px}
+@media(min-width:640px){.folio .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.folio .agent:last-child,.folio .lead,.folio .stories{grid-column:span 2}.folio .agent:last-child p{max-width:50ch}}
+@media(min-width:1024px){.folio .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.folio .agent:last-child,.folio .stories{grid-column:span 1}}
+@media(hover:none){.folio .art{opacity:.62}}
+@media(prefers-reduced-motion:reduce){.folio .tiles *,.folio .art:before{transition:none!important;animation:none!important}}
+</style></head>
+<body style="margin:0;background:#fafaf8">
+<main class="folio">
+<header><strong><span aria-hidden="true">✳</span> clawdy</strong><nav><a href="#agents">Setup guides</a><a href="#notes">Field notes</a></nav></header>
+<div class="heading" id="agents"><h1>Choose your coding agent</h1><small>01 / Cloudflare setup</small></div>
+<div class="tiles">
+<a class="agent codex" href="https://developers.cloudflare.com/agent-setup/codex/">
+<div class="art" aria-hidden="true"><i></i><em></em></div>
+<img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMTExIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMWVtIiBzdHlsZT0iZmxleDpub25lO2xpbmUtaGVpZ2h0OjEiIHZpZXdCb3g9IjAgMCAyNCAyNCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q29kZXg8L3RpdGxlPjxwYXRoIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTguMDg2LjQ1N2E2LjEwNSA2LjEwNSAwIDAxMy4wNDYtLjQxNWMxLjMzMy4xNTMgMi41MjEuNzIgMy41NjQgMS43YS4xMTcuMTE3IDAgMDAuMTA3LjAyOWMxLjQwOC0uMzQ2IDIuNzYyLS4yMjQgNC4wNjEuMzY2bC4wNjMuMDMuMTU0LjA3NmMxLjM1Ny43MDMgMi4zMyAxLjc3IDIuOTE4IDMuMTk4LjI3OC42NzkuNDE4IDEuMzg4LjQyMSAyLjEyNmE1LjY1NSA1LjY1NSAwIDAxLS4xOCAxLjYzMS4xNjcuMTY3IDAgMDAuMDQuMTU1IDUuOTgyIDUuOTgyIDAgMDExLjU3OCAyLjg5MWMuMzg1IDEuOTAxLS4wMSAzLjYxNS0xLjE4MyA1LjE0bC0uMTgyLjIyYTYuMDYzIDYuMDYzIDAgMDEtMi45MzQgMS44NTEuMTYyLjE2MiAwIDAwLS4xMDguMTAyYy0uMjU1LjczNi0uNTExIDEuMzY0LS45ODcgMS45OTItMS4xOTkgMS41ODItMi45NjIgMi40NjItNC45NDggMi40NTEtMS41ODMtLjAwOC0yLjk4Ni0uNTg3LTQuMjEtMS43MzZhLjE0NS4xNDUgMCAwMC0uMTQtLjAzMmMtLjUxOC4xNjctMS4wNC4xOTEtMS42MDQuMTg1YTUuOTI0IDUuOTI0IDAgMDEtMi41OTUtLjYyMiA2LjA1OCA2LjA1OCAwIDAxLTIuMTQ2LTEuNzgxYy0uMjAzLS4yNjktLjQwNC0uNTIyLS41NTEtLjgyMWE3Ljc0IDcuNzQgMCAwMS0uNDk1LTEuMjgzIDYuMTEgNi4xMSAwIDAxLS4wMTctMy4wNjQuMTY2LjE2NiAwIDAwLjAwOC0uMDc0LjExNS4xMTUgMCAwMC0uMDM3LS4wNjQgNS45NTggNS45NTggMCAwMS0xLjM4LTIuMjAyIDUuMTk2IDUuMTk2IDAgMDEtLjMzMy0xLjU4OSA2LjkxNSA2LjkxNSAwIDAxLjE4OC0yLjEzMmMuNDUtMS40ODQgMS4zMDktMi42NDggMi41NzctMy40OTMuMjgyLS4xODguNTUtLjMzNC44MDItLjQzOC4yODYtLjEyLjU3My0uMjIuODYxLS4zMDRhLjEyOS4xMjkgMCAwMC4wODctLjA4N0E2LjAxNiA2LjAxNiAwIDAxNS42MzUgMi4zMUM2LjMxNSAxLjQ2NCA3LjEzMi44NDYgOC4wODYuNDU3em0tLjgwNCA3Ljg1YS44NDguODQ4IDAgMDAtMS40NzMuODQybDEuNjk0IDIuOTY1LTEuNjg4IDIuODQ4YS44NDkuODQ5IDAgMDAxLjQ2Ljg2NGwxLjk0LTMuMjcyYS44NDkuODQ5IDAgMDAuMDA3LS44NTRsLTEuOTQtMy4zOTN6bTUuNDQ2IDYuMjRhLjg0OS44NDkgMCAwMDAgMS42OTVoNC44NDhhLjg0OS44NDkgMCAwMDAtMS42OTZoLTQuODQ4eiI+PC9wYXRoPjwvc3ZnPg==" alt="" width="44" height="44"><small>OpenAI</small><h2>Codex</h2>
+<p>Connect Codex to Cloudflare and work on a Worker from your terminal.</p><b>View setup guide <span>↗</span></b></a>
+<a class="agent claude" href="https://developers.cloudflare.com/agent-setup/claude-code/">
+<div class="art" aria-hidden="true"><i></i><em></em></div>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU3IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCIgdmlld0JveD0iMCAwIDI1NiAyNTciPjxwYXRoIGZpbGw9IiNEOTc3NTciIGQ9Im01MC4yMjggMTcwLjMyMSA1MC4zNTctMjguMjU3Ljg0My0yLjQ2My0uODQzLTEuMzYxaC0yLjQ2MmwtOC40MjYtLjUxOC0yOC43NzUtLjc3OC0yNC45NTItMS4wMzctMjQuMTc1LTEuMjk2LTYuMDkyLTEuMjk3TDAgMTI1Ljc5NmwuNTgzLTMuNzU5IDUuMTItMy40MzQgNy4zMjQuNjQ4IDE2LjIwMiAxLjEwMSAyNC4zMDQgMS42ODUgMTcuNjI5IDEuMDM3IDI2LjExOCAyLjcyMmg0LjE0OGwuNTgzLTEuNjg1LTEuNDI2LTEuMDM3LTEuMTAxLTEuMDM3LTI1LjE0Ny0xNy4wNDUtMjcuMjItMTguMDE3LTE0LjI1OC0xMC4zNy03LjcxMy01LjI1LTMuODg4LTQuOTI1LTEuNjg1LTEwLjc1OCA3LTcuNzEzIDkuMzk3LjY0OSAyLjM5OC42NDggOS41MjcgNy4zMjMgMjAuMzUgMTUuNzVMOTQuODE3IDkxLjlsMy44ODkgMy4yNCAxLjU1NS0xLjEwMi4xOTUtLjc3Ny0xLjc1LTIuOTE3LTE0LjQ1My0yNi4xMTgtMTUuNDI1LTI2LjU3Mi02Ljg3LTExLjAxOC0xLjgxNC02LjYxYy0uNjQ4LTIuNzIzLTEuMTAyLTQuOTkxLTEuMTAyLTcuNzc4bDcuOTcyLTEwLjgyM0w3MS40MiAwIDgyLjA1IDEuNDI2bDQuNDcyIDMuODg4IDYuNjEgMTUuMTAxIDEwLjY5NCAyMy43ODYgMTYuNTkxIDMyLjM0IDQuODYxIDkuNTkyIDIuNTkyIDguODc5Ljk3MyAyLjcyMmgxLjY4NXYtMS41NTZsMS4zNi0xOC4yMTEgMi41MjgtMjIuMzYgMi40NjMtMjguNzc2Ljg0My04LjEgNC4wMTgtOS43MjIgNy45NzEtNS4yNSA2LjIyMiAyLjk4MSA1LjEyIDcuMzI0LS43MTMgNC43My0zLjA0NiAxOS43NjgtNS45NjIgMzAuOTgtMy44ODkgMjAuNzM5aDIuMjY4bDIuNTkzLTIuNTkzIDEwLjQ5OS0xMy45MzQgMTcuNjI4LTIyLjAzNiA3Ljc3OC04Ljc0OSA5LjA3My05LjY1NyA1LjgzMy00LjYwMWgxMS4wMThsOC4xIDEyLjA1NS0zLjYyOCAxMi40NDMtMTEuMzQyIDE0LjM4OC05LjM5OCAxMi4xODQtMTMuNDggMTguMTQ3LTguNDI2IDE0LjUxOC43NzggMS4xNjYgMi4wMS0uMTk0IDMwLjQ2LTYuNDgxIDE2LjQ2Mi0yLjk4MiAxOS42MzctMy4zNyA4Ljg4IDQuMTQ4Ljk3MSA0LjIxMy0zLjUgOC42Mi0yMC45OTggNS4xODQtMjQuNjI4IDQuOTI2LTM2LjY4MiA4LjY4NS0uNDU0LjMyNC41MTkuNjQ4IDE2LjUyNiAxLjU1NSA3LjA2NS4zODloMTcuMzA0bDMyLjIxIDIuMzk4IDguNDI2IDUuNTc0IDUuMDU1IDYuODA1LS44NDMgNS4xODQtMTIuOTYyIDYuNjExLTE3LjQ5OC00LjE0OC00MC44My05LjcyMS0xNC0zLjVoLTEuOTQ0djEuMTY3bDExLjY2NiAxMS40MDYgMjEuMzg3IDE5LjMxNCAyNi43NjcgMjQuODg3IDEuMzYgNi4xNTctMy40MzQgNC44Ni0zLjYzLS41MTgtMjMuNTI2LTE3LjY5My05LjA3My03Ljk3Mi0yMC41NDUtMTcuMzA0aC0xLjM2djEuODE0bDQuNzMgNi45MzUgMjUuMDE3IDM3LjU5IDEuMjk2IDExLjUzNi0xLjgxNCAzLjc2LTYuNDgxIDIuMjY4LTcuMTMtMS4yOTctMTQuNjQ3LTIwLjU0NC0xNS4xLTIzLjEzOC0xMi4xODUtMjAuNzM5LTEuNDkuODQzLTcuMTk0IDc3LjQ0OC0zLjM3IDMuOTUzLTcuNzc4IDIuOTgxLTYuNDgtNC45MjUtMy40MzYtNy45NzIgMy40MzUtMTUuNzQ5IDQuMTQ4LTIwLjU0NCAzLjM3LTE2LjMzMyAzLjA0Ni0yMC4yODUgMS44MTUtNi43NC0uMTMtLjQ1NC0xLjQ5LjE5NC0xNS4yOTUgMjAuOTk5LTIzLjI2NyAzMS40MzMtMTguNDA2IDE5LjcwMi00LjQwNyAxLjc1LTcuNjQ4LTMuOTU0LjcxMy03LjA2NCA0LjI3Ny02LjI4NiAyNS40Ny0zMi40MDUgMTUuMzYtMjAuMDkyIDkuOTE3LTExLjYtLjA2NS0xLjY4NmgtLjU4M0w0NC4wNyAxOTguMTI1bC0xMi4wNTUgMS41NTUtNS4xODUtNC44Ni42NDgtNy45NzIgMi40NjMtMi41OTMgMjAuMzUtMTMuOTk5LS4wNjQuMDY1WiIvPjwvc3ZnPg==" alt="" width="44" height="44"><small>Anthropic</small><h2>Claude Code</h2>
+<p>Give Claude Code access to Cloudflare tools during a terminal session.</p><b>View setup guide <span>↗</span></b></a>
+<a class="agent cursor" href="https://developers.cloudflare.com/agent-setup/cursor/">
+<div class="art" aria-hidden="true"><i></i><em></em></div>
+<img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48c3ZnIGlkPSJjdXJzb3JfbGlnaHRfX0ViZW5lXzEiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmVyc2lvbj0iMS4xIiB2aWV3Qm94PSIwIDAgNDY2LjczIDUzMi4wOSI+PCEtLUdlbmVyYXRvcjogQWRvYmUgSWxsdXN0cmF0b3IgMjkuNi4xLCBTVkcgRXhwb3J0IFBsdWctSW4gLiBTVkcgVmVyc2lvbjogMi4xLjEgQnVpbGQgOSktLT48ZGVmcz48c3R5bGU+LmN1cnNvcl9saWdodF9fc3Qwe2ZpbGw6IzI2MjUxZX08L3N0eWxlPjwvZGVmcz48cGF0aCBjbGFzcz0iY3Vyc29yX2xpZ2h0X19zdDAiIGQ9Ik00NTcuNDMsMTI1Ljk0TDI0NC40MiwyLjk2Yy02Ljg0LTMuOTUtMTUuMjgtMy45NS0yMi4xMiwwTDkuMywxMjUuOTRjLTUuNzUsMy4zMi05LjMsOS40Ni05LjMsMTYuMTF2MjQ3Ljk5YzAsNi42NSwzLjU1LDEyLjc5LDkuMywxNi4xMWwyMTMuMDEsMTIyLjk4YzYuODQsMy45NSwxNS4yOCwzLjk1LDIyLjEyLDBsMjEzLjAxLTEyMi45OGM1Ljc1LTMuMzIsOS4zLTkuNDYsOS4zLTE2LjExdi0yNDcuOTljMC02LjY1LTMuNTUtMTIuNzktOS4zLTE2LjExaC0uMDFaTTQ0NC4wNSwxNTEuOTlsLTIwNS42MywzNTYuMTZjLTEuMzksMi40LTUuMDYsMS40Mi01LjA2LTEuMzZ2LTIzMy4yMWMwLTQuNjYtMi40OS04Ljk3LTYuNTMtMTEuMzFMMjQuODcsMTQ1LjY3Yy0yLjQtMS4zOS0xLjQyLTUuMDYsMS4zNi01LjA2aDQxMS4yNmM1Ljg0LDAsOS40OSw2LjMzLDYuNTcsMTEuMzloLS4wMVoiLz48L3N2Zz4=" alt="" width="44" height="44"><small>Anysphere</small><h2>Cursor</h2>
+<p>Use Cloudflare tools inside Cursor while you edit and review code.</p><b>View setup guide <span>↗</span></b></a>
+</div>
+<div class="heading" id="notes"><h2>Field notes</h2><small>02 / Reading list</small></div>
+<div class="tiles">
+<a class="lead" href="https://radar.cloudflare.com/year-in-review/2026">
+<div class="horizon" aria-hidden="true"></div>
+<small>Annual report / Cloudflare Radar</small>
+<h2>The Internet<br>in 2026</h2>
+<p>Explore the events that shaped web traffic, from the World Cup to the solar eclipse.</p>
+<b>Read the report <span>↗</span></b></a>
+<div class="stories">
+<a href="https://radar.cloudflare.com/year-in-review/2026#agent-readiness"><small>01 / Bots and AI</small><h3>Is the web ready for agents? <span>↗</span></h3></a>
+<a href="https://radar.cloudflare.com/year-in-review/2026#eclipse"><small>02 / Traffic</small><h3>When the sky went dark <span>↗</span></h3></a>
+<a href="https://developers.cloudflare.com/agents/harnesses/build-your-own/"><small>03 / Engineering</small><h3>Inside an agent harness <span>↗</span></h3></a>
+</div></div>
+<footer>Clawdy design study &nbsp; / &nbsp; Guides and reports open on Cloudflare.</footer>
+</main></body></html>

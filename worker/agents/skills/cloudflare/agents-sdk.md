@@ -1,7 +1,7 @@
 ---
-name:agents-sdk
-description:Cloudflare official ai-tools 
-Build stateful AI agents on Cloudflare Workers with persistent SQLite-backed state, WebSocket connections, scheduled tasks, and durable workflows. The SDK provides an Agent class with RPC methods, MCP integration, email handling, and React hooks for client apps.
+name: agents-sdk
+description: >-
+  Build stateful AI agents on Cloudflare Workers with persistent SQLite-backed state, WebSocket connections, scheduled tasks, and durable workflows. The SDK provides an Agent class with RPC methods, MCP integration, email handling, and React hooks for client apps.
 ---
 
 npx skills add https://github.com/cloudflare/skills --skill agents-sdk

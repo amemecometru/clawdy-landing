@@ -22,12 +22,16 @@ rh-live-api-base64.txt
 .wrangler.jsonc
 
 # Local memory and handoffs
+/src/pages/blog-posts/*
 /clawdy-landing/briefs/*
 MEMORY.md
 .MEMORY.md
 PHASE_I_HANDOFF.md
 Phase-II-studio-read.md
 EXECUTION-ROADMAPII.md
+/worker/skills-library/media-generation-hermit-pose1-warm-interior-tea-0-d2526de9-0751-4bad-ab25-762c693c6580.webp
+media-generation-hermit-pose3-warm-body-teal-sh-0-332eafe8-6148-4f44-899b-2b54e00369b5.webp
+
 
 # Reference checkouts of sibling projects carry their own .git dirs.
 # The brief markdown beside them IS tracked; nested repos are not.
@@ -37,6 +41,7 @@ phantom-base
 funnels
 
 # Research dumps and scratch
+hermit-panel.tsx
 x-*
 .ori/
 .superpowers*
@@ -51,7 +56,7 @@ public/robots.txt
 cli/clawdy.mjs.save
 deno.lock
 env.d.ts
-
+RESOURCES.txt
 # Editor and OS
 .DS_Store
 *.swp
@@ -59,3 +64,12 @@ path/to/file
 dist/
 tsconfig.tsbuildinfo
 dist/
+/.skills-inbox/
+# Local editor links from the Firecrawl installer point outside the imported subtree.
+/worker/agents/skills/firecrawl/firecrawl-skills-workflows/.claude/
+
+# Local request logs and generated copies of the design demos
+/briefs/webhooks-email.json
+/design-briefs/agent-editorial/cards.zip
+/design-briefs/flat-studio/flat-studio.zip
+/design-briefs/flat-studio/preview.html

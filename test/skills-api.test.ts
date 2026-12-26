@@ -16,7 +16,7 @@ class MemD1 {
         install TEXT, source_url TEXT, license TEXT NOT NULL DEFAULT 'unknown',
         body_publishable INTEGER NOT NULL DEFAULT 0, required_keys TEXT NOT NULL DEFAULT '[]',
         file TEXT NOT NULL, body_bytes INTEGER NOT NULL DEFAULT 0,
-        body_r2_key TEXT, ingested_at INTEGER NOT NULL
+        body_r2_key TEXT, ingested_at INTEGER NOT NULL, body TEXT
       );
       CREATE INDEX idx_skills_team ON skills (team);
       INSERT INTO skill_teams (id, name) VALUES ('anthropic', 'Anthropic'), ('other', 'Other');
@@ -149,6 +149,13 @@ describe("body path is on demand", () => {
     const body = (await (await get("/anthropic/docx", env({ ARTIFACTS: r2 }))).json()) as DetailBody;
     expect(body.body).toBe("# docx body");
     expect(reads).toEqual(["skills/anthropic/docx.md"]);
+  });
+
+  it("serves the body from D1 when R2 is not bound", async () => {
+    const db = new MemD1();
+    db.db.prepare("UPDATE skills SET body = ? WHERE slug = ?").run("# d1 body", "other/workers");
+    const body = (await (await get("/other/workers", { DB: db } as never)).json()) as DetailBody;
+    expect(body.body).toBe("# d1 body");
   });
 
   it("never touches R2 for the list path", async () => {

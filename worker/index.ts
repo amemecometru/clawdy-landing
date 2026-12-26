@@ -387,3 +387,7 @@ export { StudioRoom } from "./agents/studio-room";
 // through ctx.exports.HttpGateway(...), and a class that isn't exported is
 // unreachable from the sandbox.
 export { HttpGateway } from "./api/egress";
+
+// @cloudflare/codemode/vite only auto-exports this facet from src/ entries;
+// our entry lives in worker/, so export it here for the v2 DO migration.
+export { CodemodeRuntime } from "@cloudflare/codemode";

@@ -1,0 +1,1326 @@
+{
+  "other/accessibility": {
+    "file": "accessibility-WCAG2.md",
+    "sha256": "80e5a1c75791e8204df6186c09cb438275e2cb590f62155b763cc4139c0ccf48"
+  },
+  "angular/angular-developer": {
+    "file": "angular/angular-developer.md",
+    "sha256": "dfdcfd791dc19428a1e376584ed76a3a11a3af744a2cb091d8de19ee68f7c850"
+  },
+  "angular/angular-new-app": {
+    "file": "angular/angular-new-app.md",
+    "sha256": "807120998cc2161b14963300fcb8fd594c71f3a527f67f0172123b458178631e"
+  },
+  "other/answers": {
+    "file": "answers.md",
+    "sha256": "c11b371671760492d6a0f44720d624d777fd13bbd412c6565c0c83b227fa09e6"
+  },
+  "anthropic/algorithmic-art": {
+    "file": "anthropic/algorithmic-art.md",
+    "sha256": "3bc4092c09804853186524c826bc0621b940bb6122c05b84496dff95388e6eef"
+  },
+  "anthropic/brand-guidelines": {
+    "file": "anthropic/brand-guidelines.md",
+    "sha256": "261e918f57d03d5194971dcb3acebe376008a128a39843bf5f118d57eeda8429"
+  },
+  "anthropic/canvas-design": {
+    "file": "anthropic/canvas-design.md",
+    "sha256": "597c557c43faad5947608d32a14ec4280536f138bff218ea532ffa01eb039127"
+  },
+  "anthropic/doc-coauthoring": {
+    "file": "anthropic/doc-coauthoring.md",
+    "sha256": "dd045a2bf9f1c90c2403f325d7db795e20d133b7e994308fcd26e35faf0e1ff5"
+  },
+  "anthropic/docx": {
+    "file": "anthropic/docx.md",
+    "sha256": "895d5aa6c4cd98e4aed4c995d846f056f3549086e79bcd6617afea6014f82288"
+  },
+  "anthropic/frontend-design": {
+    "file": "anthropic/frontend-design.md",
+    "sha256": "d91970639e9f5c37682ac7ab60094d35f1c7c1f38d731bd56396563aee10c1d3"
+  },
+  "anthropic/internal-comms": {
+    "file": "anthropic/internal-comms.md",
+    "sha256": "31e6501bb27b3c8bc99b687f69d815a912095ca13c4620fd4754fb2d0b086cf8"
+  },
+  "anthropic/mcp-builder": {
+    "file": "anthropic/mcp-builder.md",
+    "sha256": "b483b56d6673134497e45489c317f26ae0f1429c194db0297e43073e17e6748c"
+  },
+  "anthropic/pdf": {
+    "file": "anthropic/pdf.md",
+    "sha256": "d1c7caf5f35eb7d37877dd7fc33a095037be2b34fb5d2f7f4d43bde3165bb4ee"
+  },
+  "anthropic/pptx": {
+    "file": "anthropic/pptx.md",
+    "sha256": "be8706ed3f97c988a0b3b1b45ef46dd9c3a2d7a0f2368024f307ac6b9d5e5870"
+  },
+  "anthropic/skill-creator": {
+    "file": "anthropic/skill-creator.md",
+    "sha256": "dcd4803e61e913e6fc27294184cd3a71f09f5e924ff20c8a9a20173e7b3c2bcf"
+  },
+  "anthropic/slack-gif-creator": {
+    "file": "anthropic/slack-gif-creator.md",
+    "sha256": "2efca615ce55a3edd8fc05c779068a8085816617991987e446606403cd3abb22"
+  },
+  "anthropic/theme-factory": {
+    "file": "anthropic/theme-factory.md",
+    "sha256": "c35893e221e28895c52143cc11bf30e41a44817796b39d4b15727dadc9796552"
+  },
+  "anthropic/web-artifacts-builder": {
+    "file": "anthropic/web-artifacts-builder.md",
+    "sha256": "9483bd7fba6936758bd9a7c5b4e58f8f1da16def07eb08f8b4609d0c52f1dfb7"
+  },
+  "anthropic/webapp-testing": {
+    "file": "anthropic/webapp-testing.md",
+    "sha256": "eb5d9150d74ec48277f86bc058166892884df3093f78790fc696244a2c2ed23e"
+  },
+  "anthropic/xlsx": {
+    "file": "anthropic/xlsx.md",
+    "sha256": "a2e01b6c301a3088604973cd25de0b3c2298f52fafcdff40382e08a42079968d"
+  },
+  "apollographql/apollo-client": {
+    "file": "apollographql/apollo-client.md",
+    "sha256": "47a7f27685ba15106f467fe15f588137872c2745842ac4ddfc29cd379892f9fc"
+  },
+  "apollographql/apollo-connectors": {
+    "file": "apollographql/apollo-connectors.md",
+    "sha256": "0bc198f8438a12019386613124b4f96bcb323494caeab9e3df43e8d8b184642d"
+  },
+  "apollographql/apollo-federation": {
+    "file": "apollographql/apollo-federation.md",
+    "sha256": "3c54892777b0d5586242a6287d74a134c90425b83af016c9a2c34a436bacba6c"
+  },
+  "apollographql/apollo-kotlin": {
+    "file": "apollographql/apollo-kotlin.md",
+    "sha256": "88d4151b7646ffa8c69503812b8ed2ae12c4f14ec45273e3a485e9e5aa6096c4"
+  },
+  "apollographql/apollo-mcp-server": {
+    "file": "apollographql/apollo-mcp-server.md",
+    "sha256": "7e98a24e6b3c78c9fa695540363fe119ae6a76005a91e75d65f0a9b395218fc0"
+  },
+  "apollographql/apollo-router-plugin-creator": {
+    "file": "apollographql/apollo-router-plugin-creator.md",
+    "sha256": "2e1baedb3327549d783add3154dd9e2ba2829e79ad6653268d8f63d4674e5ecd"
+  },
+  "apollographql/apollo-router": {
+    "file": "apollographql/apollo-router.md",
+    "sha256": "8688cc89f023007ee198cfcc3c3ad7ccc33d4f1d089bbaef3c880f29dd594ea3"
+  },
+  "apollographql/apollo-server": {
+    "file": "apollographql/apollo-server.md",
+    "sha256": "7e56911da905caa99e0a429ab38fb04ea06b8abd46f9fd986b92a2a04268d9d4"
+  },
+  "apollographql/graphql-operations": {
+    "file": "apollographql/graphql-operations.md",
+    "sha256": "89a7348e0b3d74a3b8923fc3a77969a29b347c528f9f5f1b154e1ae6830d7b29"
+  },
+  "apollographql/graphql-schema": {
+    "file": "apollographql/graphql-schema.md",
+    "sha256": "d9b1ec9092dca72b604c718191a19654a1694939c28e4a8261868c7e45c9f4a3"
+  },
+  "apollographql/rover": {
+    "file": "apollographql/rover.md",
+    "sha256": "4347557ef2ebc29851907404b6b6c7955eb03d68b0b7571d9a53d65a2c0fa80b"
+  },
+  "apollographql/rust-best-practices": {
+    "file": "apollographql/rust-best-practices.md",
+    "sha256": "b1651a95a2c36a8350c033449f52d07eebfdbf08e3bd1d5b22c4b7f55f7aa17c"
+  },
+  "apollographql/skill-creator": {
+    "file": "apollographql/skill-creator.md",
+    "sha256": "cdd9c558784eed6d61ac17e65c149cd9d40943254b73e63a2eaaf0221a240074"
+  },
+  "auth0/auth0-android": {
+    "file": "auth0/auth0-android.md",
+    "sha256": "0c3a8f514c525438364be9bcd963a0fcae1b5aad8cecbff10693eb7dad588aa7"
+  },
+  "auth0/auth0-react": {
+    "file": "auth0/auth0-react-SPA.md",
+    "sha256": "df31c3bd7dd09211c0db564ea511619760777a80dfde279989e4a36d5a86308e"
+  },
+  "better-auth/better-auth-best-practices": {
+    "file": "better-auth/best-practices.md",
+    "sha256": "a5337f186300d187fea2c8f7af339e091afdd130d36c070d0a2dcb8ca04dd413"
+  },
+  "better-auth/create-auth": {
+    "file": "better-auth/create-auth.md",
+    "sha256": "e3f24141de734690c803c577cc30f19aa0b7a6e408def0d0de7f8e1b6780c5fc"
+  },
+  "better-auth/email-and-password-best-practices": {
+    "file": "better-auth/emailAndPassword.md",
+    "sha256": "70591495def0161b5adec5c697dd7740b75e80b16526654beff51f5611098e0a"
+  },
+  "better-auth/explain-error": {
+    "file": "better-auth/explain-error.md",
+    "sha256": "bb2c3e2e8f03e8899c19863455d8cb7a2417ae7ed3cb303ea37487a1e6668492"
+  },
+  "better-auth/organization-best-practices": {
+    "file": "better-auth/organization.md",
+    "sha256": "d0450769aab02fbddfddca5c17257dca451233ac8ae7c6b395fa6a3bad104d27"
+  },
+  "better-auth/providers": {
+    "file": "better-auth/providers.md",
+    "sha256": "e69e7169dd3993583662cc7954a0c4158976de4e0aa3cee0046a43403d9bd8a1"
+  },
+  "better-auth/two-factor-authentication-best-practices": {
+    "file": "better-auth/twoFactor.md",
+    "sha256": "a9d80a07fcedb8298277356f8dcc2ea4f1bddfc8341075edee675f886ea57d5b"
+  },
+  "blader/humanizer": {
+    "file": "blader/humanizer.md",
+    "sha256": "27056f29f711f28d4f397cb2d8df448f96fac1fa52d1cf90da4feee17690ff62"
+  },
+  "browserbase/browser": {
+    "file": "browserbase/browser.md",
+    "sha256": "2a458709ef411b671389651b4c064cfd15e420731a4d06afef5116e6619af411"
+  },
+  "browserbase/cookie-sync": {
+    "file": "browserbase/cookie-sync.md",
+    "sha256": "49f6574afcc2dbb3b4e393b7e1668aee37ea8e409939438960050cc5395de623"
+  },
+  "browserbase/fetch": {
+    "file": "browserbase/fetch.md",
+    "sha256": "c94bb4ff61862899eeef70a8ffa71b9cce5299d54b31f25710f7e5ec3ac5b7e4"
+  },
+  "browserbase/functions": {
+    "file": "browserbase/functions.md",
+    "sha256": "e729f0b956b5c5496f68bc53260b4adb24a5a754410a91bef113bcdd63d5164b"
+  },
+  "browserbase/search": {
+    "file": "browserbase/search.md",
+    "sha256": "366d0215dcc5c8cef0afb5c9679d09b4f7c16237759502dd4f4a0c0573efe1e3"
+  },
+  "browserbase/ui-test": {
+    "file": "browserbase/ui-test.md",
+    "sha256": "a47b912bb9dcdb06c4016ba779274393051a31704a3272efe314eef3bbd06e0f"
+  },
+  "cloudflare/agents-sdk": {
+    "file": "cloudflare/agents-sdk.md",
+    "sha256": "68d609502bc25e923d795e1ae56ee6ac7ad46fa4ac8d325a5ddf2a960aace02f"
+  },
+  "cloudflare/cloudflare-email-service": {
+    "file": "cloudflare/cloudflare-email-service.md",
+    "sha256": "3f0448eb0f9f98e1762cb5e9bedb60531587ba003d8809b3e082f6dd82cb5912"
+  },
+  "cloudflare/cloudflare": {
+    "file": "cloudflare/cloudflare.md",
+    "sha256": "a958cded45eb8ef1f40c9f8efeb2d2276813ed2ecdcddd9aa16912fda99e61c7"
+  },
+  "cloudflare/durable-objects": {
+    "file": "cloudflare/durable-objects.md",
+    "sha256": "ef690603d7d998a25ba9748c79f399bb75d943fe1955ba258167116c101ef98c"
+  },
+  "cloudflare/web-perf": {
+    "file": "cloudflare/web-perf.md",
+    "sha256": "4493988c9e33a26e1e2b7805a12f894858af3d3f529fe4a61407d74c288e7967"
+  },
+  "cloudflare/workers-best-practices": {
+    "file": "cloudflare/workers-best-practices.md",
+    "sha256": "34090a4bcaeb5b6b843123a46518bde1c5f3e247ad00616aa624e0e2fc4d4349"
+  },
+  "cloudflare/wrangler": {
+    "file": "cloudflare/wrangler.md",
+    "sha256": "b9640d33242a454ea1bdf007175e49e5419c6ba16f6b998e6ca0995d2bef5b7b"
+  },
+  "coderabbit/code-review": {
+    "file": "coderabbit/code-review.md",
+    "sha256": "fb66feb96146650f501a40c1724aabdf9dd8f19e338e255c897f61700509b1f5"
+  },
+  "composio/composio": {
+    "file": "composio/composio.md",
+    "sha256": "0c2ca6f7c03546d33a083484d443c75d6844e164c2859ef562051c060df5f768"
+  },
+  "coreyhaines/ad-creative": {
+    "file": "coreyhaines/ad-creative.md",
+    "sha256": "2225a25c17ed564b1563e22f491d90e6d211e2bca7699bfb710918e3dbf48d14"
+  },
+  "coreyhaines/ai-seo": {
+    "file": "coreyhaines/ai-seo.md",
+    "sha256": "d17536c27724cfbd3c945c0e133bd5cbe6f1740f998dcaac5c66db55a4ea1862"
+  },
+  "coreyhaines/churn-prevention": {
+    "file": "coreyhaines/churn-prevention.md",
+    "sha256": "e25f568aaa0c0b15479326a43f36c6e0de4ddd8780abcd2daef9b676c3117c02"
+  },
+  "coreyhaines/cold-email": {
+    "file": "coreyhaines/cold-email.md",
+    "sha256": "813e883177135dc14b6418183355ab3b22bda105dd2bb8b91e7e1f2b0c7fed45"
+  },
+  "coreyhaines/content-strategy": {
+    "file": "coreyhaines/content-strategy.md",
+    "sha256": "475d3c462eaa7475cba34da991f0ecd4596abb2502309c385cd5fd5deb3ba0c9"
+  },
+  "coreyhaines/copy-editing": {
+    "file": "coreyhaines/copy-editing.md",
+    "sha256": "253b06371fc4d910c9aded8cece9289543cb1819840a346fb4a7ac56f6b814ee"
+  },
+  "coreyhaines/copywriting": {
+    "file": "coreyhaines/copywriting.md",
+    "sha256": "209ca5af0bd4ee9564167ceb2d7e30f7a04da9da5a95c6f533a664469475a3c1"
+  },
+  "coreyhaines/marketing-ideas": {
+    "file": "coreyhaines/marketing-ideas.md",
+    "sha256": "b64d0d8125d272cc87ac25f5df4f0ea3c5dd5a58c3496007cb1ce3924f14cc7d"
+  },
+  "coreyhaines/marketing-psychology": {
+    "file": "coreyhaines/marketing-psychology.md",
+    "sha256": "755efd52954ecbbddc6fd0fe07cfa4999b63544bf716f2b5587a50c6f26228c0"
+  },
+  "coreyhaines/programmatic-seo": {
+    "file": "coreyhaines/programmatic-seo.md",
+    "sha256": "f59dcb0892fc615d6df8f6debedd6b08de910ad220d5ec4a18e62f076a934c00"
+  },
+  "coreyhaines/revops": {
+    "file": "coreyhaines/revops.md",
+    "sha256": "1137132113c60d6fa438a059846d1ad56f3e86b38d7927c07f2b7ac8dc41dd61"
+  },
+  "coreyhaines/sales-enablement": {
+    "file": "coreyhaines/sales-enablement.md",
+    "sha256": "7838eddbccf1daa1514a0507c0523399b6d1f95f8634c708fc53d84a4e9e9b2f"
+  },
+  "coreyhaines/seo-audit": {
+    "file": "coreyhaines/seo-audit.md",
+    "sha256": "050b9f238dc28061f76dc6645cd43b628f3adbc9de53983d6cc1d55a9692fcde"
+  },
+  "coreyhaines/site-architecture": {
+    "file": "coreyhaines/site-architecture.md",
+    "sha256": "0c71871aea12689012b4d85aaaf24a4752d3f0e985603c4992d5c0bf0fce57ea"
+  },
+  "cosmoblk/email-marketing-bible": {
+    "file": "cosmoblk/email-marketing-bible.md",
+    "sha256": "37108511fdc8651bf317a89f13ec5b4f83cfd264f3656accc2111e08cd8aafb8"
+  },
+  "deanpeters/acquisition-channel-advisor": {
+    "file": "deanpeters/acquisition-channel-advisor.md",
+    "sha256": "bf40941ab7af6a128b1fa12f935588ff243aeee2c34fbb261e2ed2e4bd61bcb1"
+  },
+  "deanpeters/ai-shaped-readiness-advisor": {
+    "file": "deanpeters/ai-shaped-readiness-advisor.md",
+    "sha256": "4ab23d620423b7ff4573e0a0e03897c69c2a02635b3fd0d4b69f8bd449e24c87"
+  },
+  "deanpeters/altitude-horizon-framework": {
+    "file": "deanpeters/altitude-horizon-framework.md",
+    "sha256": "3da2db81608df8768086342b48248462b189e0867ab24edc185d113ca7da7674"
+  },
+  "deanpeters/business-health-diagnostic": {
+    "file": "deanpeters/business-health-diagnostic.md",
+    "sha256": "3e8b433d28aba4b2698ee506bce745193540576ea51536dbc988d58a2510966b"
+  },
+  "deanpeters/company-research": {
+    "file": "deanpeters/company-research.md",
+    "sha256": "3513b2ff1249da4f93db786edd7b6eea139551142976044be9680ebb258c5ce9"
+  },
+  "deanpeters/context-engineering-advisor": {
+    "file": "deanpeters/context-engineering-advisor.md",
+    "sha256": "ad2dc8d96153a3161974eb3261092c93763a360b09a892a5669ab1d6594bc7dc"
+  },
+  "deanpeters/customer-journey-map": {
+    "file": "deanpeters/customer-journey-map.md",
+    "sha256": "338ed5dd93a9b804ff795f665a88b2e6577c35105e71cbf86d42034be53de957"
+  },
+  "deanpeters/customer-journey-mapping-workshop": {
+    "file": "deanpeters/customer-journey-mapping-workshop.md",
+    "sha256": "8a7c584791e7886c760618373976f3611f729cd599743e4d71fc54b6f8fb40b7"
+  },
+  "deanpeters/director-readiness-advisor": {
+    "file": "deanpeters/director-readiness-advisor.md",
+    "sha256": "4edf73b23a5aea76ede0072d6354eec27c1b50daddb30f606e390d0529eab91b"
+  },
+  "deanpeters/discovery-interview-prep": {
+    "file": "deanpeters/discovery-interview-prep.md",
+    "sha256": "346d46699dfabf325ad54c05770eaef889c8de6887048f3814e2649ecb3ffd4b"
+  },
+  "deanpeters/discovery-process": {
+    "file": "deanpeters/discovery-process.md",
+    "sha256": "6c9b1594f184acab4a727e7638d99fada62ffede08a1845cf268d8b3ac90f6e5"
+  },
+  "deanpeters/eol-message": {
+    "file": "deanpeters/eol-message.md",
+    "sha256": "779c5b27efd58a716354994b9155d8f3f3961c4c31d3dce3412af0e00d2df825"
+  },
+  "deanpeters/epic-breakdown-advisor": {
+    "file": "deanpeters/epic-breakdown-advisor.md",
+    "sha256": "244052238d2a0616fe7323610fde2f30b5749c43110d236c497c9d6e673a6dbe"
+  },
+  "deanpeters/epic-hypothesis": {
+    "file": "deanpeters/epic-hypothesis.md",
+    "sha256": "745140f00f5cf8822f85e04be42ffa53ff6c703c07ce897e48170cc5c2c4c552"
+  },
+  "deanpeters/executive-onboarding-playbook": {
+    "file": "deanpeters/executive-onboarding-playbook.md",
+    "sha256": "7891995ad4fececa609f9a85520093d00dc29a521045e1942cbe9213dc55ea17"
+  },
+  "deanpeters/feature-investment-advisor": {
+    "file": "deanpeters/feature-investment-advisor.md",
+    "sha256": "cf1092da6ed3c1c587572254ee184b151b70ccb5cd0731bf5487d2621abdc0c2"
+  },
+  "deanpeters/finance-based-pricing-advisor": {
+    "file": "deanpeters/finance-based-pricing-advisor.md",
+    "sha256": "36388f2782377d7448d1ec8ada445e2a4a7e385f1e9b82c065143aacc07fb519"
+  },
+  "deanpeters/finance-metrics-quickref": {
+    "file": "deanpeters/finance-metrics-quickref.md",
+    "sha256": "cc6289876c7d1e098bf7bf7a4795041e144dc3506e6657e12ced75974ba3161b"
+  },
+  "deanpeters/jobs-to-be-done": {
+    "file": "deanpeters/jobs-to-be-done.md",
+    "sha256": "8677f17e76c98d8afbaabcf20e888c119d5ff073c6329a6d3d4c8c6fa78b7a86"
+  },
+  "deanpeters/lean-ux-canvas": {
+    "file": "deanpeters/lean-ux-canvas.md",
+    "sha256": "dd7c6d70853c921e8afe93edd0f3899d521a9f6b47d883612aa0796e728503bc"
+  },
+  "deanpeters/opportunity-solution-tree": {
+    "file": "deanpeters/opportunity-solution-tree.md",
+    "sha256": "a0fea06cbe27ff1fc1a75e2a5292ff18ca313d48ee53adcc53cdb01ca20c9458"
+  },
+  "deanpeters/pestel-analysis": {
+    "file": "deanpeters/pestel-analysis.md",
+    "sha256": "78b9aea0238e7ef47cbd3b4c8775da7e193da0784fe10d1a304fcb0b37255492"
+  },
+  "deanpeters/pol-probe-advisor": {
+    "file": "deanpeters/pol-probe-advisor.md",
+    "sha256": "b7996a157c37c5c071236da4dba76e0f740cbb2cd9be71e264256dc593fae680"
+  },
+  "deanpeters/pol-probe": {
+    "file": "deanpeters/pol-probe.md",
+    "sha256": "1f651d2e2534071f3d85ea4120b5dfa404b831c6ab83a44dbbf09c181f997493"
+  },
+  "deanpeters/positioning-statement": {
+    "file": "deanpeters/positioning-statement.md",
+    "sha256": "44d46a65fa95871cf978f6863650c95be92f135f635f0197866344087b374909"
+  },
+  "deanpeters/positioning-workshop": {
+    "file": "deanpeters/positioning-workshop.md",
+    "sha256": "0749a3de3fa7116a1ab70df87d52a0d4dd5d2dcf85135b75f72cc07e655f4493"
+  },
+  "deanpeters/prd-development": {
+    "file": "deanpeters/prd-development.md",
+    "sha256": "b1cded8baeddf7557fe1b9b31f68e218ed95a2479e2f1046468487f68fdfafad"
+  },
+  "deanpeters/press-release": {
+    "file": "deanpeters/press-release.md",
+    "sha256": "1c972b1f2794b64b456892692385a67c30a645a37a03d0df07dacad923186f0a"
+  },
+  "deanpeters/prioritization-advisor": {
+    "file": "deanpeters/prioritization-advisor.md",
+    "sha256": "8c1f7698a39dd5f3a888d84b05bcb703657cf1ee6f169fa89d61ef87393acd70"
+  },
+  "deanpeters/problem-framing-canvas": {
+    "file": "deanpeters/problem-framing-canvas.md",
+    "sha256": "51a5a716790dd3c3a0e54934717df0737b277aa47ad2a22c33ca2ab490880d9c"
+  },
+  "deanpeters/problem-statement": {
+    "file": "deanpeters/problem-statement.md",
+    "sha256": "bd55dc2c0c1cca2c1d0bf4da874667d5e256700759aa2f18b72835314cbe9ec1"
+  },
+  "deanpeters/product-strategy-session": {
+    "file": "deanpeters/product-strategy-session.md",
+    "sha256": "11988d60a6dceebef445ea7dbd3176c41be9c55eb113293d0d7f213184f7f8dc"
+  },
+  "deanpeters/proto-persona": {
+    "file": "deanpeters/proto-persona.md",
+    "sha256": "0fbc24f3c1086f1d22a7698ede31020ee9247129afb42f973f30f78eb5d2cea8"
+  },
+  "deanpeters/recommendation-canvas": {
+    "file": "deanpeters/recommendation-canvas.md",
+    "sha256": "bc06e2a209e2b4e8eda7183cd94c8bc1d041db142a29a21a1f5999867d06cd8b"
+  },
+  "deanpeters/roadmap-planning": {
+    "file": "deanpeters/roadmap-planning.md",
+    "sha256": "805512ef9691f15d6a672e1f5ce313a9ce0c1e5eefe9022edec3e8526c04e393"
+  },
+  "deanpeters/saas-economics-efficiency-metrics": {
+    "file": "deanpeters/saas-economics-efficiency-metrics.md",
+    "sha256": "0e6d093d140ea56e0bf733b671d7a22415c67f8a2b0dcde8a3f129587be8660e"
+  },
+  "deanpeters/saas-revenue-growth-metrics": {
+    "file": "deanpeters/saas-revenue-growth-metrics.md",
+    "sha256": "db11f14d62c3740c29cfa9a18e90f1bb282433413b9f1938ac8638226f61bb70"
+  },
+  "deanpeters/skill-authoring-workflow": {
+    "file": "deanpeters/skill-authoring-workflow.md",
+    "sha256": "64688c6e54ea792e64e00c42674e412966703237e74f92855f41dcbe961fbe36"
+  },
+  "deanpeters/storyboard": {
+    "file": "deanpeters/storyboard.md",
+    "sha256": "abbf0a812fb5240115316da646bf6358a5421c6062f2904b1ddd0a6b34f75796"
+  },
+  "deanpeters/tam-sam-som-calculator": {
+    "file": "deanpeters/tam-sam-som-calculator.md",
+    "sha256": "5fc9c12d6d79e3f64c6ed16174f2534bc0b87597344c94302b5e3fd4504c6a86"
+  },
+  "deanpeters/user-story-mapping-workshop": {
+    "file": "deanpeters/user-story-mapping-workshop.md",
+    "sha256": "7dba08fb31c88be83dda96691402aab5fbdef4a5ac0b235217e2336abd186738"
+  },
+  "deanpeters/user-story-mapping": {
+    "file": "deanpeters/user-story-mapping.md",
+    "sha256": "1c54155951fa29c708505041477e2295de4c7a4aac76565fc190998025289689"
+  },
+  "deanpeters/user-story-splitting": {
+    "file": "deanpeters/user-story-splitting.md",
+    "sha256": "3e307ed50d4e2cf49462cc321ed25006c74ee79ac668faf26045c6384eece3e7"
+  },
+  "deanpeters/user-story": {
+    "file": "deanpeters/user-story.md",
+    "sha256": "8c2f2a32969bee146514d9270dbb88a4368392874c21e5a2523e8168db0bd2df"
+  },
+  "deanpeters/vp-cpo-readiness-advisor": {
+    "file": "deanpeters/vp-cpo-readiness-advisor.md",
+    "sha256": "86e2f0ce05bc8b56af7983f9657b93bda894e0f90d97c1112e6bac60da1bf8b9"
+  },
+  "deanpeters/workshop-facilitation": {
+    "file": "deanpeters/workshop-facilitation.md",
+    "sha256": "b7dadb6f3e1a6ae00d5748e307ed942f9a22146b707518e14171dfda0efb8295"
+  },
+  "expo/expo-dev-client": {
+    "file": "expo/expo-dev-client.md",
+    "sha256": "088808364a5436f835332da4b251f90b42dc8c4248ba100bfef91073cf567211"
+  },
+  "fal-ai/fal-workflow": {
+    "file": "fal-ai/fal-workflow.md",
+    "sha256": "667f202f65f46d26cadc88b401de666c24ada61da72256ef29ffe9fb1587b4dc"
+  },
+  "firebase/firebase-ai-logic-basics": {
+    "file": "firebase/firebase-ai-logic-basics.md",
+    "sha256": "6a66bab3fccd159d403891a9eed3323a9d2a55fb1d48e8fceab6e993638f215a"
+  },
+  "firebase/firebase-app-hosting-basics": {
+    "file": "firebase/firebase-app-hosting-basics.md",
+    "sha256": "9e79d639ba8cc23a7d1354f17eff181f01032143305f1856db5bbd51a97ef01e"
+  },
+  "firebase/firebase-auth-basics": {
+    "file": "firebase/firebase-auth-basics.md",
+    "sha256": "0b695aaa1f989367cb9088af916ad86d51a3087bf2733c6fb154123ab0646cd0"
+  },
+  "firebase/firebase-basics": {
+    "file": "firebase/firebase-basics.md",
+    "sha256": "32384fc3ff62a63a6feef692c3ba657db66c37af37f1f72dd4dbc20f33510d59"
+  },
+  "firebase/firebase-data-connect": {
+    "file": "firebase/firebase-data-connect-basics.md",
+    "sha256": "ac5e4497e2126f480e797b3230dd9b772dedfbc476c6ea4051dc29a60cdea3ef"
+  },
+  "firebase/firebase-hosting-basics": {
+    "file": "firebase/firebase-hosting-basics.md",
+    "sha256": "e459fb3c01b9e528f4d6cfdd6ca440c2684730b442688b7db91c3182b15e48c4"
+  },
+  "firebase/firebase-security-rules-auditor": {
+    "file": "firebase/firebase-security-rules-auditor.md",
+    "sha256": "9cb0565e1878287e82b3e8a3a660087969a7278897b8bc69adce65d07990c93f"
+  },
+  "firecrawl/firecrawl-build-interact": {
+    "file": "firecrawl/firecrawl-build-interact.md",
+    "sha256": "cb28225617a633afef90b03a928c4d22b64dd1672b5c41f98792577df1c2bf84"
+  },
+  "firecrawl/firecrawl-build-onboarding": {
+    "file": "firecrawl/firecrawl-build-onboarding.md",
+    "sha256": "49858ccd6ec157c8b5ece3b7dbefdb4cb7b5f31378dab041eac77088cf3058aa"
+  },
+  "firecrawl/firecrawl-build-scrape": {
+    "file": "firecrawl/firecrawl-build-scrape.md",
+    "sha256": "d8cf8df8221b8d8216346ea4b70ea714f89bc62c4686ab406b115c34227386d1"
+  },
+  "firecrawl/firecrawl-build-search": {
+    "file": "firecrawl/firecrawl-build-search.md",
+    "sha256": "3a59f9b9686b786e080a7a8aee5092e0587f2180cea3618f1435343969987dff"
+  },
+  "firecrawl/firecrawl-build": {
+    "file": "firecrawl/firecrawl-build.md",
+    "sha256": "6c52fd79c4322ba9f0cf560fc28c9c9ee961d1cd0d930b7656b61449ff693d2b"
+  },
+  "firecrawl/firecrawl-business-contacts": {
+    "file": "firecrawl/firecrawl-business-contacts/SKILL.md",
+    "sha256": "6a508f4099d0afcff11226f549ead3460805cf09ddcf207f52726331cb8af673"
+  },
+  "firecrawl/firecrawl-company-directories": {
+    "file": "firecrawl/firecrawl-company-directories/SKILL.md",
+    "sha256": "f338d3c5f35de3af49545ce431a6007778e206a23e24a27bd29aaf0ce917ee2b"
+  },
+  "firecrawl/firecrawl-competitive-intel": {
+    "file": "firecrawl/firecrawl-competitive-intel/SKILL.md",
+    "sha256": "a73942c75fa84a520b858ad5eff72550e1d8a21824be27e36d5ba544e2c18d15"
+  },
+  "firecrawl/firecrawl-dashboard-reporting": {
+    "file": "firecrawl/firecrawl-dashboard-reporting/SKILL.md",
+    "sha256": "2ac70656a7567ac0cfaa3f470918f1a90d046263273ec4409fc6b39422a1949a"
+  },
+  "firecrawl/firecrawl-deep-research": {
+    "file": "firecrawl/firecrawl-deep-research/SKILL.md",
+    "sha256": "dfd224ee3eed753bde0f4eb1e4854e4f430a3c17a6c1b4a81664986eabe2dcb3"
+  },
+  "firecrawl/firecrawl-demo-walkthrough": {
+    "file": "firecrawl/firecrawl-demo-walkthrough/SKILL.md",
+    "sha256": "8d32a50f6b2b66a78db69e1bf68f9e7e9fd51e5cc5ea62bdad025ddd79745a8b"
+  },
+  "firecrawl/firecrawl-fantasy-sports": {
+    "file": "firecrawl/firecrawl-fantasy-sports/SKILL.md",
+    "sha256": "d38b687524bc3da33e9e196f68242257f910650521ed780735d6545d00025295"
+  },
+  "firecrawl/firecrawl-job-postings": {
+    "file": "firecrawl/firecrawl-job-postings/SKILL.md",
+    "sha256": "20ded1aac4746ef2f435513c176cd537abd70d9c7ea62d477266f352a2951448"
+  },
+  "firecrawl/firecrawl-knowledge-base": {
+    "file": "firecrawl/firecrawl-knowledge-base/SKILL.md",
+    "sha256": "33ec3a6223b07f7dd486e08d829ed3be68bf5e4ad29ccdfcdf26d2058f043723"
+  },
+  "firecrawl/firecrawl-knowledge-ingest": {
+    "file": "firecrawl/firecrawl-knowledge-ingest/SKILL.md",
+    "sha256": "626f9f4425f96209c7d73776a88cefcd91104a241abccbb883440f7ac899b94b"
+  },
+  "firecrawl/firecrawl-lead-gen": {
+    "file": "firecrawl/firecrawl-lead-gen/SKILL.md",
+    "sha256": "68dee82fad3b78c5452f031fd31469579497c6ea4d336055b29d12af4b578e44"
+  },
+  "firecrawl/firecrawl-lead-research": {
+    "file": "firecrawl/firecrawl-lead-research/SKILL.md",
+    "sha256": "3060162192c09f60057838d3b6cf9db1b5b061fe0e02ae0d348210ff60bd04bf"
+  },
+  "firecrawl/firecrawl-market-research": {
+    "file": "firecrawl/firecrawl-market-research/SKILL.md",
+    "sha256": "9422a3c330dcb1bca63743a57a282a57ce1fe0bcc3722c57a36709faf7baf28b"
+  },
+  "firecrawl/firecrawl-qa": {
+    "file": "firecrawl/firecrawl-qa/SKILL.md",
+    "sha256": "9419f76100d9492389a05feb34a021f1e525047ed326cbd06b7b185b263faca5"
+  },
+  "firecrawl/firecrawl-research-papers": {
+    "file": "firecrawl/firecrawl-research-papers/SKILL.md",
+    "sha256": "e93996e2209ad5927fdccac011c7b68c596cae70d17334f3e48cb880015088cd"
+  },
+  "firecrawl/firecrawl-seo-audit": {
+    "file": "firecrawl/firecrawl-seo-audit/SKILL.md",
+    "sha256": "6d63f47166836081730be75bfda91c274ea5f1216218c185f1f9131fd1d90f5a"
+  },
+  "firecrawl/firecrawl-shop": {
+    "file": "firecrawl/firecrawl-shop/SKILL.md",
+    "sha256": "1d9652f9002c60e8beb1c307229c5eb07f4cc2d69ca03387780755fcaf098911"
+  },
+  "firecrawl/firecrawl-website-design-clone": {
+    "file": "firecrawl/firecrawl-website-design-clone/SKILL.md",
+    "sha256": "87ca3c788fd56a3703945865eba6c6e93912683804426ce7dcb45b35e9f936b2"
+  },
+  "firecrawl/firecrawl-workflows": {
+    "file": "firecrawl/firecrawl-workflows/SKILL.md",
+    "sha256": "e56aff80923c4132ee214230158ccf356d8f39153357af9e1563a63ad0e25790"
+  },
+  "gokapso/automate-whatsapp": {
+    "file": "gokapso/automate-whatsapp.md",
+    "sha256": "45bcda45206f4cb8533ec21c24619f5897af88e4eb48c58037797c62e7858e85"
+  },
+  "gokapso/integrate-whatsapp": {
+    "file": "gokapso/integrate-whatsapp.md",
+    "sha256": "25d33f0098b52eda82c234457ed10d7ccc3cf4ee1c431cec9e19db945aec9626"
+  },
+  "gokapso/observe-whatsapp": {
+    "file": "gokapso/observe-whatsapp.md",
+    "sha256": "a75eed8ba14294cd46915093cc603d38b65e69ed71fe07919d7b4f6d56838004"
+  },
+  "huggingface/hf-cli": {
+    "file": "huggingface/hf-cli.md",
+    "sha256": "d670f82d89a9946d529f50f71ada47caf68a7c4d5bda687c515ff3e2225bf179"
+  },
+  "huggingface/huggingface-gradio": {
+    "file": "huggingface/huggingface-gradio.md",
+    "sha256": "63012146c9ca5f40e6bd3d941b1488ac092dfdb5ee6d876476a6e474c70b6a4c"
+  },
+  "kim-barrett/ad-angle-multiplier": {
+    "file": "kim-barrett/ad-angle-multiplier.md",
+    "sha256": "ecd93f90b64260bde0ef2ea83aedef971789ef13e07f4b871766cfd00d31825c"
+  },
+  "kim-barrett/avatar-extraction": {
+    "file": "kim-barrett/avatar-extraction.md",
+    "sha256": "6a6ad27203edd1d34f879ee9ccdd1cc8883b790b407eb7913e808d419d8a96d2"
+  },
+  "kim-barrett/conversion-path-builder": {
+    "file": "kim-barrett/conversion-path-builder.md",
+    "sha256": "432d8205e080ca100450bf43cf8c0b66a02484a7f429354122a0b12a957a9867"
+  },
+  "kim-barrett/full-funnel-campaign-orchestrator": {
+    "file": "kim-barrett/full-funnel-campaign-orchestrator.md",
+    "sha256": "959384a400bcbf017f4c1c26313d779a7173727ae846741d336b4ffccf459734"
+  },
+  "kim-barrett/generic-language-killer": {
+    "file": "kim-barrett/generic-language-killer.md",
+    "sha256": "2559db2cbc596a9cbe6f929329d7049c5bf25f77bfa05037bce8c8bb4907b193"
+  },
+  "kim-barrett/headline-matrix": {
+    "file": "kim-barrett/headline-matrix.md",
+    "sha256": "9b086947ff25bcb1b28ba8b19cf97d7d20e4045d5f082e4191b41da6c789796f"
+  },
+  "kim-barrett/mechanism-builder": {
+    "file": "kim-barrett/mechanism-builder.md",
+    "sha256": "6c09d7c9c3583a3cd48ea999ac97bdc474d984c02c3cac307d46dceaa1f0cab2"
+  },
+  "kim-barrett/objection-crusher": {
+    "file": "kim-barrett/objection-crusher.md",
+    "sha256": "e4d9e1f25fbb6d634bd65493cdf221838b485f33148fb33a74f3ff12be2ac799"
+  },
+  "kim-barrett/offer-extraction": {
+    "file": "kim-barrett/offer-extraction.md",
+    "sha256": "aad5ac772fc4fc8fd0df92a31e70cdb8c0e2cce59bee3e75ee658f919a7ffc65"
+  },
+  "kim-barrett/performance-diagnosis": {
+    "file": "kim-barrett/performance-diagnosis.md",
+    "sha256": "8aceadcb854fba193b958dfbd6f121558f1c2fec33e5979026831aa5918ca616"
+  },
+  "kim-barrett/schwartz-awareness-mapper": {
+    "file": "kim-barrett/schwartz-awareness-mapper.md",
+    "sha256": "9f4e7aefeda1cec17b70b48eed860c8134c4e95e8911267ad083efe8637b4028"
+  },
+  "kim-barrett/scroll-stopping-creative": {
+    "file": "kim-barrett/scroll-stopping-creative.md",
+    "sha256": "400dc1af0833c56ee810f18f4f791ad8babcec6259f7b98947c490c545b41fe2"
+  },
+  "other/local-pois": {
+    "file": "local-pois.md",
+    "sha256": "3c3683394e018a6545ebdb3ab8582f2307dcf2cca15c3384a0ccfa04214e95aa"
+  },
+  "minimax-ai/android-native-dev": {
+    "file": "minimax-ai/android-native-dev.md",
+    "sha256": "043129d00d8fd400fa2ff6a2126471fcf01e83d57ce5749c4c75eb4009e9e909"
+  },
+  "minimax-ai/frontend-dev": {
+    "file": "minimax-ai/frontend-dev.md",
+    "sha256": "500ff2234e5adad4e2666ba633a1e242ef6af4c0da6bd94a3d6d37819e9aabce"
+  },
+  "minimax-ai/fullstack-dev": {
+    "file": "minimax-ai/fullstack-dev.md",
+    "sha256": "94d2f5b3859611a0caeeb03e6562ba809c3d3747ac917b8675d5ce21d395c39e"
+  },
+  "minimax-ai/gif-sticker-maker": {
+    "file": "minimax-ai/gif-sticker-maker.md",
+    "sha256": "57002b47b7aaffb784acedae2750e14a75dc18ba58edb003f846755d7eb0c447"
+  },
+  "minimax-ai/ios-application-dev": {
+    "file": "minimax-ai/ios-application-dev.md",
+    "sha256": "4f4da03f2144d0d50174d36edd514ca56ad06e23570c173ac5f4c61d27d40c1e"
+  },
+  "minimax-ai/minimax-docx": {
+    "file": "minimax-ai/minimax-docx.md",
+    "sha256": "45c169630f30b8f034bc7d53edf73d592fbd82e82188beec7da3ca1996a97fb5"
+  },
+  "minimax-ai/minimax-pdf": {
+    "file": "minimax-ai/minimax-pdf.md",
+    "sha256": "8b0497ddd27da142deb09b570a56f702f95e5f3f1e192cfe1ae24421416a408d"
+  },
+  "minimax-ai/minimax-xlsx": {
+    "file": "minimax-ai/minimax-xlsx.md",
+    "sha256": "4ffb70af6ccd00e90c3b14516d50a850ae0f2f1807a01d326aa1393e0067dd41"
+  },
+  "minimax-ai/pptx-generator": {
+    "file": "minimax-ai/pptx-generator.md",
+    "sha256": "6eeb36239fdef35ab133ca462e1ec4674cb96dd9c5cd63da39c29151899bda10"
+  },
+  "minimax-ai/shader-dev": {
+    "file": "minimax-ai/shader-dev.md",
+    "sha256": "7d3cc9d69da2b598e423da5ec927ff61371edab669e2b9a2f4bcf3ec0f29db4d"
+  },
+  "obra/brainstorming": {
+    "file": "obra/brainstorming.md",
+    "sha256": "76fc1645fc9f1d0945e523808d7cbcc4df5edc03dfa6b634f52bc20d7f7733d3"
+  },
+  "obra/dispatching-parallel-agents": {
+    "file": "obra/dispatching-parallel-agents.md",
+    "sha256": "1968923066f3b707eb01d1992cdf4c42284c3855f70253b9cd5000ff45fca13c"
+  },
+  "obra/executing-plans": {
+    "file": "obra/executing-plans.md",
+    "sha256": "a567f05258a0613e5dce5f00c4e56a0d1be10f58278f8de0855365135890f45e"
+  },
+  "obra/using-superpowers": {
+    "file": "obra/using-superpowers.md",
+    "sha256": "82c5c8866ad7f5dd4440ce66bd7806ba48a2f13771beae5cf112e53f08fe36ba"
+  },
+  "obra/writing-plans": {
+    "file": "obra/writing-plans.md",
+    "sha256": "8b9dc99f47da6f61983203fe4dc0f47d4ca7bdb75bfe81964b2ccbf3b32e3b3b"
+  },
+  "openai/aspnet-core": {
+    "file": "openai/aspnet-core.md",
+    "sha256": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f"
+  },
+  "openai/chatgpt-apps": {
+    "file": "openai/chatgpt-apps.md",
+    "sha256": "c3a13a659ce26e9d067b5a97c321e8abec6d8e878afce31b7e841dfcf2635c3a"
+  },
+  "openai/cloudflare-deploy": {
+    "file": "openai/cloudflare-deploy.md",
+    "sha256": "d7632537cf19be17cf33d2c696b9d9c2ea3ee51026030e9b203d5b9255e75b15"
+  },
+  "openai/figma-code-connect-components": {
+    "file": "openai/figma-code-connect-components.md",
+    "sha256": "0f19edad8aed28063a3517c419fbcbef5421d024f189fd02a17fae25093ec69d"
+  },
+  "openai/figma-create-design-system-rules": {
+    "file": "openai/figma-create-design-system-rules.md",
+    "sha256": "1f4d7e16ba5325a80da32e2e6bde0ea850ba9287f35f4675d51d55d2f0dc6e2a"
+  },
+  "openai/figma-create-new-file": {
+    "file": "openai/figma-create-new-file.md",
+    "sha256": "23f429203bd57f186905b2523d4ff8bdf10d3b85b39fc7eed4786097d81f1adc"
+  },
+  "openai/figma-generate-design": {
+    "file": "openai/figma-generate-design.md",
+    "sha256": "45d2b97103bdeb31cb2744fca2c79bcefb659c88faca626bea30ec2f9342dcc9"
+  },
+  "openai/figma-generate-library": {
+    "file": "openai/figma-generate-library.md",
+    "sha256": "7f42103c59fc181d7081404a56545f321c458d97f5ee7f7a0ab2af75ea69a85f"
+  },
+  "openai/figma-implement-design": {
+    "file": "openai/figma-implement-design.md",
+    "sha256": "63f3d12d444547bbf68c10a12982b1f42e0f6e26fc074324564a13184d4b15ad"
+  },
+  "openai/figma-use": {
+    "file": "openai/figma-use.md",
+    "sha256": "afa9c4ae068a18b93e4914b2d224180ace113db7713dd66f4df397f16ba9c4b4"
+  },
+  "openai/figma": {
+    "file": "openai/figma.md",
+    "sha256": "5b11f7c8d0ce4c047b401323e7b8fe6559bd3162a3397bf5248634a5444609d5"
+  },
+  "openai/gh-address-comments": {
+    "file": "openai/gh-address-comments.md",
+    "sha256": "77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd"
+  },
+  "openai/gh-fix-ci": {
+    "file": "openai/gh-fix-ci.md",
+    "sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26"
+  },
+  "openai/imagegen": {
+    "file": "openai/imagegen.md",
+    "sha256": "826d05b806d51fa81cd650f1c0854b0a1f7fbccd1b152c588ded1797a2e7218f"
+  },
+  "openai/jupyter-notebook": {
+    "file": "openai/jupyter-notebook.md",
+    "sha256": "62f102e8554b25716dccef0ffab4572d4e3eaf05ccc76562d33a065bc9c521fb"
+  },
+  "openai/linear": {
+    "file": "openai/linear.md",
+    "sha256": "ce0f39c95b6c9190f8ea33614393cdb556b2684dd8388ded394e9cb915f42601"
+  },
+  "openai/netlify-deploy": {
+    "file": "openai/netlify-deploy.md",
+    "sha256": "bb2c29bf599a043cade932f60cc64f632ca100e8767ccdfa2ba1a42c8d43958f"
+  },
+  "openai/notion-knowledge-capture": {
+    "file": "openai/notion-knowledge-capture.md",
+    "sha256": "b49383b229bc766190ea22bb58502cfcf7e08449f5fce55a104eef1e54e27f00"
+  },
+  "openai/notion-meeting-intelligence": {
+    "file": "openai/notion-meeting-intelligence.md",
+    "sha256": "bad61faccbbe0f2cab53bcfbc4cb22f847ba8593ef14c2e37fea5b9b03346332"
+  },
+  "openai/notion-research-documentation": {
+    "file": "openai/notion-research-documentation.md",
+    "sha256": "e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7"
+  },
+  "openai/notion-spec-to-implementation": {
+    "file": "openai/notion-spec-to-implementation.md",
+    "sha256": "6e22c4c6df441e849fa6b4b825371b579c9bb4896f97bedca5f8536020427a81"
+  },
+  "openai/openai-docs": {
+    "file": "openai/openai-docs.md",
+    "sha256": "057d24b4f36dab38299857777e4c0ca5bcce65d8cf89d917c174c1a0ae23d9f8"
+  },
+  "openai/pdf": {
+    "file": "openai/pdf.md",
+    "sha256": "d108cf2b36355ab37eb5962933f4d09785ec002f3105c506129320209306b9d2"
+  },
+  "openai/playwright-interactive": {
+    "file": "openai/playwright-interactive.md",
+    "sha256": "f6c1155d923e6ae3ccc12abfef2266f119f8e9546df2ddeee1f5eb369845a0a1"
+  },
+  "openai/playwright": {
+    "file": "openai/playwright.md",
+    "sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8"
+  },
+  "openai/render-deploy": {
+    "file": "openai/render-deploy.md",
+    "sha256": "c17c75adeb1834ed5cee1e440a651ae476c4101cd63762fcd9a58eada917552d"
+  },
+  "openai/screenshot": {
+    "file": "openai/screenshot.md",
+    "sha256": "081935a6a163277537d46365f49d6b4a3cb40b4748347e7e88759c5927fa8cf5"
+  },
+  "openai/security-best-practices": {
+    "file": "openai/security-best-practices.md",
+    "sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f"
+  },
+  "openai/security-ownership-map": {
+    "file": "openai/security-ownership-map.md",
+    "sha256": "f06c1a59247569326702c945f397af163ea96cf2ecfdf2dde280605bf89a3ec8"
+  },
+  "openai/security-threat-model": {
+    "file": "openai/security-threat-model.md",
+    "sha256": "1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2"
+  },
+  "openai/sentry": {
+    "file": "openai/sentry.md",
+    "sha256": "508c6f5c100586c81a34397d30f00f4b8771b66d698a7ac1836998df925dd007"
+  },
+  "openai/speech": {
+    "file": "openai/speech.md",
+    "sha256": "d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52"
+  },
+  "openai/transcribe": {
+    "file": "openai/transcribe.md",
+    "sha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09"
+  },
+  "openai/vercel-deploy": {
+    "file": "openai/vercel-deploy.md",
+    "sha256": "f4a6cbfbb378a320fae179a79f727a881d19677e9b3db96ed49d2dc02a74fa46"
+  },
+  "openai/winui-app": {
+    "file": "openai/winui-app.md",
+    "sha256": "917341ec9eb688d73e21362910a7178a92b2ae49544b7d8f17ee9e19adfe2ea8"
+  },
+  "openai/yeet": {
+    "file": "openai/yeet.md",
+    "sha256": "4829d4909081e1abf91507fb581e6f566ce7064001892414f32191895b08a595"
+  },
+  "phuryn/ab-test-analysis": {
+    "file": "phuryn/ab-test-analysis.md",
+    "sha256": "9956966671d6d19d42acb6150307fd7954d16d1d150e8fd8277f99eec9a949e0"
+  },
+  "phuryn/analyze-feature-requests": {
+    "file": "phuryn/analyze-feature-requests.md",
+    "sha256": "7615db7687a668a99e015664295f849bfab696a8dd7b3c02b0200a512c6ad3c2"
+  },
+  "phuryn/ansoff-matrix": {
+    "file": "phuryn/ansoff-matrix.md",
+    "sha256": "2f2ffa5bc380d8df5d217334ef7b9f19941beaa2602fd2e7ac4f321f447a4153"
+  },
+  "phuryn/beachhead-segment": {
+    "file": "phuryn/beachhead-segment.md",
+    "sha256": "a3f94e98c05315938ad80d5e2103eab70096abfa40881dfb2c22a731d923ea5f"
+  },
+  "phuryn/brainstorm-experiments-existing": {
+    "file": "phuryn/brainstorm-experiments-existing.md",
+    "sha256": "d72da1f4f08d5514662d7bad37dfc3ed4ef11fcc5b5ddec6ca5a8ac0e47f45c5"
+  },
+  "phuryn/brainstorm-experiments-new": {
+    "file": "phuryn/brainstorm-experiments-new.md",
+    "sha256": "fe66d9ba76cf6b0e156298c88f752d8e1e62549fe77a7c01c0a74d8679da9334"
+  },
+  "phuryn/brainstorm-ideas-existing": {
+    "file": "phuryn/brainstorm-ideas-existing.md",
+    "sha256": "cf950494541bd9b47e60054f1a917cef02094fe8c769d5feca86603282e2bd5b"
+  },
+  "phuryn/brainstorm-ideas-new": {
+    "file": "phuryn/brainstorm-ideas-new.md",
+    "sha256": "400e5e0760d6dc52bfe34953d90db6223df532ce720d7e85568696ab5c3d34d2"
+  },
+  "phuryn/brainstorm-okrs": {
+    "file": "phuryn/brainstorm-okrs.md",
+    "sha256": "9d4fcbc779aad7bcf4b4793148be31bec4bfe70e08f5885cf34635ecd08c47ee"
+  },
+  "phuryn/business-model": {
+    "file": "phuryn/business-model.md",
+    "sha256": "18c89b59fcdde52c3a95a0f89dc0958d955950a7413d4159632e2537fb6bf565"
+  },
+  "phuryn/cohort-analysis": {
+    "file": "phuryn/cohort-analysis.md",
+    "sha256": "bd721a429e58c71a1a488ac1e89ba2bcbb9e179cb9c0b5eac44a3c3b3e9fdb15"
+  },
+  "phuryn/competitive-battlecard": {
+    "file": "phuryn/competitive-battlecard.md",
+    "sha256": "89a82a58675d7c82f9d9d2efc7ab81ca0597264804d4ab722ae354d767ebac21"
+  },
+  "phuryn/competitor-analysis": {
+    "file": "phuryn/competitor-analysis.md",
+    "sha256": "8e627fc7fba96f223ad9f8fd23c6033a429cc28f9e9ce2d672854c6851810c2b"
+  },
+  "phuryn/create-prd": {
+    "file": "phuryn/create-prd.md",
+    "sha256": "e3aa10a437ed7f748a957bd5d1eb06d8fa3f56dc728dcb93ce484387ecc3fa13"
+  },
+  "phuryn/customer-journey-map": {
+    "file": "phuryn/customer-journey-map.md",
+    "sha256": "656c0e16318b3b24870065a8eabb8a116b72e47c167472836ce76ea97ec5c75e"
+  },
+  "phuryn/draft-nda": {
+    "file": "phuryn/draft-nda.md",
+    "sha256": "6a2e445e5d6ca64d7dda6d49dbbc23348ea9e281feb2b7cd165d5dcd6ddfbe79"
+  },
+  "phuryn/dummy-dataset": {
+    "file": "phuryn/dummy-dataset.md",
+    "sha256": "35ca70a479f3c9cbdbee2d59c56d777886a8788aa79bd4bf3258b2cf557937aa"
+  },
+  "phuryn/grammar-check": {
+    "file": "phuryn/grammar-check.md",
+    "sha256": "67e4721b25541cea2f2b72e27dca0099cad66ac9a1a6fdc49d63adbae6450e02"
+  },
+  "phuryn/growth-loops": {
+    "file": "phuryn/growth-loops.md",
+    "sha256": "ce93f8c3f3a5db135aff02c5859bc153b9bd376b93f97a1c68e5ca498cf53557"
+  },
+  "phuryn/gtm-motions": {
+    "file": "phuryn/gtm-motions.md",
+    "sha256": "b26db17f9eee4f04aa3d53bf3c393da0574a3fa54d59eb7427e0cf5edf2377c3"
+  },
+  "phuryn/gtm-strategy": {
+    "file": "phuryn/gtm-strategy.md",
+    "sha256": "4b12597b63de4794c04faf226d996857370843681ab07f4b28d64a9d431a0ff7"
+  },
+  "phuryn/ideal-customer-profile": {
+    "file": "phuryn/ideal-customer-profile.md",
+    "sha256": "8d434df786db2290efb575f1d219c7e19650e7a7e3df9a5f4b82b0bd0d2ce298"
+  },
+  "phuryn/identify-assumptions-existing": {
+    "file": "phuryn/identify-assumptions-existing.md",
+    "sha256": "59d788213014552ac64f589c71ce82b135f9ef4b84fec457446ad90795fd439f"
+  },
+  "phuryn/identify-assumptions-new": {
+    "file": "phuryn/identify-assumptions-new.md",
+    "sha256": "962b1e0c01e45ceb930e4d806c0ffb05e36cf25dcfef5497e7828d89d6ae474b"
+  },
+  "phuryn/interview-script": {
+    "file": "phuryn/interview-script.md",
+    "sha256": "892ca53da9852d4e6516d2305f0c0eb2db370bf39693c6c6797154b44bec9b4c"
+  },
+  "phuryn/job-stories": {
+    "file": "phuryn/job-stories.md",
+    "sha256": "69f75264b311418a1ebaf06c9872ed1271203cfc6316466fcb99cc948ade800b"
+  },
+  "phuryn/lean-canvas": {
+    "file": "phuryn/lean-canvas.md",
+    "sha256": "5bafe7a33cf57631937fa863ebc6c3d3b0679808a6e5b5fa04b70be615fbc240"
+  },
+  "phuryn/market-segments": {
+    "file": "phuryn/market-segments.md",
+    "sha256": "f8425da0486d844a661fe18f809de1e055d7125c74ed423ee750cf2be74a2319"
+  },
+  "phuryn/market-sizing": {
+    "file": "phuryn/market-sizing.md",
+    "sha256": "96d1250ba0ab7e5b64c9be8278f63f9661b510237e423b42ef70ab914184faf8"
+  },
+  "phuryn/marketing-ideas": {
+    "file": "phuryn/marketing-ideas.md",
+    "sha256": "83242a3a8f5feae768820fee5ae8f4b6b4f7eaf12c8a450c49b134995bd76a89"
+  },
+  "phuryn/metrics-dashboard": {
+    "file": "phuryn/metrics-dashboard.md",
+    "sha256": "fa74abf49be9f034ae43110528028402e5e63809540302b95567018d478ef4e9"
+  },
+  "phuryn/monetization-strategy": {
+    "file": "phuryn/monetization-strategy.md",
+    "sha256": "2306d3c987e9572258fa1327a864049965dda3e4e873093482c6b671d686eea5"
+  },
+  "phuryn/north-star-metric": {
+    "file": "phuryn/north-star-metric.md",
+    "sha256": "00242397486a88bb7e91a1d6c99e29fd51bdc9a1cd5def9771988fb40c195fb8"
+  },
+  "phuryn/opportunity-solution-tree": {
+    "file": "phuryn/opportunity-solution-tree.md",
+    "sha256": "6b23e44a5ace86aa20d64cc130322265ace6a53a29831cc403b974098a379bcc"
+  },
+  "phuryn/outcome-roadmap": {
+    "file": "phuryn/outcome-roadmap.md",
+    "sha256": "3d2da8f82f4cbe4c8d06593765e2fbb94913676e9a65663b7da9e53c9a0082c8"
+  },
+  "phuryn/pestle-analysis": {
+    "file": "phuryn/pestle-analysis.md",
+    "sha256": "6b264055b74a8632ad41edf51766a56c4f20c7e90a4d16603915f4e17194c857"
+  },
+  "phuryn/porters-five-forces": {
+    "file": "phuryn/porters-five-forces.md",
+    "sha256": "a010cd7e52e29456f5a11f1d40eb0342fde738e8cf685e81b4dd50a0ebb81309"
+  },
+  "phuryn/positioning-ideas": {
+    "file": "phuryn/positioning-ideas.md",
+    "sha256": "8864f284e66c8bb106c46dc5e51656a47ae4792e39091eb3a49f63cde00c3850"
+  },
+  "phuryn/pre-mortem": {
+    "file": "phuryn/pre-mortem.md",
+    "sha256": "48bd6de2d7c47cf396b3d2abc112528a584c60c1f4dad75f6158570086dfda16"
+  },
+  "phuryn/pricing-strategy": {
+    "file": "phuryn/pricing-strategy.md",
+    "sha256": "09321c5984f3654077bd58921ec4b7235f47e00caf44445bd2e5a5ed13bcb895"
+  },
+  "phuryn/prioritization-frameworks": {
+    "file": "phuryn/prioritization-frameworks.md",
+    "sha256": "a5a5aa5235ea2e9381aafaefc799aa84a9ce27a4f14575c4f1c0cf835db9e7d8"
+  },
+  "phuryn/prioritize-assumptions": {
+    "file": "phuryn/prioritize-assumptions.md",
+    "sha256": "18160a0138c788790c9dd22995ffdcfac485c1f0599c170d8668678e59766073"
+  },
+  "phuryn/prioritize-features": {
+    "file": "phuryn/prioritize-features.md",
+    "sha256": "d05c001ea9d71ccf6aca975e0530a2a85545192b1eec9e06cc6d1339156c0f87"
+  },
+  "phuryn/privacy-policy": {
+    "file": "phuryn/privacy-policy.md",
+    "sha256": "cbf350ef69f064ce86683c4cddd1bd823aa1a23d7c48081d5815a8b4603fdde2"
+  },
+  "phuryn/product-name": {
+    "file": "phuryn/product-name.md",
+    "sha256": "16d715bbe6ab07b024a63a1a38f3616a3d9602bf4ca9425e1bb33496becce0b3"
+  },
+  "phuryn/product-strategy": {
+    "file": "phuryn/product-strategy.md",
+    "sha256": "50d4bfe62ae71a321271a491148e8dca4715a6a7550f82ffba2ded06f036d5b8"
+  },
+  "phuryn/product-vision": {
+    "file": "phuryn/product-vision.md",
+    "sha256": "1414332e0f7893963a3308b8bea0d3ac05f5d704ad344f1c0013f7d7804a12fe"
+  },
+  "phuryn/release-notes": {
+    "file": "phuryn/release-notes.md",
+    "sha256": "b617edd39e721267c9726286b6304f086991f5e2215b848c952a8ad9e001a0d3"
+  },
+  "phuryn/retro": {
+    "file": "phuryn/retro.md",
+    "sha256": "1559eafbaf7a7c1a0d3a736968b7fd9f2bb21489656661f5f70a61e6730c0c1e"
+  },
+  "phuryn/review-resume": {
+    "file": "phuryn/review-resume.md",
+    "sha256": "11c91be1303c1e527d51f01bc8d449673ba6104983b99d2e0b065bdbc8f7d09e"
+  },
+  "phuryn/sentiment-analysis": {
+    "file": "phuryn/sentiment-analysis.md",
+    "sha256": "516357ba8366845d13c4ee17acf96884571ad0fc8d3d48a2809c5cb84c95a01c"
+  },
+  "phuryn/sprint-plan": {
+    "file": "phuryn/sprint-plan.md",
+    "sha256": "54ac27165fd7d57fe3f598f1ef66087d03fbf56d9f583adf7608ccaca9ce3382"
+  },
+  "phuryn/sql-queries": {
+    "file": "phuryn/sql-queries.md",
+    "sha256": "18da062d5171607dcaa31eb277be420560e061bdcb0c960201e86c7067e2e59a"
+  },
+  "phuryn/stakeholder-map": {
+    "file": "phuryn/stakeholder-map.md",
+    "sha256": "7db95fcb143de1542266b303d16b1e913180914ff20fbbea479608ea5bc90865"
+  },
+  "phuryn/startup-canvas": {
+    "file": "phuryn/startup-canvas.md",
+    "sha256": "356f02faf7bc60a71de658dbb6469e1e10bc4a7907b34c2096dc617a99616495"
+  },
+  "phuryn/summarize-interview": {
+    "file": "phuryn/summarize-interview.md",
+    "sha256": "5a2a0c8257f5e2f7ef098d4531acbbcd3087bb07bb87d4cabfe1a97ef1ad037c"
+  },
+  "phuryn/summarize-meeting": {
+    "file": "phuryn/summarize-meeting.md",
+    "sha256": "4deabdd7f99c692ee800a80a4eaf6a688fb8873cdaaaea44b7f472499205f8e7"
+  },
+  "phuryn/swot-analysis": {
+    "file": "phuryn/swot-analysis.md",
+    "sha256": "ef5efbc2d4b84237469808cc9ce90016d926c0b3d65977f7edf21c60e3d5f85b"
+  },
+  "phuryn/test-scenarios": {
+    "file": "phuryn/test-scenarios.md",
+    "sha256": "4267597889476a95e300dfe99c2ef00847aff9dd318af930d12a11d9ad5906f8"
+  },
+  "phuryn/user-personas": {
+    "file": "phuryn/user-personas.md",
+    "sha256": "012eb8ea4a6ec51bb72ddf41f48d8520f26c7f4e43ff82d69d1074e3503087ca"
+  },
+  "phuryn/user-segmentation": {
+    "file": "phuryn/user-segmentation.md",
+    "sha256": "d91f745c9520e6a31c07e37c14bfa01e7982570e30a398be71cf324ac93be9c8"
+  },
+  "phuryn/user-stories": {
+    "file": "phuryn/user-stories.md",
+    "sha256": "8ce89cd81de5a3df7d504380d18c54cec6c59ccdb7fd18cbcb62b6b6183d0a55"
+  },
+  "phuryn/value-prop-statements": {
+    "file": "phuryn/value-prop-statements.md",
+    "sha256": "5f4e89542439b16d18af608d91d0a319c0e66a6d89257da38d6652a655aae5bc"
+  },
+  "phuryn/value-proposition": {
+    "file": "phuryn/value-proposition.md",
+    "sha256": "1cc49a83cbc6419142a11d0e5b6330fef08e16f604abd406484e6efb0adcdd09"
+  },
+  "phuryn/wwas": {
+    "file": "phuryn/wwas.md",
+    "sha256": "7fad2bed16046679a9eb2941573f978c692db425e5e5b7a7c31a8be2e4dd10a4"
+  },
+  "resend/agent-email-inbox": {
+    "file": "resend/agent-email-inbox.md",
+    "sha256": "8c24d49bec3ac23c3b51ec900a29fa5aeadb04b9b77009b09c2a9da29d26302b"
+  },
+  "resend/email-best-practices": {
+    "file": "resend/email-best-practices.md",
+    "sha256": "f1b957138619784e2c22f7ae689bde6e903a8134ee52d626d8846809382ef0c8"
+  },
+  "resend/react-email": {
+    "file": "resend/react-email.md",
+    "sha256": "6316bdbe822e49f93a709e81bc011569d1a1ea20f7de78cd33ea8a0501ad79b7"
+  },
+  "resend/resend-cli": {
+    "file": "resend/resend-cli.md",
+    "sha256": "cf40d51f7d58096735beaa50a21b37528d83b593de51b24abcbd205268349646"
+  },
+  "resend/resend": {
+    "file": "resend/resend.md",
+    "sha256": "ce395abcb84c10f9ee2ffc6665fdaf8d11f85ea4e8ae2178aadc5cd55e2ad2cd"
+  },
+  "trail-of-bits/audit-context-building": {
+    "file": "trail-of-bits/audit-context-building.md",
+    "sha256": "33fa693dc6e166cfa4919e4373cb6578c009d296234c2ae7cb3cd4e79b443765"
+  },
+  "trail-of-bits/burpsuite-project-parser": {
+    "file": "trail-of-bits/burpsuite-project-parser.md",
+    "sha256": "6c34b59d603023bc03b2aa2b6a5788eba6be9b69ff5c4096d19c288cce3dbd13"
+  },
+  "trail-of-bits/constant-time-analysis": {
+    "file": "trail-of-bits/constant-time-analysis.md",
+    "sha256": "4807f710a234e2520d7e163cc5a0e55785a495b2790dadcd7f0952dd6bff8d07"
+  },
+  "trail-of-bits/differential-review": {
+    "file": "trail-of-bits/differential-review.md",
+    "sha256": "f9af6a8193fc1a9f8ca3c54bb8d19095a5f20c9472ca6d014488bbde50b67da0"
+  },
+  "trail-of-bits/dwarf-expert": {
+    "file": "trail-of-bits/dwarf-expert.md",
+    "sha256": "c4623d2d9c5a31c7722a293a96038817631e7d511f256613b4cbfa417c24466a"
+  },
+  "trail-of-bits/entry-point-analyzer": {
+    "file": "trail-of-bits/entry-point-analyzer.md",
+    "sha256": "167dca47592a8bd248916ca06977103cadc6b9492fe701ad6a6464b38fec0aec"
+  },
+  "trail-of-bits/firebase-apk-scanner": {
+    "file": "trail-of-bits/firebase-apk-scanner.md",
+    "sha256": "1c63bf5e2a0cfde241eefdc12d20a4df0572d0df96df503a163f7224af137be3"
+  },
+  "trail-of-bits/modern-python": {
+    "file": "trail-of-bits/modern-python.md",
+    "sha256": "ef774b925eb1d1fc12e4f5ddc3f5ad925ecd795315827447228c70cc44c6170c"
+  },
+  "trail-of-bits/property-based-testing": {
+    "file": "trail-of-bits/property-based-testing.md",
+    "sha256": "9448cacb65c6237a7c22dc59602667177ecae405524079ae9ff92240590b995a"
+  },
+  "trail-of-bits/semgrep-rule-creator": {
+    "file": "trail-of-bits/semgrep-rule-creator.md",
+    "sha256": "6ca2e3b8520ed20af1b0879b7cab318832fcbe89c19c17a9fa347a45a9f28913"
+  },
+  "trail-of-bits/semgrep-rule-variant-creator": {
+    "file": "trail-of-bits/semgrep-rule-variant-creator.md",
+    "sha256": "a109645b5cc9577adee97e9446b1d99c9472847216b6c81b561ed44923b20bc3"
+  },
+  "trail-of-bits/sharp-edges": {
+    "file": "trail-of-bits/sharp-edges.md",
+    "sha256": "3b69a709c2f8f0cfcf57d40a3186e166f307865cc8ed924be4098e549a121e9c"
+  },
+  "trail-of-bits/spec-to-code-compliance": {
+    "file": "trail-of-bits/spec-to-code-compliance.md",
+    "sha256": "eb0d91b50a9c06f50baf8763d1e23566897b9fa3e7ffcf13134eee4e1ccaefe5"
+  },
+  "trail-of-bits/variant-analysis": {
+    "file": "trail-of-bits/variant-analysis.md",
+    "sha256": "7b6b78e499bcb88d05c68254ffc91ebc28edabf4e9808adcc40e2628ebb9407e"
+  },
+  "veniceai/venice-api-keys": {
+    "file": "veniceai/venice-api-keys.md",
+    "sha256": "35d19abecc088006de2ec233bca9eed8e9b620fe624c01715faeb5b5f1bd56cb"
+  },
+  "veniceai/venice-api-overview": {
+    "file": "veniceai/venice-api-overview.md",
+    "sha256": "0441285e5ada39144e0d874800270f8512fbf1d2c965c348d14962064add1685"
+  },
+  "veniceai/venice-audio-music": {
+    "file": "veniceai/venice-audio-music.md",
+    "sha256": "39ebd9c768bdcf1f432e1c7bbe8ac1d3d2cdf89787a05355e50697fa4c95b4b8"
+  },
+  "veniceai/venice-audio-speech": {
+    "file": "veniceai/venice-audio-speech.md",
+    "sha256": "ece2755f1a8e86d28d9901a99d9d2254ed92c15d4de883056f61748c2eb48288"
+  },
+  "veniceai/venice-audio-transcription": {
+    "file": "veniceai/venice-audio-transcription.md",
+    "sha256": "479b0fa5142a02a73c9901ebd5c412efb07b703f3db1c75211a4e4e9ab306da9"
+  },
+  "veniceai/venice-augment": {
+    "file": "veniceai/venice-augment.md",
+    "sha256": "1d6926d2e0c8102060d30d9efc0788e90607c7a55a82d161600abd4818ee0743"
+  },
+  "veniceai/venice-auth": {
+    "file": "veniceai/venice-auth.md",
+    "sha256": "2763f6491155999e0128a6c8c85bc00733d4db2dd1b0515cbc82121b1c38268e"
+  },
+  "veniceai/venice-billing": {
+    "file": "veniceai/venice-billing.md",
+    "sha256": "1ec7c21c1b9745bf7386905d4b253513b18cc733f33fb89b197a556aa1b13682"
+  },
+  "veniceai/venice-characters": {
+    "file": "veniceai/venice-characters.md",
+    "sha256": "f28506901dba03af93006a72fb47654f3dde3b96681bc999a6770942e7350b70"
+  },
+  "veniceai/venice-chat": {
+    "file": "veniceai/venice-chat.md",
+    "sha256": "8b56f8b9f33626eca5563d683d1bb20d44cf3a16a2d6b5258273e893e2f3038c"
+  },
+  "veniceai/venice-crypto-rpc": {
+    "file": "veniceai/venice-crypto-rpc.md",
+    "sha256": "0062201deab0a9724264bdd22ee0cbaa062103a586bdef9cc0533f222c2c5e5a"
+  },
+  "veniceai/venice-embeddings": {
+    "file": "veniceai/venice-embeddings.md",
+    "sha256": "a0cc917d3957f9836a8973dd9048dc9003520cc4a3eb491ce90e77a2ff0c297c"
+  },
+  "veniceai/venice-errors": {
+    "file": "veniceai/venice-errors.md",
+    "sha256": "e85423449a1bfbd225be9fe423735c9be6607c90152e02763441d54eacc4d237"
+  },
+  "veniceai/venice-image-edit": {
+    "file": "veniceai/venice-image-edit.md",
+    "sha256": "c588ece004c7f413658ff26907d5f689894b81c6a9ed3dcde875345c86a0da05"
+  },
+  "veniceai/venice-image-generate": {
+    "file": "veniceai/venice-image-generate.md",
+    "sha256": "fa8db3d8e933f007746ecbb3e5df38d8dbe4a0f6000ed4c64ae0e3d4931461ac"
+  },
+  "veniceai/venice-models": {
+    "file": "veniceai/venice-models.md",
+    "sha256": "8974c038d3bee0d5b55d4d1b4508a9448973809a7457295f60888678b122e0fe"
+  },
+  "veniceai/venice-responses": {
+    "file": "veniceai/venice-responses.md",
+    "sha256": "1f1485ac25118af5747ab19d42ef7f27d858dc52258df1f34a5f0d90f812824e"
+  },
+  "veniceai/venice-video": {
+    "file": "veniceai/venice-video.md",
+    "sha256": "0fb5c89d8380a4b3a2ef49a313900d1a1a2eb29d14d763aef0ebdd5eec6591ee"
+  },
+  "veniceai/venice-x402": {
+    "file": "veniceai/venice-x402.md",
+    "sha256": "227635410d88e5d27bf4bbfe87bd641f92c2d9001e2715cc724be4888283785f"
+  },
+  "voltagent/create-voltagent": {
+    "file": "voltagent/create-voltagent.md",
+    "sha256": "9cb6b0329f498453a192d4ffe41a97c016eb65c70126b86ab00a7e21bc2aa430"
+  },
+  "voltagent/voltagent-best-practices": {
+    "file": "voltagent/voltagent-best-practices.md",
+    "sha256": "4da3d3f8d30b2d380c9ea26eba775c16473621fe1b107906a0c01f7e9215a4d3"
+  },
+  "voltagent/voltagent-core-reference": {
+    "file": "voltagent/voltagent-core-reference.md",
+    "sha256": "941e8ee785032254756ce4bb941d538c3df3bf3d0f705166039799b44ffe03a2"
+  },
+  "voltagent/voltagent-docs-bundle": {
+    "file": "voltagent/voltagent-docs-bundle.md",
+    "sha256": "5bf9482fb2b7976f36f26ad7f830385f09937bbe85339944e0afbb85200d347d"
+  },
+  "other/web-quality-audit": {
+    "file": "web-quality-audit.md",
+    "sha256": "de14f96289a482f8980ca30c6d1bf48290a48bbecb005e865690799a46978414"
+  },
+  "xquik-dev/tweetclaw": {
+    "file": "xquik-dev/tweetclaw.md",
+    "sha256": "c94d56f51eec14453d8ef9838acac478264b28ae22409b8acd39c4bea3ca6b89"
+  },
+  "zarazhangrui/frontend-slides": {
+    "file": "zarazhangrui/frontend-slides.md",
+    "sha256": "832994fe1dfcce2aa7ceca9a1b7b708eca94becef242713999855f4e946cf4d5"
+  }
+}

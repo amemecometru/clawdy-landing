@@ -1,0 +1,29 @@
+.byo-workspace{--byo-line:rgba(128,128,128,.34);--byo-accent:#e56f35;max-width:1440px;margin:auto;padding:clamp(16px,3vw,36px);color:inherit}
+.byo-workspace *{box-sizing:border-box}
+.byo-workspace h1,.byo-workspace h2,.byo-workspace p{margin:0 0 12px}
+.byo-workspace h1{font-size:clamp(24px,4vw,38px);line-height:1.15}
+.byo-workspace h2{font-size:16px}
+.byo-layout{display:grid;grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:18px;align-items:start}
+.byo-main,.byo-editor{display:grid;gap:16px;min-width:0}
+.byo-panel{border:1px solid var(--byo-line);border-radius:12px;padding:18px;min-width:0}
+.byo-heading,.byo-line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.byo-heading{margin-bottom:16px}
+.byo-line{padding:10px 0;border-bottom:1px solid var(--byo-line);overflow-wrap:anywhere}
+.byo-workspace label{display:grid;gap:6px;margin-bottom:14px;font-size:14px}
+.byo-workspace input:not([type=checkbox]),.byo-workspace textarea{width:100%;padding:10px;border:1px solid var(--byo-line);border-radius:7px;background:transparent;color:inherit;font:inherit}
+.byo-workspace textarea{resize:vertical}
+.byo-workspace button{font:inherit;color:inherit;background:transparent;border:1px solid var(--byo-line);padding:8px 12px;border-radius:8px;cursor:pointer}
+.byo-workspace button:disabled{opacity:.45;cursor:not-allowed}
+.byo-workspace button:focus-visible,.byo-workspace input:focus-visible,.byo-workspace textarea:focus-visible{outline:2px solid var(--byo-accent);outline-offset:2px}
+.byo-workspace .byo-primary{background:#d75d26;color:#fff;border-color:transparent;font-weight:600}
+.byo-agent{display:grid;text-align:left;width:100%;margin:6px 0;gap:4px}
+.byo-agent[aria-pressed=true]{border-color:var(--byo-accent)}
+.byo-workspace small,.byo-muted{display:block;opacity:.72;font-size:12px}
+.byo-skill-list{max-height:320px;overflow:auto}
+.byo-workspace .byo-skill{display:flex;align-items:flex-start;gap:10px;border-top:1px solid var(--byo-line);padding:10px 0;margin:0}
+.byo-skill span{display:grid;gap:3px;overflow-wrap:anywhere}
+.byo-status{border:1px solid var(--byo-line);border-radius:100px;padding:3px 8px;font-size:11px}
+.byo-errors{color:#df694c;font-size:13px}
+.byo-activity{margin:0;padding-left:20px}
+.byo-activity li{margin-bottom:12px}
+@media(max-width:760px){.byo-layout{grid-template-columns:1fr}.byo-panel{padding:14px}}
